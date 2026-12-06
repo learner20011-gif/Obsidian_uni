@@ -251,3 +251,6 @@ $$\frac{\theta(s)}{V_a(s)} = \frac{K_t}{s\big[(Js + B)(Ls + R) + K_t K_b\big]}$$
         
 
 $$\frac{\omega(s)}{V_a(s)} = \frac{K_t}{(Js + B)(Ls + R) + K_t K_b}$$
+* for drawing block diagramEvery equation you write in the $s$-domain must be rearranged into the standard form:
+
+$$\text{Output} = \big[\text{Block}\big] \times \big(\text{Input}_1 - \text{Input}_2\big)$$

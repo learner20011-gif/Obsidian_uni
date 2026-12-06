@@ -792,7 +792,9 @@ $$G(s) = \frac{Y(s)}{U(s)} = C(sI - A)^{-1}B + D$$
 
 1. **Circuit Equations** (inverting op-amp integrator):
    - Virtual ground at inverting terminal ($v_- \approx 0$):
-    
+    Every equation you write in the $s$-domain must be rearranged into the standard form:
+
+$$\text{Output} = \big[\text{Block}\big] \times \big(\text{Input}_1 - \text{Input}_2\big)$$
    $$V_-(s) = \frac{1}{1 + sR_iC}V_i(s) + \frac{sR_iC}{1 + sR_iC}V_o(s)$$
  * With open-loop op-amp gain $A$ and $V_+(s) = 0$:
 - **Step 1 (Branch Currents):**
@@ -836,6 +838,8 @@ $$V_o(s) = A\big(V_+(s) - V_-(s)\big) = -A\,V_-(s)$$
 
 #### 61. **Page 31, Q.1(c) (RUET 2023 Odd Semester (SECTION-A)):** Draw the block diagram and determine the transfer function of the following circuit. **[figure Involved]** *(Exact duplicate also on: Page 17, Row 3 (Question Analysis Table (Year 20)))*
 
+
+![[fig_p31_q_1_c-annotated.png]]
 ![[attachments/fig_p31_q_1_c.png]]
 
 Let $Z_a = R_1 + R_2$, $Z_b = \frac{R_3}{1 + sR_3 C_2} + R_4$, $Z_{C1} = \frac{1}{sC_1}$, and $Z_{C3} = \frac{1}{sC_3}$. Writing KVL for the two meshes (currents $I_1(s)$ and $I_2(s)$):
@@ -971,11 +975,46 @@ For an inverting op-amp, $\frac{V_o(s)}{V_i(s)} = -\frac{Z_2(s)}{Z_1(s)}$:
    $$y = \begin{bmatrix} 1 & -\frac{1}{R_2} \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
 #### 75. **Page 42, Q.1(c) (RUET 2017 Odd Semester (SECTION-A)):** Represent the dynamics of a DC motor in a block diagram form which is compatible in SIMULINK platform.
+![[Pasted image 20261207052630.png]]
+##### 1. SIMULINK-Compatible Equations (Step-by-Step)
 
-A SIMULINK-compatible block diagram uses integrators ($\frac{1}{s}$), gains, and summing junctions:
-1. **Armature Loop:** $V_a(s) - K_b \omega(s) \xrightarrow{\text{Sum}}$ $\xrightarrow{\frac{1}{L_a}}$ $\dot{i}_a$ $\xrightarrow{\frac{1}{s}}$ $I_a(s)$ (with feedback $-R_a$ to the $\dot{i}_a$ summer).
-2. **Torque & Mechanical Loop:** $I_a(s) \xrightarrow{K_t}$ $T_m(s) \xrightarrow{\text{Sum}}$ $\xrightarrow{\frac{1}{J}}$ $\dot{\omega}$ $\xrightarrow{\frac{1}{s}}$ $\omega(s)$ (with feedback $-B$ to the $\dot{\omega}$ summer, and $\omega(s) \xrightarrow{K_b}$ back to the armature summer).
-3. **Position (if needed):** $\omega(s) \xrightarrow{\frac{1}{s}} \theta(s)$.
+- **Step 1: Electrical Loop (Solve for $\frac{di_a}{dt}$)**
+    
+    - Start with KVL:
+        
+        $$L\frac{di_a}{dt} + R i_a + K_b\omega = v_i$$
+        
+    - Isolate the derivative term:
+        
+        $$L\frac{di_a}{dt} = v_i - R i_a - K_b\omega$$
+        
+        $$\frac{di_a}{dt} = \frac{1}{L}\big(v_i - R i_a - K_b\omega\big)$$
+        
+    - Integrate once using $\frac{1}{s}$ to get armature current $i_a$:
+        
+        $$i_a = \int \frac{di_a}{dt}\,dt \implies I_a(s) = \frac{1}{s}\left[\frac{1}{L}\big(V_i(s) - R I_a(s) - K_b\Omega(s)\big)\right]$$
+        
+- **Step 2: Mechanical Loop (Solve for $\frac{d\omega}{dt}$)**
+    
+    - Start with torque balance ($T_m = K_t i_a$):
+        
+        $$J\frac{d\omega}{dt} + B\omega = K_t i_a$$
+        
+    - Isolate the derivative term:
+        
+        $$J\frac{d\omega}{dt} = K_t i_a - B\omega$$
+        
+        $$\frac{d\omega}{dt} = \frac{1}{J}\big(K_t i_a - B\omega\big)$$
+        
+    - Integrate once using $\frac{1}{s}$ to get angular velocity $\omega$:
+        
+        $$\omega = \int \frac{d\omega}{dt}\,dt \implies \Omega(s) = \frac{1}{s}\left[\frac{1}{J}\big(K_t I_a(s) - B\Omega(s)\big)\right]$$
+        
+- **Step 3: Angular Position (Optional Output $\theta$)**
+    
+    - Integrate angular velocity $\omega$ once using $\frac{1}{s}$:
+        
+        $$\frac{d\theta}{dt} = \omega \implies \Theta(s) = \frac{1}{s}\Omega(s)$$
 
 #### 76. **Page 42, Q.3(c) (RUET 2017 Odd Semester (SECTION-A)):** Find the state-space representation of the electrical network shown in the figure below. The output is $v_o(t)$. **[figure Involved]**
 
