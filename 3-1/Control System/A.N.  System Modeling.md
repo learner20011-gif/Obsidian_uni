@@ -1,6 +1,8 @@
-![[Pasted image 20261206005459.png|638]]
+![[Pasted image 20261206005459.png|383]]
 
-![[Pasted image 20261206014213.png|575]]
+![[Pasted image 20261206014213.png|421]]
+
+![[Pasted image 20261206230701-annotated.png]]
 
 
 
