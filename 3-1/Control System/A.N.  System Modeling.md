@@ -3,7 +3,7 @@
 ![[Pasted image 20261206014213.png|421]]
 
 ![[Pasted image 20261206230701-annotated.png]]
-
+![[Pasted image 20261206232757.png|392]]
 
 
 ### - **How Equation (1) works (Open-loop TF):** Imagine cutting the wire right before $B(s)$ enters the summing circle (opening the loop). Starting at $E(s)$, the signal multiplies through $G(s)$ to make $C(s)$, and then through $H(s)$ to make $B(s)$:
