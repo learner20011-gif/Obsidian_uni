@@ -7,7 +7,7 @@
 ![[Pasted image 20261207010627.png|477]]
 ![[Pasted image 20261207010748.png|474]]
 ![[CloverInk-2026-12-06T19-58-36.svg]]
-
+![[Pasted image 20261207020507-annotated.png]]
 
 ![[Pasted image 20261206014213.png|421]]
 
