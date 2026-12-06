@@ -73,7 +73,14 @@
     $$I_A = \frac{I_L}{\sqrt{3}} = \frac{47.50}{\sqrt{3}} = \mathbf{27.42\text{ A}}$$
   - In phasor form: $\mathbf{I}_A = \mathbf{27.42\angle +36.87^\circ\text{ A}}$ (leading $\mathbf{V}_\varphi = 208\angle 0^\circ\text{ V}$).
 - **Internal Generated Voltage ($\mathbf{E}_A$):**
-  $$\mathbf{E}_A = \mathbf{V}_\varphi - j X_s \mathbf{I}_A = 208\angle 0^\circ - j(2.5)(27.42\angle 36.87^\circ) = 255.10\angle -12.42^\circ\text{ V}$$
+  - Convert $\mathbf{I}_A$ to rectangular form:
+    $$\mathbf{I}_A = 27.42(\cos 36.87^\circ + j\sin 36.87^\circ) = 21.94 + j 16.45\text{ A}$$
+  - Compute the synchronous reactance drop:
+    $$j X_s \mathbf{I}_A = j(2.5)(21.94 + j 16.45) = -41.13 + j 54.85\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 208 + j 0\text{ V}$:
+    $$\mathbf{E}_A = \mathbf{V}_\varphi - j X_s \mathbf{I}_A = (208 + j 0) - (-41.13 + j 54.85) = 249.13 - j 54.85\text{ V}$$
+    $$|\mathbf{E}_A| = \sqrt{249.13^2 + (-54.85)^2} = \mathbf{255.10\text{ V}}, \qquad \angle\mathbf{E}_A = \tan^{-1}\!\left(\frac{-54.85}{249.13}\right) = \mathbf{-12.42^\circ}$$
+    $$\mathbf{E}_A = \mathbf{255.10\angle -12.42^\circ\text{ V}}$$
 - **Phasor Diagram:**
   - $\mathbf{V}_\varphi$ along the horizontal ($0^\circ$).
   - $\mathbf{I}_A$ leads $\mathbf{V}_\varphi$ by $\theta = 36.87^\circ$.
@@ -97,15 +104,15 @@
 - Let $\mathbf{V} = V\angle 0^\circ$ be the applied phase voltage, $\mathbf{E}_b = E_b\angle -\delta$ be the back EMF lagging $\mathbf{V}$ by torque angle $\delta$, and $R_a = 0$.
 - The armature current per phase is:
   $$\mathbf{I}_a = \frac{\mathbf{V} - \mathbf{E}_b}{j X_s} = \frac{V\angle 0^\circ - E_b\angle -\delta}{X_s\angle 90^\circ} = \frac{V}{X_s}\angle -90^\circ - \frac{E_b}{X_s}\angle (-90^\circ - \delta)$$
-- Resolving $\mathbf{I}_a$ into real (in-phase with $\mathbf{V}$) and reactive components:
-  $$I_a \cos\theta = \text{Re}(\mathbf{I}_a) = \frac{V}{X_s}\cos(-90^\circ) - \frac{E_b}{X_s}\cos(-90^\circ - \delta) = \frac{E_b}{X_s}\sin\delta$$
+- Resolving $\mathbf{I}_a$ into real (in-phase with $\mathbf{V}$) and reactive components using $\cos(-90^\circ) = 0$ and $\cos(-90^\circ - \delta) = -\sin\delta$:
+  $$I_a \cos\theta = \text{Re}(\mathbf{I}_a) = \frac{V}{X_s}\cos(-90^\circ) - \frac{E_b}{X_s}\cos(-90^\circ - \delta) = 0 - \frac{E_b}{X_s}(-\sin\delta) = \frac{E_b}{X_s}\sin\delta$$
 - Since $R_a = 0$, the electrical input power per phase equals the mechanical power developed per phase:
   $$P_{m,\varphi} = V I_a \cos\theta = \frac{V E_b}{X_s}\sin\delta$$
 - (For a 3-phase motor, total mechanical power is $P_m = 3\frac{V E_b}{X_s}\sin\delta$, where $V$ and $E_b$ are phase values.)
 
 #### 7. (p. 15, Q.7 (c) — Odd Semester Exam 2023 (20 Series)) A synchronous motor improves power factor of a load of $200\text{ KW}$ from $0.8$ lagging to $0.9$ lagging simultaneously. The motor carries a load of $80\text{ KW}$. Find (i) the leading KVAR supplied by the motor, (ii) the KVA ratings of motor, and (iii) the p.f. at which the motor operates.
 
-- **Existing Load:** $P_1 = 200\text{ kW}$, $\text{pf}_1 = 0.8$ lagging ($\tan\theta_1 = 0.75$).
+- **Existing Load:** $P_1 = 200\text{ kW}$, $\text{pf}_1 = 0.8$ lagging ($\theta_1 = \cos^{-1}(0.8) = 36.87^\circ \implies \tan\theta_1 = 0.75$).
   $$Q_1 = P_1 \tan\theta_1 = 200 \times 0.75 = 150\text{ kVAR (lagging)}$$
 - **Combined Load:** $P_t = P_1 + P_m = 200 + 80 = 280\text{ kW}$, $\text{pf}_t = 0.9$ lagging ($\theta_t = \cos^{-1}(0.9) = 25.84^\circ$).
   $$Q_t = P_t \tan\theta_t = 280 \times \tan(25.84^\circ) = 135.61\text{ kVAR (lagging)}$$
@@ -155,7 +162,10 @@
   $$P = 3\frac{V_\varphi E_A}{X_s}\sin\delta \implies E_A = \frac{P X_s}{3 V_\varphi \sin\delta} = \frac{90,000 \times 1.5}{3 \times 254.03 \times \sin 25^\circ} = \mathbf{419.15\text{ V/phase}}$$
 - **(ii) Armature Current ($\mathbf{I}_A$) & Power Factor:**
   - With $\mathbf{V}_\varphi = 254.03\angle 0^\circ\text{ V}$ and $\mathbf{E}_A = 419.15\angle -25^\circ\text{ V}$:
-    $$\mathbf{I}_A = \frac{\mathbf{V}_\varphi - \mathbf{E}_A}{j X_s} = \frac{254.03\angle 0^\circ - 419.15\angle -25^\circ}{1.5\angle 90^\circ} = \mathbf{144.86\angle +35.39^\circ\text{ A}}$$
+    $$\mathbf{E}_A = 419.15(\cos(-25^\circ) + j\sin(-25^\circ)) = 379.88 - j 177.14\text{ V}$$
+    $$\mathbf{V}_\varphi - \mathbf{E}_A = (254.03 + j 0) - (379.88 - j 177.14) = -125.85 + j 177.14\text{ V}$$
+    $$|\mathbf{V}_\varphi - \mathbf{E}_A| = \sqrt{(-125.85)^2 + 177.14^2} = 217.29\text{ V}, \qquad \angle(\mathbf{V}_\varphi - \mathbf{E}_A) = 180^\circ + \tan^{-1}\!\left(\frac{177.14}{-125.85}\right) = 125.39^\circ$$
+    $$\mathbf{I}_A = \frac{\mathbf{V}_\varphi - \mathbf{E}_A}{j X_s} = \frac{217.29\angle 125.39^\circ}{1.5\angle 90^\circ} = \mathbf{144.86\angle +35.39^\circ\text{ A}}$$
   - Magnitude: $I_A = \mathbf{144.86\text{ A}}$, Angle: $\mathbf{+35.39^\circ}$ (leading $\mathbf{V}_\varphi$).
   - Power factor: $\text{pf} = \cos(35.39^\circ) = \mathbf{0.8152\text{ leading}}$.
 
@@ -190,7 +200,14 @@
   $$I_a = \frac{P_{\text{in}}}{\sqrt{3}\, V_L \cos\theta} = \frac{78,947.37}{\sqrt{3} \times 440 \times 0.8} = \mathbf{129.49\text{ A}}$$
   In phasor form: $\mathbf{I}_a = 129.49\angle +36.87^\circ\text{ A}$.
 - **(iii) Back EMF ($E_b$):**
-  $$\mathbf{E}_b = \mathbf{V}_\varphi - j X_s \mathbf{I}_a = 254.03\angle 0^\circ - j(2.5)(129.49\angle 36.87^\circ) = \mathbf{517.70\angle -30.02^\circ\text{ V/phase}}$$
+  - Convert $\mathbf{I}_a$ to rectangular form:
+    $$\mathbf{I}_a = 129.49(\cos 36.87^\circ + j\sin 36.87^\circ) = 103.59 + j 77.69\text{ A}$$
+  - Compute the reactance drop:
+    $$j X_s \mathbf{I}_a = j(2.5)(103.59 + j 77.69) = -194.23 + j 258.98\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 254.03 + j 0\text{ V}$:
+    $$\mathbf{E}_b = \mathbf{V}_\varphi - j X_s \mathbf{I}_a = (254.03 + j 0) - (-194.23 + j 258.98) = 448.26 - j 258.98\text{ V}$$
+    $$|\mathbf{E}_b| = \sqrt{448.26^2 + (-258.98)^2} = \mathbf{517.70\text{ V/phase}}, \qquad \angle\mathbf{E}_b = \tan^{-1}\!\left(\frac{-258.98}{448.26}\right) = \mathbf{-30.02^\circ}$$
+    $$\mathbf{E}_b = \mathbf{517.70\angle -30.02^\circ\text{ V/phase}}$$
   (Line-to-line back EMF $= \sqrt{3} \times 517.70 = 896.68\text{ V}$.)
 - **(iv) Pull-Out Torque ($T_{\max}$):**
   - Maximum (pull-out) power developed ($\delta = 90^\circ$):
@@ -279,11 +296,16 @@
 #### 24. (p. 19, Q.7 d) — Even Semester Exam 2020 (EEE 2205)) A $2300\text{ V}$, 3 phase, star connected synchronous motor has a resistance of $0.2\ \Omega$ per phase and a synchronous reactance of $2.2\ \Omega$ per phase. The motor is operating at $0.5$ power factor leading with a line current of $200\text{ A}$. Determine the value of the generated emf per phase.
 
 - **Given:** Y-connected, $V_L = 2300\text{ V} \implies V_\varphi = \frac{2300}{\sqrt{3}} = 1327.91\text{ V}$, $R_a = 0.2\ \Omega$, $X_s = 2.2\ \Omega$, $\text{pf} = 0.5$ leading ($\theta = +60^\circ$), $\mathbf{I}_a = 200\angle +60^\circ\text{ A}$.
-- **Impedance:** $\mathbf{Z}_s = 0.2 + j 2.2\ \Omega$.
+- **Impedance:** $\mathbf{Z}_s = 0.2 + j 2.2\ \Omega$, $|\mathbf{Z}_s| = \sqrt{0.2^2 + 2.2^2} = 2.209\ \Omega$, $\theta_s = \tan^{-1}(2.2 / 0.2) = 84.81^\circ \implies \mathbf{Z}_s = 2.209\angle 84.81^\circ\ \Omega$.
 - **Generated EMF per phase ($\mathbf{E}_b$):**
-  $$\mathbf{E}_b = \mathbf{V}_\varphi - \mathbf{I}_a \mathbf{Z}_s = 1327.91\angle 0^\circ - (200\angle 60^\circ)(0.2 + j 2.2)$$
-  $$\mathbf{E}_b = 1327.91 - (200\angle 60^\circ)(2.209\angle 84.81^\circ) = 1327.91 - 441.81\angle 144.81^\circ$$
-  $$\mathbf{E}_b = 1688.98 - j 254.60 = \mathbf{1708.04\angle -8.57^\circ\text{ V/phase}}$$
+  - Compute the impedance drop $\mathbf{I}_a \mathbf{Z}_s$:
+    $$\mathbf{I}_a \mathbf{Z}_s = (200\angle 60^\circ)(2.209\angle 84.81^\circ) = 441.81\angle 144.81^\circ\text{ V}$$
+  - Convert $\mathbf{I}_a \mathbf{Z}_s$ to rectangular form:
+    $$\mathbf{I}_a \mathbf{Z}_s = 441.81(\cos 144.81^\circ + j\sin 144.81^\circ) = -361.07 + j 254.60\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 1327.91 + j 0\text{ V}$:
+    $$\mathbf{E}_b = \mathbf{V}_\varphi - \mathbf{I}_a \mathbf{Z}_s = (1327.91 + j 0) - (-361.07 + j 254.60) = 1688.98 - j 254.60\text{ V}$$
+    $$|\mathbf{E}_b| = \sqrt{1688.98^2 + (-254.60)^2} = \mathbf{1708.04\text{ V/phase}}, \qquad \angle\mathbf{E}_b = \tan^{-1}\!\left(\frac{-254.60}{1688.98}\right) = \mathbf{-8.57^\circ}$$
+    $$\mathbf{E}_b = \mathbf{1708.04\angle -8.57^\circ\text{ V/phase}}$$
 - **Magnitude:** $E_b = \mathbf{1708.04\text{ V/phase}}$.
 
 #### 25. (p. 19, Q.8 a) — Even Semester Exam 2020 (EEE 2205)) Prove that the internal power developed per phase by a synchronous motor is, $P_D = E_g I_a \cos(\alpha - \theta)$; where symbols have their usual meaning.
@@ -292,10 +314,12 @@
 - The angle between $\mathbf{E}_g$ and $\mathbf{I}_a$ is $(-\theta) - (-\alpha) = \alpha - \theta$.
 - **Power Balance per Phase:**
   - Electrical input power: $P_{\text{in}} = V_\varphi I_a \cos\theta$.
-  - From $\mathbf{V}_\varphi = \mathbf{E}_g + \mathbf{I}_a \mathbf{Z}_s$:
+  - From $\mathbf{V}_\varphi = \mathbf{E}_g + \mathbf{I}_a(R_a + j X_s)$, multiply by $\mathbf{I}_a^*$:
+    $$\mathbf{V}_\varphi \mathbf{I}_a^* = \mathbf{E}_g \mathbf{I}_a^* + I_a^2 R_a + j I_a^2 X_s$$
+  - Taking the real part (dropping reactive power $j I_a^2 X_s$):
     $$P_{\text{in}} = \text{Re}(\mathbf{V}_\varphi \mathbf{I}_a^*) = \text{Re}(\mathbf{E}_g \mathbf{I}_a^*) + I_a^2 R_a$$
   - Subtracting the armature copper loss $I_a^2 R_a$ leaves the **internal mechanical power developed per phase ($P_D$)**:
-    $$P_D = \text{Re}(\mathbf{E}_g \mathbf{I}_a^*) = E_g I_a \cos(\alpha - \theta)$$
+    $$P_D = \text{Re}(\mathbf{E}_g \mathbf{I}_a^*) = \text{Re}\!\left(E_g I_a \angle(-\alpha + \theta)\right) = E_g I_a \cos(\alpha - \theta)$$
   *(Note: For leading pf, $\theta$ is negative, so the angle becomes $\alpha + |\theta|$.)*
 
 #### 26. (p. 19, Q.8 b) — Even Semester Exam 2020 (EEE 2205)) Draw and explain the V-curves and the inverted V-curves of synchronous machine.
@@ -308,7 +332,7 @@
 (ii) What is the new pf?
 (iii) What kVA synchronous condenser is required to give a system power factor of $1.0$?
 
-- **Original Load:** $P = 200\text{ kW}$, $\text{pf}_1 = 0.80$ lagging ($\tan\theta_1 = 0.75$).
+- **Original Load:** $P = 200\text{ kW}$, $\text{pf}_1 = 0.80$ lagging ($\theta_1 = \cos^{-1}(0.80) = 36.87^\circ \implies \tan\theta_1 = 0.75$).
   $$Q_1 = 200 \times 0.75 = 150\text{ kVAR (lagging)}$$
 - **With $50\text{ kVA}$ Synchronous Condenser** ($P_c \approx 0$, $Q_c = 50\text{ kVAR}$ leading):
   $$Q_{\text{new}} = Q_1 - Q_c = 150 - 50 = 100\text{ kVAR (lagging)}$$
@@ -323,8 +347,10 @@
 
 - Consider a single-coil rotor carrying current producing magnetic flux/MMF $\mathbf{F}_R$ inside a stator producing rotating magnetic field $\mathbf{B}_S$ (or $\mathbf{F}_S$), separated by torque angle $\delta$.
 - Using the Lorentz force / magnetic field interaction:
-  - The induced torque on a loop of radius $r$, length $l$, and $N$ turns is:
-    $$\tau_{\text{ind}} = 2 N r i B \sin\delta = k B_R B_{\text{net}} \sin\delta$$
+  - Force on each axial coil side of length $l$ with $N$ turns carrying current $i$ in uniform stator flux density $B_S$: $F = N i l B_S$.
+  - With coil radius $r$ and angle $\delta$ between the rotor magnetic axis ($\mathbf{B}_R \propto i$) and $\mathbf{B}_S$, the perpendicular lever arm is $r\sin\delta$.
+  - Total induced torque from both sides of the coil (area $A = 2rl$):
+    $$\tau_{\text{ind}} = 2 F (r \sin\delta) = 2 N r l i B_S \sin\delta = (N i A) B_S \sin\delta = k B_R B_S \sin\delta$$
   - Alternatively, in terms of stator MMF $F_S$, rotor MMF $F_R$, and net flux $\Phi_{\text{net}}$:
     $$\tau_{\text{ind}} = k \mathbf{B}_R \times \mathbf{B}_S = k B_R B_S \sin\delta$$
   - Since $\mathbf{E}_A \propto B_R$ and $\mathbf{V}_\varphi \propto B_{\text{net}}$, in electrical quantities (neglecting $R_a$):
@@ -348,7 +374,14 @@
   $$I_L = \frac{P_{\text{in}}}{\sqrt{3}\, V_L \cos\theta} = \frac{13,646.34}{\sqrt{3} \times 208 \times 0.80} = \mathbf{47.35\text{ A}}$$
   $$I_A = \frac{I_L}{\sqrt{3}} = \frac{47.35}{\sqrt{3}} = \mathbf{27.34\text{ A/phase}} \quad (\mathbf{I}_A = 27.34\angle +36.87^\circ\text{ A})$$
 - **Induced Voltage per Phase ($\mathbf{E}_A$) & Torque Angle ($\delta$):**
-  $$\mathbf{E}_A = \mathbf{V}_\varphi - j X_s \mathbf{I}_A = 208\angle 0^\circ - j(2.5)(27.34\angle 36.87^\circ) = \mathbf{254.94\angle -12.38^\circ\text{ V/phase}}$$
+  - Convert $\mathbf{I}_A$ to rectangular form:
+    $$\mathbf{I}_A = 27.34(\cos 36.87^\circ + j\sin 36.87^\circ) = 21.87 + j 16.40\text{ A}$$
+  - Compute the reactance drop:
+    $$j X_s \mathbf{I}_A = j(2.5)(21.87 + j 16.40) = -41.00 + j 54.68\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 208 + j 0\text{ V}$:
+    $$\mathbf{E}_A = \mathbf{V}_\varphi - j X_s \mathbf{I}_A = (208 + j 0) - (-41.00 + j 54.68) = 249.00 - j 54.68\text{ V}$$
+    $$|\mathbf{E}_A| = \sqrt{249.00^2 + (-54.68)^2} = \mathbf{254.94\text{ V/phase}}, \qquad \angle\mathbf{E}_A = \tan^{-1}\!\left(\frac{-54.68}{249.00}\right) = \mathbf{-12.38^\circ}$$
+    $$\mathbf{E}_A = \mathbf{254.94\angle -12.38^\circ\text{ V/phase}}$$
   - Induced voltage: $E_A = \mathbf{254.94\text{ V/phase}}$.
   - Torque angle: $\delta = \mathbf{12.38^\circ}$.
 
@@ -453,10 +486,15 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 #### 44. (p. 26, Q.7 (c) — Even Semester Exam 2016 (EEE 2205)) A $200\text{-hp}$, $2300\text{-V}$, 6-pole, $50\text{ Hz}$ polyphase synchronous motor has a star connected stator. The dc armature resistance per phase is $0.72\ \Omega$, and the leakage reactance and resistance due to armature reaction per phase are $5\ \Omega$ and $15\ \Omega$ respectively. If the motor is operating at a torque angle of $15^\circ$ and the generated voltage is $1500\text{ V}$ per phase. Calculate (i) armature current, (ii) power factor, (iii) power delivered in hp.
 
 *(Note: "resistance due to armature reaction" is the standard scan/exam wording for armature reaction reactance $X_{ar} = 15\ \Omega$, giving $X_s = X_l + X_{ar} = 5 + 15 = 20\ \Omega$.)*
-- **Given:** Y-connected, $V_\varphi = \frac{2300}{\sqrt{3}} = 1327.91\text{ V}$, $R_a = 0.72\ \Omega$, $X_s = 5 + 15 = 20\ \Omega$, $\mathbf{Z}_s = 0.72 + j 20\ \Omega$, $\delta = 15^\circ$, $\mathbf{E}_g = 1500\angle -15^\circ\text{ V}$.
+- **Given:** Y-connected, $V_\varphi = \frac{2300}{\sqrt{3}} = 1327.91\text{ V}$, $R_a = 0.72\ \Omega$, $X_s = 5 + 15 = 20\ \Omega$, $\mathbf{Z}_s = 0.72 + j 20\ \Omega$ ($|\mathbf{Z}_s| = \sqrt{0.72^2 + 20^2} = 20.01\ \Omega$, $\theta_s = \tan^{-1}(20/0.72) = 87.94^\circ$), $\delta = 15^\circ$, $\mathbf{E}_g = 1500\angle -15^\circ\text{ V}$.
 - **(i) Armature Current ($I_a$):**
-  $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = 1327.91\angle 0^\circ - 1500\angle -15^\circ = -120.98 + j 388.23 = 406.64\angle 107.31^\circ\text{ V}$$
-  $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{406.64\angle 107.31^\circ}{20.01\angle 87.94^\circ} = \mathbf{20.32\angle +19.37^\circ\text{ A}}$$
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 1500(\cos(-15^\circ) + j\sin(-15^\circ)) = 1448.89 - j 388.23\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 1327.91 + j 0\text{ V}$ to find resultant voltage $\mathbf{E}_r$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (1327.91 + j 0) - (1448.89 - j 388.23) = -120.98 + j 388.23\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{(-120.98)^2 + 388.23^2} = 406.64\text{ V}, \qquad \angle\mathbf{E}_r = 180^\circ + \tan^{-1}\!\left(\frac{388.23}{-120.98}\right) = 107.31^\circ$$
+  - Divide by $\mathbf{Z}_s$:
+    $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{406.64\angle 107.31^\circ}{20.01\angle 87.94^\circ} = \mathbf{20.32\angle +19.37^\circ\text{ A}}$$
 - **(ii) Power Factor:**
   $$\text{pf} = \cos(19.37^\circ) = \mathbf{0.9434\text{ leading}}$$
 - **(iii) Power Delivered (Developed) in hp:**
@@ -521,7 +559,12 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 - **Given:** Y-connected, $V_\varphi = \frac{440}{\sqrt{3}} = 254.03\text{ V}$, $\text{pf} = 1.0$ ($\mathbf{I}_a = 100\angle 0^\circ\text{ A}$), $\mathbf{Z}_s = 0.08 + j 2.5\ \Omega$.
 - **(i) Generated Voltage per Phase ($\mathbf{E}_b$):**
-  $$\mathbf{E}_b = \mathbf{V}_\varphi - \mathbf{I}_a \mathbf{Z}_s = 254.03\angle 0^\circ - 100(0.08 + j 2.5) = 246.03 - j 250.00 = \mathbf{350.76\angle -45.46^\circ\text{ V/phase}}$$
+  - Compute the impedance drop $\mathbf{I}_a \mathbf{Z}_s$:
+    $$\mathbf{I}_a \mathbf{Z}_s = (100 + j 0)(0.08 + j 2.5) = 8.00 + j 250.00\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 254.03 + j 0\text{ V}$:
+    $$\mathbf{E}_b = \mathbf{V}_\varphi - \mathbf{I}_a \mathbf{Z}_s = (254.03 + j 0) - (8.00 + j 250.00) = 246.03 - j 250.00\text{ V}$$
+    $$|\mathbf{E}_b| = \sqrt{246.03^2 + (-250.00)^2} = \mathbf{350.76\text{ V/phase}}, \qquad \angle\mathbf{E}_b = \tan^{-1}\!\left(\frac{-250.00}{246.03}\right) = \mathbf{-45.46^\circ}$$
+    $$\mathbf{E}_b = \mathbf{350.76\angle -45.46^\circ\text{ V/phase}}$$
   - Magnitude: $E_b = \mathbf{350.76\text{ V/phase}}$.
 - **(ii) Torque Angle ($\delta$) & Horsepower Developed ($P_D$):**
   - Torque angle: $\delta = \mathbf{45.46^\circ}$.
@@ -569,7 +612,7 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 #### 60. (p. 43, Q.5 (c) — 5th Semester Exam 2014 (EEE 321, 11 Series)) A synchronous motor absorbing $60\text{ kW}$ is connected in parallel with a factory load of $220\text{ kW}$ having a lagging p.f of $0.8$. If the combined load has $0.95\text{ p.f}$ lagging, what is the value of the leading KVAR supplied by the motor and the working p.f?
 
-- **Factory Load:** $P_1 = 220\text{ kW}$, $\text{pf}_1 = 0.8$ lagging ($\tan\theta_1 = 0.75$).
+- **Factory Load:** $P_1 = 220\text{ kW}$, $\text{pf}_1 = 0.8$ lagging ($\theta_1 = \cos^{-1}(0.8) = 36.87^\circ \implies \tan\theta_1 = 0.75$).
   $$Q_1 = 220 \times 0.75 = 165\text{ kVAR (lagging)}$$
 - **Combined Load:** $P_t = 220 + 60 = 280\text{ kW}$, $\text{pf}_t = 0.95$ lagging ($\theta_t = 18.19^\circ$).
   $$Q_t = 280 \tan(18.19^\circ) = 92.03\text{ kVAR (lagging)}$$
@@ -679,9 +722,13 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 #### 79. (p. 47, Q.7 (c) — 5th Semester Exam 2012 (EEE 321, 09 Series)) A $25\text{-hp}$, $220\text{ V}$, $60\text{ Hz}$ four pole Y-connected synchronous motor is rotating with a light load. The angle between the rotor and stator field is $3^\circ$. The excitation is adjusted for a generated armature voltage per phase of $110\text{ V}$. If the armature resistance per phase is $0.12\ \Omega$ and a synchronous reactance per phase is $1.60\ \Omega$, determine (i) the armature current, (ii) the synchronous impedance angle, (iii) the power factor angle and (iv) the total power input to the motor.
 
-- **Given:** Y-connected, $V_\varphi = \frac{220}{\sqrt{3}} = 127.02\text{ V}$, $\mathbf{E}_g = 110\angle -3^\circ\text{ V}$, $\mathbf{Z}_s = 0.12 + j 1.60 = 1.6045\angle 85.71^\circ\ \Omega$.
+- **Given:** Y-connected, $V_\varphi = \frac{220}{\sqrt{3}} = 127.02\text{ V}$, $\mathbf{E}_g = 110\angle -3^\circ\text{ V}$, $\mathbf{Z}_s = 0.12 + j 1.60\ \Omega$ ($|\mathbf{Z}_s| = \sqrt{0.12^2 + 1.60^2} = 1.6045\ \Omega$, $\theta_s = \tan^{-1}(1.60/0.12) = 85.71^\circ$).
 - **Resultant Voltage:**
-  $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = 127.02\angle 0^\circ - 110\angle -3^\circ = 17.17 + j 5.76 = 18.11\angle 18.54^\circ\text{ V}$$
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 110(\cos(-3^\circ) + j\sin(-3^\circ)) = 109.85 - j 5.76\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 127.02 + j 0\text{ V}$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (127.02 + j 0) - (109.85 - j 5.76) = 17.17 + j 5.76\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{17.17^2 + 5.76^2} = 18.11\text{ V}, \qquad \angle\mathbf{E}_r = \tan^{-1}\!\left(\frac{5.76}{17.17}\right) = 18.54^\circ$$
 - **(i) Armature Current ($I_a$):**
   $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{18.11\angle 18.54^\circ}{1.6045\angle 85.71^\circ} = \mathbf{11.29\angle -67.17^\circ\text{ A}}$$
 - **(ii) Synchronous Impedance Angle ($\theta_s$):**
@@ -693,10 +740,15 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 #### 80. (p. 44, Q.5 (b) — 5th Semester Exam 2013 (EEE 321, 10 Series)) A $30\text{ hp}$, $440\text{ V}$, Y connected, six poles, $60\text{ Hz}$, synchronous motor is operating at a load that causes the angle between the rotor and stator field is $10^\circ$. If the field excitation is adjusted to produce a generated phase voltage equal to the applied phase voltage. If the armature resistance per phase is $0.40\ \Omega$ and synchronous reactance per phase is $4.0\ \Omega$ *(scan faint)*, calculate (i) resultant voltage per phase in the armature (ii) the armature current (iii) the power factor angle (iv) the total power input to the synchronous motor.
 
-- **Given:** Y-connected, $V_\varphi = E_g = \frac{440}{\sqrt{3}} = 254.03\text{ V}$, $\delta = 10^\circ$, $\mathbf{E}_g = 254.03\angle -10^\circ\text{ V}$, $\mathbf{Z}_s = 0.40 + j 4.0 = 4.020\angle 84.29^\circ\ \Omega$.
+- **Given:** Y-connected, $V_\varphi = E_g = \frac{440}{\sqrt{3}} = 254.03\text{ V}$, $\delta = 10^\circ$, $\mathbf{E}_g = 254.03\angle -10^\circ\text{ V}$, $\mathbf{Z}_s = 0.40 + j 4.0\ \Omega$ ($|\mathbf{Z}_s| = \sqrt{0.40^2 + 4.0^2} = 4.020\ \Omega$, $\theta_s = \tan^{-1}(4.0/0.40) = 84.29^\circ$).
 - **(i) Resultant Voltage per Phase ($\mathbf{E}_r$):**
-  $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = 254.03\angle 0^\circ - 254.03\angle -10^\circ = \mathbf{44.28\angle 85.00^\circ\text{ V}}$$
-  *(Or $E_r = 2 V_\varphi \sin(\delta/2) = 2(254.03)\sin 5^\circ = 44.28\text{ V}$.)*
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 254.03(\cos(-10^\circ) + j\sin(-10^\circ)) = 250.17 - j 44.11\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 254.03 + j 0\text{ V}$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (254.03 + j 0) - (250.17 - j 44.11) = 3.86 + j 44.11\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{3.86^2 + 44.11^2} = \mathbf{44.28\text{ V}}, \qquad \angle\mathbf{E}_r = \tan^{-1}\!\left(\frac{44.11}{3.86}\right) = \mathbf{85.00^\circ}$$
+    $$\mathbf{E}_r = \mathbf{44.28\angle 85.00^\circ\text{ V}}$$
+  *(Check via isosceles geometry: $E_r = 2 V_\varphi \sin(\delta/2) = 2(254.03)\sin 5^\circ = 44.28\text{ V}$.)*
 - **(ii) Armature Current ($I_a$):**
   $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{44.28\angle 85.00^\circ}{4.020\angle 84.29^\circ} = \mathbf{11.02\angle +0.71^\circ\text{ A}}$$
 - **(iii) Power Factor Angle ($\theta$):**
@@ -728,13 +780,25 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 #### 86. (p. 48, Q.5 (c) — 5th Semester Exam 2011 (EEE 321, 08 Series)) A $230\text{ V}$ $30\text{ hp}$ Y-connected synchronous motor has an armature resistance per phase of $0.15\ \Omega$ and a synchronous reactance per phase of $1.64\ \Omega$. Determine (a) armature current, power factor and power input to the motor, when generated voltage is $120\text{ V}$ and changed to $150\text{ V}$, (b) comments on your answer. Assume torque angle as $15^\circ$.
 
-- **Given:** Y-connected, $V_\varphi = \frac{230}{\sqrt{3}} = 132.79\text{ V}$, $\mathbf{Z}_s = 0.15 + j 1.64 = 1.647\angle 84.77^\circ\ \Omega$, $\delta = 15^\circ$.
+- **Given:** Y-connected, $V_\varphi = \frac{230}{\sqrt{3}} = 132.79\text{ V}$, $\mathbf{Z}_s = 0.15 + j 1.64\ \Omega$ ($|\mathbf{Z}_s| = \sqrt{0.15^2 + 1.64^2} = 1.647\ \Omega$, $\theta_s = \tan^{-1}(1.64/0.15) = 84.77^\circ$), $\delta = 15^\circ$.
 - **(a) Case 1: $E_g = 120\text{ V}$ ($\mathbf{E}_g = 120\angle -15^\circ\text{ V}$):**
-  $$\mathbf{I}_a = \frac{132.79\angle 0^\circ - 120\angle -15^\circ}{1.647\angle 84.77^\circ} = \mathbf{21.46\angle -23.30^\circ\text{ A}}$$
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 120(\cos(-15^\circ) + j\sin(-15^\circ)) = 115.91 - j 31.06\text{ V}$$
+  - Resultant voltage $\mathbf{E}_r$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (132.79 + j 0) - (115.91 - j 31.06) = 16.88 + j 31.06\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{16.88^2 + 31.06^2} = 35.35\text{ V}, \qquad \angle\mathbf{E}_r = \tan^{-1}\!\left(\frac{31.06}{16.88}\right) = 61.48^\circ$$
+  - Armature current:
+    $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{35.35\angle 61.48^\circ}{1.647\angle 84.77^\circ} = \mathbf{21.46\angle -23.30^\circ\text{ A}}$$
   - $\text{pf} = \cos(23.30^\circ) = \mathbf{0.9185\text{ lagging}}$.
   - $P_{\text{in}} = 3(132.79)(21.46)(0.9185) = \mathbf{7853.67\text{ W}}$.
 - **(a) Case 2: $E_g = 150\text{ V}$ ($\mathbf{E}_g = 150\angle -15^\circ\text{ V}$):**
-  $$\mathbf{I}_a = \frac{132.79\angle 0^\circ - 150\angle -15^\circ}{1.647\angle 84.77^\circ} = \mathbf{24.69\angle +22.53^\circ\text{ A}}$$
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 150(\cos(-15^\circ) + j\sin(-15^\circ)) = 144.89 - j 38.82\text{ V}$$
+  - Resultant voltage $\mathbf{E}_r$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (132.79 + j 0) - (144.89 - j 38.82) = -12.10 + j 38.82\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{(-12.10)^2 + 38.82^2} = 40.66\text{ V}, \qquad \angle\mathbf{E}_r = 180^\circ + \tan^{-1}\!\left(\frac{38.82}{-12.10}\right) = 107.31^\circ$$
+  - Armature current:
+    $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{40.66\angle 107.31^\circ}{1.647\angle 84.77^\circ} = \mathbf{24.69\angle +22.53^\circ\text{ A}}$$
   - $\text{pf} = \cos(22.53^\circ) = \mathbf{0.9236\text{ leading}}$.
   - $P_{\text{in}} = 3(132.79)(24.69)(0.9236) = \mathbf{9085.64\text{ W}}$.
 - **(b) Comments:** Increasing $E_g$ from $120\text{ V}$ (under-excited) to $150\text{ V}$ (over-excited) shifts the power factor from **lagging to leading** and increases both $I_a$ and $P_{\text{in}}$ (at fixed $\delta$).
@@ -800,10 +864,15 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 (ii) the power factor
 (iii) power developed in kW and hp.
 
-- **Given:** Y-connected, $V_\varphi = \frac{2300}{\sqrt{3}} = 1327.91\text{ V}$, $\mathbf{Z}_s = 1.0 + j 20.0 = 20.025\angle 87.14^\circ\ \Omega$, $\delta = 15^\circ$, $\mathbf{E}_g = 1200\angle -15^\circ\text{ V}$.
+- **Given:** Y-connected, $V_\varphi = \frac{2300}{\sqrt{3}} = 1327.91\text{ V}$, $\mathbf{Z}_s = 1.0 + j 20.0\ \Omega$ ($|\mathbf{Z}_s| = \sqrt{1.0^2 + 20.0^2} = 20.025\ \Omega$, $\theta_s = \tan^{-1}(20.0/1.0) = 87.14^\circ$), $\delta = 15^\circ$, $\mathbf{E}_g = 1200\angle -15^\circ\text{ V}$.
 - **(i) Armature Current ($\mathbf{I}_a$):**
-  $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = 1327.91\angle 0^\circ - 1200\angle -15^\circ = 168.80 + j 310.58 = 353.49\angle 61.48^\circ\text{ V}$$
-  $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{353.49\angle 61.48^\circ}{20.025\angle 87.14^\circ} = \mathbf{17.65\angle -25.66^\circ\text{ A}}$$
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 1200(\cos(-15^\circ) + j\sin(-15^\circ)) = 1159.11 - j 310.58\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 1327.91 + j 0\text{ V}$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (1327.91 + j 0) - (1159.11 - j 310.58) = 168.80 + j 310.58\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{168.80^2 + 310.58^2} = 353.49\text{ V}, \qquad \angle\mathbf{E}_r = \tan^{-1}\!\left(\frac{310.58}{168.80}\right) = 61.48^\circ$$
+  - Divide by $\mathbf{Z}_s$:
+    $$\mathbf{I}_a = \frac{\mathbf{E}_r}{\mathbf{Z}_s} = \frac{353.49\angle 61.48^\circ}{20.025\angle 87.14^\circ} = \mathbf{17.65\angle -25.66^\circ\text{ A}}$$
 - **(ii) Power Factor:**
   $$\text{pf} = \cos(25.66^\circ) = \mathbf{0.9014\text{ lagging}}$$
 - **(iii) Power Developed ($P_D$):**
@@ -878,8 +947,9 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 - **Given:** Y-connected, $V_\varphi = E_g = \frac{440}{\sqrt{3}} = 254.03\text{ V}$, $\delta = 10^\circ$.
 - **Resultant Voltage per Phase ($E_r$):**
-  $$E_r = 2 V_\varphi \sin\!\left(\frac{\delta}{2}\right) = 2(254.03)\sin(5^\circ) = \mathbf{44.28\text{ V/phase}}$$
-  *(Angle: $\mathbf{E}_r = 44.28\angle 85.00^\circ\text{ V}$.)*
+  - Since $|\mathbf{V}_\varphi| = |\mathbf{E}_g|$, $\mathbf{V}_\varphi = 254.03\angle 0^\circ\text{ V}$ and $\mathbf{E}_g = 254.03\angle -10^\circ\text{ V}$ form two equal sides of an isosceles phasor triangle with apex angle $\delta = 10^\circ$:
+    $$E_r = 2 V_\varphi \sin\!\left(\frac{\delta}{2}\right) = 2(254.03)\sin(5^\circ) = \mathbf{44.28\text{ V/phase}}$$
+  *(Rectangular check: $\mathbf{E}_g = 250.17 - j 44.11\text{ V} \implies \mathbf{E}_r = 254.03 - (250.17 - j 44.11) = 3.86 + j 44.11 = 44.28\angle 85.00^\circ\text{ V}$.)*
 
 #### 111. (p. 55, Q.6 (a) — 5th Semester Exam (EEE 321)) What is meant by slipping a pole? When does it occur?
 
@@ -931,8 +1001,10 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 #### 118. (p. 56, Q.4 (c) — 5th Semester Exam 2006 (EEE 321C, 03 Series)) A $500\text{ V}$ supply line carries a $500\text{ kVA}$ load at a $0.50$ lagging p.f. A synchronous motor of $0.8\text{ p.f.}$ leading is added in parallel and supplies a mechanical load of $100\text{ hp}$. The full load AC efficiency of motor is $85\%$. For the combined load determine the power factor, total power and the total kVA.
 
-- **Existing Load:** $P_1 = 500 \times 0.50 = 250\text{ kW}$, $Q_1 = 500\sin 60^\circ = 433.01\text{ kVAR (lagging)}$.
-- **Synchronous Motor:** $P_m = \frac{100 \times 0.746}{0.85} = 87.76\text{ kW}$, $Q_m = 87.76 \times \tan(\cos^{-1}0.8) = 65.82\text{ kVAR (leading)}$.
+- **Existing Load:** $S_1 = 500\text{ kVA}$, $\text{pf}_1 = 0.50$ lagging ($\theta_1 = \cos^{-1}(0.50) = 60^\circ$).
+  $$P_1 = 500 \times 0.50 = 250\text{ kW}, \qquad Q_1 = 500\sin 60^\circ = 433.01\text{ kVAR (lagging)}$$
+- **Synchronous Motor:** $P_{\text{out}} = 100\text{ hp} = 100 \times 0.746 = 74.6\text{ kW}$, $\eta = 0.85$, $\text{pf}_m = 0.80$ leading ($\theta_m = \cos^{-1}(0.80) = 36.87^\circ \implies \tan\theta_m = 0.75$).
+  $$P_m = \frac{74.6}{0.85} = 87.76\text{ kW}, \qquad Q_m = P_m \tan\theta_m = 87.76 \times 0.75 = 65.82\text{ kVAR (leading)}$$
 - **Combined Load:**
   - **Total Power:** $P_t = 250 + 87.76 = \mathbf{337.76\text{ kW}}$.
   - **Net Reactive Power:** $Q_t = 433.01 - 65.82 = 367.19\text{ kVAR (lagging)}$.
@@ -974,7 +1046,12 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 - **Given:** Y-connected, $V_\varphi = \frac{220}{\sqrt{3}} = 127.02\text{ V}$, $\mathbf{E}_g = 110\angle -3^\circ\text{ V}$.
 - **(i) Resultant Voltage per Phase ($\mathbf{E}_r$):**
-  $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = 127.02\angle 0^\circ - 110\angle -3^\circ = 17.17 + j 5.76 = \mathbf{18.11\angle 18.54^\circ\text{ V/phase}}$$
+  - Convert $\mathbf{E}_g$ to rectangular form:
+    $$\mathbf{E}_g = 110(\cos(-3^\circ) + j\sin(-3^\circ)) = 109.85 - j 5.76\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 127.02 + j 0\text{ V}$:
+    $$\mathbf{E}_r = \mathbf{V}_\varphi - \mathbf{E}_g = (127.02 + j 0) - (109.85 - j 5.76) = 17.17 + j 5.76\text{ V}$$
+    $$|\mathbf{E}_r| = \sqrt{17.17^2 + 5.76^2} = \mathbf{18.11\text{ V/phase}}, \qquad \angle\mathbf{E}_r = \tan^{-1}\!\left(\frac{5.76}{17.17}\right) = \mathbf{18.54^\circ}$$
+    $$\mathbf{E}_r = \mathbf{18.11\angle 18.54^\circ\text{ V/phase}}$$
 - **(ii) Angle between $\mathbf{E}_r$ and $\mathbf{V}_\varphi$:** $\mathbf{18.54^\circ}$ (with $\mathbf{E}_r$ leading $\mathbf{V}_\varphi$).
 
 #### 127. (p. 59, Q.1 (b) — 5th Semester Exam 2004 (EEE 321C)) What is damper winding? What is the purpose of damper bars in synchronous machine?
@@ -997,7 +1074,8 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 - **(i) Resultant Voltage per Phase:** → *Same as Q.110:* $E_r = \mathbf{44.28\text{ V/phase}}$.
 - **(ii) Angle with Applied Phase Voltage:**
-  $$\theta_r = 90^\circ - \frac{\delta}{2} = 90^\circ - 5^\circ = \mathbf{85^\circ}$$
+  - From the isosceles triangle formed by $|\mathbf{V}_\varphi| = |\mathbf{E}_g|$ and apex angle $\delta = 10^\circ$, each base angle is:
+    $$\theta_r = \frac{180^\circ - \delta}{2} = 90^\circ - \frac{\delta}{2} = 90^\circ - 5^\circ = \mathbf{85^\circ}$$
   ($\mathbf{E}_r$ leads $\mathbf{V}_\varphi$ by $85^\circ$.)
 
 #### 132. (p. 59, Q.7 (a) — 5th Semester Exam 2004 (EEE 321C)) What is a synchronous capacitor? Why would one be used?
@@ -1101,18 +1179,21 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 
 #### 146. (p. 62, Q.5 (b) — 5th Semester Regular Exam 2002 (EEE-321C)) A $75\text{ HP}$ $440\text{ volt}$, 3-$\varphi$, $50\text{ Hz}$ Y connected synchronous motor operates at a torque angle of $30^\circ$. The armature synchronous impedance per phase is $2.0\ \Omega$ and the effective resistance per phase is $0.15\ \Omega$. For each generated phase voltage of $220$, $280$ and $340\text{ volt}$ and a constant torque angle of $30^\circ$, calculate (i) the resultant phase voltage, (ii) the armature current and (iii) the power factor.
 
-- **Given:** Y-connected, $V_\varphi = \frac{440}{\sqrt{3}} = 254.03\text{ V}$, $Z_s = 2.0\ \Omega$, $R_a = 0.15\ \Omega \implies X_s = \sqrt{2.0^2 - 0.15^2} = 1.994\ \Omega$, $\mathbf{Z}_s = 2.0\angle 85.70^\circ\ \Omega$, $\delta = 30^\circ$.
+- **Given:** Y-connected, $V_\varphi = \frac{440}{\sqrt{3}} = 254.03\text{ V}$, $Z_s = 2.0\ \Omega$, $R_a = 0.15\ \Omega \implies X_s = \sqrt{2.0^2 - 0.15^2} = 1.994\ \Omega$, $\theta_s = \cos^{-1}(0.15/2.0) = 85.70^\circ \implies \mathbf{Z}_s = 2.0\angle 85.70^\circ\ \Omega$, $\delta = 30^\circ$.
 - **For $E_g = 220\text{ V}$ ($\mathbf{E}_g = 220\angle -30^\circ\text{ V}$):**
-  - (i) $\mathbf{E}_r = 254.03\angle 0^\circ - 220\angle -30^\circ = \mathbf{127.02\angle 60.00^\circ\text{ V}}$.
-  - (ii) $\mathbf{I}_a = \mathbf{E}_r / \mathbf{Z}_s = \mathbf{63.51\angle -25.70^\circ\text{ A}}$.
+  - Rectangular conversion: $\mathbf{E}_g = 220(\cos(-30^\circ) + j\sin(-30^\circ)) = 190.53 - j 110.00\text{ V}$.
+  - (i) $\mathbf{E}_r = (254.03 + j 0) - (190.53 - j 110.00) = 63.50 + j 110.00 = \mathbf{127.02\angle 60.00^\circ\text{ V}}$.
+  - (ii) $\mathbf{I}_a = \frac{127.02\angle 60.00^\circ}{2.0\angle 85.70^\circ} = \mathbf{63.51\angle -25.70^\circ\text{ A}}$.
   - (iii) $\text{pf} = \cos(25.70^\circ) = \mathbf{0.9011\text{ lagging}}$.
 - **For $E_g = 280\text{ V}$ ($\mathbf{E}_g = 280\angle -30^\circ\text{ V}$):**
-  - (i) $\mathbf{E}_r = 254.03\angle 0^\circ - 280\angle -30^\circ = \mathbf{140.48\angle 85.28^\circ\text{ V}}$.
-  - (ii) $\mathbf{I}_a = \mathbf{E}_r / \mathbf{Z}_s = \mathbf{70.24\angle -0.41^\circ\text{ A}}$.
+  - Rectangular conversion: $\mathbf{E}_g = 280(\cos(-30^\circ) + j\sin(-30^\circ)) = 242.49 - j 140.00\text{ V}$.
+  - (i) $\mathbf{E}_r = (254.03 + j 0) - (242.49 - j 140.00) = 11.54 + j 140.00 = \mathbf{140.48\angle 85.28^\circ\text{ V}}$.
+  - (ii) $\mathbf{I}_a = \frac{140.48\angle 85.28^\circ}{2.0\angle 85.70^\circ} = \mathbf{70.24\angle -0.41^\circ\text{ A}}$.
   - (iii) $\text{pf} = \cos(0.41^\circ) \approx \mathbf{1.0000}$ (slightly lagging).
 - **For $E_g = 340\text{ V}$ ($\mathbf{E}_g = 340\angle -30^\circ\text{ V}$):**
-  - (i) $\mathbf{E}_r = 254.03\angle 0^\circ - 340\angle -30^\circ = \mathbf{174.74\angle 103.37^\circ\text{ V}}$.
-  - (ii) $\mathbf{I}_a = \mathbf{E}_r / \mathbf{Z}_s = \mathbf{87.37\angle +17.67^\circ\text{ A}}$.
+  - Rectangular conversion: $\mathbf{E}_g = 340(\cos(-30^\circ) + j\sin(-30^\circ)) = 294.45 - j 170.00\text{ V}$.
+  - (i) $\mathbf{E}_r = (254.03 + j 0) - (294.45 - j 170.00) = -40.42 + j 170.00 = \mathbf{174.74\angle 103.37^\circ\text{ V}}$.
+  - (ii) $\mathbf{I}_a = \frac{174.74\angle 103.37^\circ}{2.0\angle 85.70^\circ} = \mathbf{87.37\angle +17.67^\circ\text{ A}}$.
   - (iii) $\text{pf} = \cos(17.67^\circ) = \mathbf{0.9528\text{ leading}}$.
 
 ---
@@ -1154,7 +1235,12 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
   - New torque angle $\delta_2$:
     $$P_{\text{in},2} = 3\frac{V_\varphi E_A}{X_s}\sin\delta_2 \implies \sin\delta_2 = \frac{24,880 \times 2.5}{3 \times 208 \times 255.10} = 0.3907 \implies \delta_2 = 23.00^\circ$$
   - $\mathbf{E}_{A2} = \mathbf{255.10\angle -23.00^\circ\text{ V}}$ (magnitude $E_A = \mathbf{255.10\text{ V}}$).
-  - $\mathbf{I}_{A2} = \frac{208\angle 0^\circ - 255.10\angle -23.00^\circ}{j 2.5} = \mathbf{41.29\angle +15.06^\circ\text{ A}}$.
+  - Convert $\mathbf{E}_{A2}$ to rectangular form:
+    $$\mathbf{E}_{A2} = 255.10(\cos(-23.00^\circ) + j\sin(-23.00^\circ)) = 234.82 - j 99.68\text{ V}$$
+  - Numerator $\mathbf{V}_\varphi - \mathbf{E}_{A2}$:
+    $$\mathbf{V}_\varphi - \mathbf{E}_{A2} = (208 + j 0) - (234.82 - j 99.68) = -26.82 + j 99.68\text{ V}$$
+    $$|\mathbf{V}_\varphi - \mathbf{E}_{A2}| = \sqrt{(-26.82)^2 + 99.68^2} = 103.22\text{ V}, \qquad \angle(\mathbf{V}_\varphi - \mathbf{E}_{A2}) = 180^\circ + \tan^{-1}\!\left(\frac{99.68}{-26.82}\right) = 105.06^\circ$$
+  - $\mathbf{I}_{A2} = \frac{\mathbf{V}_\varphi - \mathbf{E}_{A2}}{j X_s} = \frac{103.22\angle 105.06^\circ}{2.5\angle 90^\circ} = \mathbf{41.29\angle +15.06^\circ\text{ A}}$.
   - $I_{A2} = \mathbf{41.29\text{ A}}$, $I_{L2} = \sqrt{3} \times 41.29 = \mathbf{71.52\text{ A}}$.
   - New power factor: $\text{pf}_2 = \cos(15.06^\circ) = \mathbf{0.9657\text{ leading}}$.
 
@@ -1185,7 +1271,14 @@ $$P_m = 3 \frac{E_b V}{X_s} \sin\alpha\text{ , where the symbols have their usua
 - **(ii) Armature Current ($I_a$):**
   $$I_a = \frac{P_{\text{in}}}{\sqrt{3}\, V_L \cos\theta} = \frac{98,958.33}{\sqrt{3} \times 400 \times 0.8} = \mathbf{178.54\text{ A}} \quad (\mathbf{I}_a = 178.54\angle -36.87^\circ\text{ A})$$
 - **(iii) Back EMF ($E_b$):**
-  $$\mathbf{E}_b = \mathbf{V}_\varphi - j X_s \mathbf{I}_a = 230.94\angle 0^\circ - j(3)(178.54\angle -36.87^\circ) = -90.43 - j 428.50 = \mathbf{437.94\angle -101.92^\circ\text{ V/phase}}$$
+  - Convert $\mathbf{I}_a$ to rectangular form:
+    $$\mathbf{I}_a = 178.54(\cos(-36.87^\circ) + j\sin(-36.87^\circ)) = 142.83 - j 107.12\text{ A}$$
+  - Compute the reactance drop:
+    $$j X_s \mathbf{I}_a = j(3)(142.83 - j 107.12) = 321.37 + j 428.50\text{ V}$$
+  - Subtract from $\mathbf{V}_\varphi = 230.94 + j 0\text{ V}$:
+    $$\mathbf{E}_b = \mathbf{V}_\varphi - j X_s \mathbf{I}_a = (230.94 + j 0) - (321.37 + j 428.50) = -90.43 - j 428.50\text{ V}$$
+    $$|\mathbf{E}_b| = \sqrt{(-90.43)^2 + (-428.50)^2} = \mathbf{437.94\text{ V/phase}}, \qquad \angle\mathbf{E}_b = -180^\circ + \tan^{-1}\!\left(\frac{-428.50}{-90.43}\right) = \mathbf{-101.92^\circ}$$
+    $$\mathbf{E}_b = \mathbf{437.94\angle -101.92^\circ\text{ V/phase}}$$
 - **(iv) Power Angle ($\delta$):** $\delta = \mathbf{101.92^\circ}$ *(note: $\delta > 90^\circ$ reflects the unusually large $X_s = 3\ \Omega$ given in this exam problem).*
 - **(v) Maximum (Pull-Out) Torque ($T_{\max}$):**
   $$P_{\max} = 3\frac{V_\varphi E_b}{X_s} = \frac{3 \times 230.94 \times 437.94}{3} = \mathbf{101.14\text{ kW}}$$

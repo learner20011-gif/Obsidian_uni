@@ -27,13 +27,21 @@
 
 - **Step size:** $h = 0.10\text{ s}$. Choose $t_0 = 0.20\text{ s}$ so $u = \frac{0.25 - 0.20}{0.10} = 0.5$.
 - **Forward difference table starting at $t_0 = 0.20$:**
-  - $x = [2.29, 2.39, 2.45, 3.38, 3.31]$
-  - $\Delta x_0 = 0.10$, $\Delta^2 x_0 = -0.04$, $\Delta^3 x_0 = 0.91$, $\Delta^4 x_0 = -2.78$
+
+| $t$ | $x$ | $\Delta x$ | $\Delta^2 x$ | $\Delta^3 x$ | $\Delta^4 x$ |
+| --- | --- | --- | --- | --- | --- |
+| $0.20$ | $2.29$ | $0.10$ | $-0.04$ | $0.91$ | $-2.78$ |
+| $0.30$ | $2.39$ | $0.06$ | $0.87$ | $-1.87$ | |
+| $0.40$ | $2.45$ | $0.93$ | $-1.00$ | | |
+| $0.50$ | $3.38$ | $-0.07$ | | | |
+| $0.60$ | $3.31$ | | | | |
+
 - **Newton's forward difference formula for $2^{\text{nd}}$ derivative:**
   $$a(t) = \frac{d^2x}{dt^2} \approx \frac{1}{h^2}\left[\Delta^2 x_0 + (u - 1)\Delta^3 x_0 + \frac{6u^2 - 18u + 11}{12}\Delta^4 x_0\right]$$
 - **Substituting $u = 0.5$, $h = 0.10$:**
-  - Using up to $\Delta^3 x_0$: $a(0.25) = \frac{1}{0.01}[-0.04 + (-0.5)(0.91)] = \mathbf{-49.5\text{ units/s}^2}$
-  - *(Note: Including $\Delta^4 x_0$ gives $-130.58\text{ units/s}^2$ due to the sharp jump at $t=0.50$, which amplifies high-order differences.)*
+  - Using up to $\Delta^3 x_0$:
+    $$a(0.25) = \frac{1}{0.10^2}\big[-0.04 + (0.5 - 1)(0.91)\big] = \frac{-0.04 - 0.455}{0.01} = \mathbf{-49.5\text{ units/s}^2}$$
+  - *(Note: Including $\Delta^4 x_0$ with $\frac{6(0.5)^2 - 18(0.5) + 11}{12} = \frac{3.5}{12} = 0.2917$ gives $\frac{1}{0.01}[-0.495 + 0.2917(-2.78)] = -130.58\text{ units/s}^2$ due to the sharp jump at $t=0.50$, which amplifies high-order differences.)*
 
 #### 2. **(p. 21, (c) — Topic 7: Numerical Integration & Differentiation (Series 18))** Why are numerical differentiation and integration used for solving electrical engineering problem?
 
@@ -205,29 +213,32 @@
 
 #### 17. **(p. 43, (b) — 2008 Semester Exam (EEE 251))** Use forward and backward different approximations of $O(h)$ and a centered difference method of $O(h^2)$ to estimate the first derivative of $f(x) = -0.1x^4 - 0.1x^3 - 0.5x^2 - 0.2x + 1.2$ at $x = 0.5$ using $h = 0.5$. Repeat computation using $h = 0.25$. Comment on the result. Compare the result with true derivative.
 
-- **True derivative:** $f'(x) = -0.4x^3 - 0.3x^2 - x - 0.2 \implies f'(0.5) = \mathbf{-0.825}$.
+- **True derivative:** $f'(x) = -0.4x^3 - 0.3x^2 - x - 0.2 \implies f'(0.5) = -0.4(0.125) - 0.3(0.25) - 0.5 - 0.2 = \mathbf{-0.825}$.
+- **Function values:** $f(0) = 1.200000$, $f(0.25) = 1.116797$, $f(0.5) = 0.956250$, $f(0.75) = 0.694922$, $f(1.0) = 0.300000$.
 - **For $h = 0.5$:**
-  - Forward: $\frac{f(1.0) - f(0.5)}{0.5} = \mathbf{-1.3125}$ (Error $= 0.4875$)
-  - Backward: $\frac{f(0.5) - f(0.0)}{0.5} = \mathbf{-0.4875}$ (Error $= 0.3375$)
-  - Centered: $\frac{f(1.0) - f(0.0)}{1.0} = \mathbf{-0.9000}$ (Error $= 0.0750$)
+  - Forward: $\frac{f(1.0) - f(0.5)}{0.5} = \frac{0.300000 - 0.956250}{0.5} = \mathbf{-1.3125}$ (Error $= |-0.825 - (-1.3125)| = 0.4875$)
+  - Backward: $\frac{f(0.5) - f(0.0)}{0.5} = \frac{0.956250 - 1.200000}{0.5} = \mathbf{-0.4875}$ (Error $= |-0.825 - (-0.4875)| = 0.3375$)
+  - Centered: $\frac{f(1.0) - f(0.0)}{2(0.5)} = \frac{0.300000 - 1.200000}{1.0} = \mathbf{-0.9000}$ (Error $= |-0.825 - (-0.9000)| = 0.0750$)
 - **For $h = 0.25$:**
-  - Forward: $\frac{f(0.75) - f(0.5)}{0.25} = \mathbf{-1.0453}$ (Error $= 0.2203$)
-  - Backward: $\frac{f(0.5) - f(0.25)}{0.25} = \mathbf{-0.6422}$ (Error $= 0.1828$)
-  - Centered: $\frac{f(0.75) - f(0.25)}{0.5} = \mathbf{-0.8438}$ (Error $= 0.0188$)
+  - Forward: $\frac{f(0.75) - f(0.5)}{0.25} = \frac{0.694922 - 0.956250}{0.25} = \mathbf{-1.0453}$ (Error $= 0.2203$)
+  - Backward: $\frac{f(0.5) - f(0.25)}{0.25} = \frac{0.956250 - 1.116797}{0.25} = \mathbf{-0.6422}$ (Error $= 0.1828$)
+  - Centered: $\frac{f(0.75) - f(0.25)}{2(0.25)} = \frac{0.694922 - 1.116797}{0.5} = \mathbf{-0.8438}$ (Error $= 0.0188$)
 - **Comment:** Halving $h$ halves the error of $O(h)$ methods ($\approx 2\times$ reduction) and quarters the error of the $O(h^2)$ centered method ($4\times$ reduction: $0.0750 \to 0.01875$).
 
 #### 18. **(p. 46, (b) — 2007 Regular Exam (EEE-251))** Estimate the first derivative of $f(x) = -0.1x^4 - 0.15x^3 - 0.5x^2 - 0.25x + 1.2$ at $x = 0.5$ using a step size of $h = 0.5$. Use forward, backward, and centered approximations of order $O(h)$, $O(h)$ and $O(h^2)$ respectively. Calculate true error and show how this error can be minimized when we halve the step size.
 
-- **True derivative:** $f'(0.5) = \mathbf{-0.9125}$.
+- **True derivative:** $f'(x) = -0.4x^3 - 0.45x^2 - x - 0.25 \implies f'(0.5) = \mathbf{-0.9125}$.
+- **Function values:** $f(0) = 1.200000$, $f(0.25) = 1.103516$, $f(0.5) = 0.925000$, $f(0.75) = 0.636328$, $f(1.0) = 0.200000$.
 - **For $h = 0.5$:**
-  - Forward: $\mathbf{-1.4500}$ (True error $\epsilon_t = 0.5375$)
-  - Backward: $\mathbf{-0.5500}$ (True error $\epsilon_t = -0.3625$)
-  - Centered: $\mathbf{-1.0000}$ (True error $\epsilon_t = 0.0875$)
+  - Forward: $\frac{0.200000 - 0.925000}{0.5} = \mathbf{-1.4500}$ ($\epsilon_t = -0.9125 - (-1.4500) = 0.5375$)
+  - Backward: $\frac{0.925000 - 1.200000}{0.5} = \mathbf{-0.5500}$ ($\epsilon_t = -0.3625$)
+  - Centered: $\frac{0.200000 - 1.200000}{1.0} = \mathbf{-1.0000}$ ($\epsilon_t = 0.0875$)
 - **Halving step size ($h = 0.25$):**
-  - Forward: $\mathbf{-1.1547}$ ($\epsilon_t = 0.2422$, reduced by $\sim 2\times$)
-  - Backward: $\mathbf{-0.7141}$ ($\epsilon_t = -0.1984$, reduced by $\sim 2\times$)
-  - Centered: $\mathbf{-0.9344}$ ($\epsilon_t = 0.0219$, reduced by $4\times$)
-- **Richardson Extrapolation** can further combine $h$ and $h/2$ estimates: $D = \frac{4}{3}D(h/2) - \frac{1}{3}D(h)$ to eliminate the $O(h^2)$ error.
+  - Forward: $\frac{0.636328 - 0.925000}{0.25} = \mathbf{-1.1547}$ ($\epsilon_t = 0.2422$, reduced by $\sim 2\times$)
+  - Backward: $\frac{0.925000 - 1.103516}{0.25} = \mathbf{-0.7141}$ ($\epsilon_t = -0.1984$, reduced by $\sim 2\times$)
+  - Centered: $\frac{0.636328 - 1.103516}{0.5} = \mathbf{-0.9344}$ ($\epsilon_t = 0.0219$, reduced by $4\times$)
+- **Richardson Extrapolation** combines $h$ and $h/2$ centered estimates to eliminate the $O(h^2)$ error:
+  $$D = \frac{4}{3}D(0.25) - \frac{1}{3}D(0.5) = \frac{4}{3}(-0.934375) - \frac{1}{3}(-1.0000) = \mathbf{-0.9125}$$
 
 #### 19. **(p. 46, (c) — 2007 Regular Exam (EEE-251))** Faradays law characterizes the voltage drop across an inductor as $V_L = L\frac{di}{dt}$. Determine the voltage drop as a function of time from the following data for an inductance of $4\text{ H}$.
 
@@ -262,9 +273,15 @@
 | $V$ | 2.7183 | 3.3201 | 4.0552 | 4.9530 | 6.0496 | 7.3891 | 9.0250 |
 
 - Since $t = 2.3$ is near/beyond the end of the table ($t_n = 2.2$, $h = 0.2$), use **Newton's Backward Difference** formula with $u = \frac{2.3 - 2.2}{0.2} = 0.5$:
-  - Backward differences at $t_n = 2.2$: $\nabla V_n = 1.6359$, $\nabla^2 V_n = 0.2964$, $\nabla^3 V_n = 0.0537$, $\nabla^4 V_n = 0.0096$.
+  - **Backward difference table (last 5 points):**
+    - $\nabla V_n = 9.0250 - 7.3891 = 1.6359$ ($\nabla V_{n-1} = 1.3395$, $\nabla V_{n-2} = 1.0966$, $\nabla V_{n-3} = 0.8978$)
+    - $\nabla^2 V_n = 1.6359 - 1.3395 = 0.2964$ ($\nabla^2 V_{n-1} = 0.2429$, $\nabla^2 V_{n-2} = 0.1988$)
+    - $\nabla^3 V_n = 0.2964 - 0.2429 = 0.0535$ ($\nabla^3 V_{n-1} = 0.0441$)
+    - $\nabla^4 V_n = 0.0535 - 0.0441 = 0.0094$
+  - **Evaluate $u$-coefficients at $u = 0.5$:**
+    - $\frac{2u+1}{2} = \frac{2(0.5)+1}{2} = 1.0$, $\quad \frac{3u^2+6u+2}{6} = \frac{0.75+3+2}{6} = 0.9583$, $\quad \frac{4u^3+18u^2+22u+6}{24} = \frac{0.5+4.5+11+6}{24} = 0.9167$
   $$\frac{dV}{dt}\bigg|_{2.3} \approx \frac{1}{h}\left[\nabla V_n + \frac{2u+1}{2}\nabla^2 V_n + \frac{3u^2+6u+2}{6}\nabla^3 V_n + \frac{4u^3+18u^2+22u+6}{24}\nabla^4 V_n\right]$$
-  $$= \frac{1}{0.2}\left[1.6359 + 1.0(0.2964) + 0.9583(0.0537) + 0.9167(0.0096)\right] = \mathbf{9.9609}$$
+  $$= \frac{1}{0.2}\left[1.6359 + 1.0(0.2964) + 0.9583(0.0535) + 0.9167(0.0094)\right] = \frac{1.9922}{0.2} = \mathbf{9.9610}$$
   *(Exact value for $V = e^t$: $e^{2.3} = 9.9742$.)*
 
 #### 23. **(p. 52, (b) — 2003 Semester Exam (EEE-251C))** From the following experimental data's determine $\frac{d^2i}{dt^2}$, and $\frac{di}{dt}$, $t$ for $t = 1.2$.
@@ -286,10 +303,15 @@
 
 #### 25. **(p. 58, (c) — 2001 Regular Exam (EEE-251C))** Differentiate the following function over a range of $x = 0$ to $x = 10$ by applying any numerical technique. Choose an appropriate step length $h$. $y = 4x^3 - 2x^2 + 5x + 9$
 
-- Choose **$h = 2$** (points $x = 0, 2, 4, 6, 8, 10$) and apply **Centered Difference** $y'(x_i) \approx \frac{y(x_{i+1}) - y(x_{i-1})}{2h}$ (with 3-point forward/backward at endpoints):
-  - Exact derivative: $y'(x) = 12x^2 - 4x + 5$.
-  - $x = 0$: $y' \approx \frac{-y(4)+4y(2)-3y(0)}{4} = \mathbf{5}$ (3-pt forward is exact for quadratics, here $12x^2$ gives small error; $y(0)=9, y(2)=43, y(4)=253 \implies \frac{-253+172-27}{4} = -27$ wait: $y'(0)$ via 2-pt fwd is $\frac{43-9}{2}=17$; centered at $x=2$: $\frac{253-9}{4}=61$ vs exact $45$; at $x=4$: $\frac{y(6)-y(2)}{4} = \frac{831-43}{4} = 197$ vs exact $181$).
-  - Using **$h = 1$** gives much better accuracy: $y'(x) = \frac{y(x+1)-y(x-1)}{2}$ gives $[y'(1)=17, y'(2)=49, y'(3)=105, \dots]$ (only $4h^2 = 4$ off from exact $12x^2-4x+5$).
+- Choose **$h = 2$** ($x = 0, 2, 4, 6, 8, 10$), giving $y(0)=9,\ y(2)=43,\ y(4)=253,\ y(6)=831,\ y(8)=1969,\ y(10)=3859$.
+- Apply **3-point forward/backward** at endpoints and **Centered Difference** $y'(x_i) \approx \frac{y(x_{i+1}) - y(x_{i-1})}{2h}$ at interior nodes (exact: $y'(x) = 12x^2 - 4x + 5$):
+  - $x = 0$: $y' \approx \frac{-y(4) + 4y(2) - 3y(0)}{2(2)} = \frac{-253 + 4(43) - 3(9)}{4} = \mathbf{-27}$ *(Exact: $5$; error due to $h=2$ on a cubic)*
+  - $x = 2$: $y' \approx \frac{y(4) - y(0)}{4} = \frac{253 - 9}{4} = \mathbf{61}$ *(Exact: $45$)*
+  - $x = 4$: $y' \approx \frac{y(6) - y(2)}{4} = \frac{831 - 43}{4} = \mathbf{197}$ *(Exact: $181$)*
+  - $x = 6$: $y' \approx \frac{y(8) - y(4)}{4} = \frac{1969 - 253}{4} = \mathbf{429}$ *(Exact: $413$)*
+  - $x = 8$: $y' \approx \frac{y(10) - y(6)}{4} = \frac{3859 - 831}{4} = \mathbf{757}$ *(Exact: $741$)*
+  - $x = 10$: $y' \approx \frac{3y(10) - 4y(8) + y(6)}{4} = \frac{3(3859) - 4(1969) + 831}{4} = \mathbf{1133}$ *(Exact: $1165$)*
+- *(Using smaller **$h = 1$** reduces the centered-difference error $4h^2$ from $16$ down to $4$.)*
 
 #### 26. **(p. 64, Q. 6(a) — 1998 Semester Exam (EEE 251C, 96... Series))** Derive Newton's forward difference formula of numerical differentiation. What are the limitations of numerical differentiation?
 
@@ -345,8 +367,12 @@
 | $f(x)$ | 2 | 1.8555 | 1.5970 | 1.3746 | 1.1831 | 0.9808 | 0.8131 |
 
 - **Exact value:** $\int_0^{0.6} 2e^{-1.5x}\,dx = \frac{2}{-1.5}(e^{-0.9} - 1) = \mathbf{0.791240}$.
-- **(i) Trapezoidal Rule (unequal segments):**
-  $$I_{\text{trap}} = \sum \frac{h_i}{2}(f_i + f_{i+1}) = \mathbf{0.792840}$$
+- **(i) Trapezoidal Rule (unequal segments, $I_{\text{trap}} = \sum \frac{x_{i+1}-x_i}{2}(f_i + f_{i+1})$):**
+  $$\begin{aligned}
+  I_{\text{trap}} &= \frac{0.05}{2}(2 + 1.8555) + \frac{0.10}{2}(1.8555 + 1.5970) + \frac{0.10}{2}(1.5970 + 1.3746) \\
+  &\quad + \frac{0.10}{2}(1.3746 + 1.1831) + \frac{0.125}{2}(1.1831 + 0.9808) + \frac{0.125}{2}(0.9808 + 0.8131) \\
+  &= 0.096388 + 0.172625 + 0.148580 + 0.127885 + 0.135244 + 0.112119 = \mathbf{0.792840}
+  \end{aligned}$$
 - **(ii) Mixed Simpson's Rules (highest accuracy):**
   - $[0, 0.05]$ ($1$ segment, $h=0.05$) $\to$ Trapezoidal: $0.5(2 + 1.8555)(0.05) = 0.096388$
   - $[0.05, 0.35]$ ($3$ segments, $h=0.1$) $\to$ Simpson's $3/8$: $\frac{3(0.1)}{8}(1.8555 + 3(1.5970) + 3(1.3746) + 1.1831) = 0.448253$
@@ -431,7 +457,8 @@
   - $y = [1,\ 0.97297,\ 0.9,\ 0.8,\ 0.69231,\ 0.59016,\ 0.5]$
   - $\frac{\pi}{4} \approx \frac{3(1/6)}{10}[1 + 5(0.97297) + 0.9 + 6(0.8) + 0.69231 + 5(0.59016) + 0.5] = 0.7853996 \implies \pi \approx \mathbf{3.141598}$
 - **Simpson's $1/3$ rule with $9$ ordinates ($n = 8, h = 1/8$):**
-  - $\frac{\pi}{4} \approx \frac{1/8}{3}[y_0 + 4(y_1+y_3+y_5+y_7) + 2(y_2+y_4+y_6) + y_8] = 0.7853981 \implies \pi \approx \mathbf{3.141593}$
+  - $y = [1.00000,\ 0.98462,\ 0.94118,\ 0.87671,\ 0.80000,\ 0.71910,\ 0.64000,\ 0.56637,\ 0.50000]$
+  - $\frac{\pi}{4} \approx \frac{1/8}{3}\big[1 + 4(0.98462 + 0.87671 + 0.71910 + 0.56637) + 2(0.94118 + 0.80000 + 0.64000) + 0.5\big] = \frac{1}{24}(18.84955) = 0.7853981 \implies \pi \approx \mathbf{3.141593}$
 - **Comparison:** Both match $\pi = 3.14159265\dots$ to 5 decimal places; Simpson's $1/3$ with $n=8$ is slightly closer here.
 
 #### 42. **(p. 33, Q. 5(a) — 2018 Odd Semester (EEE 3109))** Why is numerical integration important for electrical engineers? Discuss the trapezoidal rule for integration.
@@ -475,9 +502,15 @@
 - **Derivation:** → *See Q.33 above.*
 - **Exact value:** $\frac{\pi}{4} = 0.785398$.
 - **Halving $h$ ($n = 2, 4, 8$):**
-  - $n = 2$ ($h = 0.5$): Trapezoidal $= \mathbf{0.683013}$, Simpson's $1/3 = \mathbf{0.744017}$
-  - $n = 4$ ($h = 0.25$): Trapezoidal $= \mathbf{0.748927}$, Simpson's $1/3 = \mathbf{0.770899}$
-  - $n = 8$ ($h = 0.125$): Trapezoidal $= \mathbf{0.772455}$, Simpson's $1/3 = \mathbf{0.780297}$
+  - **$n = 2$ ($h = 0.5$):** $y = [1.0,\ 0.86603,\ 0.0]$
+    - Trapezoidal: $\frac{0.5}{2}[1.0 + 2(0.86603) + 0.0] = \mathbf{0.683013}$
+    - Simpson's $1/3$: $\frac{0.5}{3}[1.0 + 4(0.86603) + 0.0] = \mathbf{0.744017}$
+  - **$n = 4$ ($h = 0.25$):** $y = [1.0,\ 0.96825,\ 0.86603,\ 0.66144,\ 0.0]$
+    - Trapezoidal: $\frac{0.25}{2}[1.0 + 2(0.96825 + 0.86603 + 0.66144) + 0.0] = \mathbf{0.748927}$
+    - Simpson's $1/3$: $\frac{0.25}{3}[1.0 + 4(0.96825 + 0.66144) + 2(0.86603) + 0.0] = \mathbf{0.770899}$
+  - **$n = 8$ ($h = 0.125$):** $y = [1.0,\ 0.99216,\ 0.96825,\ 0.92702,\ 0.86603,\ 0.78062,\ 0.66144,\ 0.48412,\ 0.0]$
+    - Trapezoidal: $\frac{0.125}{2}[1.0 + 2(0.99216 + 0.96825 + 0.92702 + 0.86603 + 0.78062 + 0.66144 + 0.48412) + 0.0] = \mathbf{0.772455}$
+    - Simpson's $1/3$: $\frac{0.125}{3}[1.0 + 4(0.99216 + 0.92702 + 0.78062 + 0.48412) + 2(0.96825 + 0.86603 + 0.66144) + 0.0] = \mathbf{0.780297}$
 
 #### 47. **(p. 41, Q. 6(a) — Semester Exam (EEE 3109, Pre-2016))** Suppose that, the current through a resistor is described by the function $i(t) = (60 - t)^2 + (60 - t)\sin\sqrt{t}$ and the resistance is a function of the current $R = 12i + 2i^{2/3}$. Compute the average voltage over $t = 0$ to $60$ using the multiple-segment Simpson's $1/3$ rule.
 
@@ -499,14 +532,14 @@
 | $i\text{(mA)}$ | 0.2 | 0.3683 | 0.3819 | 0.2282 | 0.0486 | 0.0082 | 0.1441 |
 
 - **Conversion:** $i$ is in $\text{mA}$ ($10^{-3}\text{ A}$) and $C = 10^{-5}\text{ F}$, so $\frac{1}{C}i(t) = 100 \cdot i_{\text{mA}}(t)$.
-- **Cumulative Trapezoidal integration** $v(t_k) = v(t_{k-1}) + 100\cdot\frac{0.2}{2}(i_{k-1} + i_k)$:
+- **Cumulative Trapezoidal integration** $v(t_k) = v(t_{k-1}) + 100\cdot\frac{0.2}{2}(i_{k-1} + i_k) = v(t_{k-1}) + 10(i_{k-1} + i_k)$:
   - $v(0) = \mathbf{0\text{ V}}$
-  - $v(0.2) = \mathbf{5.683\text{ V}}$
-  - $v(0.4) = \mathbf{13.185\text{ V}}$
-  - $v(0.6) = \mathbf{19.286\text{ V}}$
-  - $v(0.8) = \mathbf{22.054\text{ V}}$
-  - $v(1.0) = \mathbf{22.622\text{ V}}$
-  - $v(1.2) = \mathbf{24.145\text{ V}}$
+  - $v(0.2) = 0 + 10(0.2 + 0.3683) = \mathbf{5.683\text{ V}}$
+  - $v(0.4) = 5.683 + 10(0.3683 + 0.3819) = \mathbf{13.185\text{ V}}$
+  - $v(0.6) = 13.185 + 10(0.3819 + 0.2282) = \mathbf{19.286\text{ V}}$
+  - $v(0.8) = 19.286 + 10(0.2282 + 0.0486) = \mathbf{22.054\text{ V}}$
+  - $v(1.0) = 22.054 + 10(0.0486 + 0.0082) = \mathbf{22.622\text{ V}}$
+  - $v(1.2) = 22.622 + 10(0.0082 + 0.1441) = \mathbf{24.145\text{ V}}$
   *(Plot $v(t)$ vs $t$ using these 7 points.)*
 
 #### 49. **(p. 45, (b) — 2007 Regular Exam (EEE-251))** Estimate the value of the following integral by simpson's one third rule: $\int_0^{0.8} (0.2 + 25x - 200x^2 + 675x^3 - 900x^4 + 400x^5)\,dx$
@@ -542,15 +575,15 @@ print(f"Integral = {integral:.6f}")  # ~0.746824
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $i(t)$ | 0 | 2 | 3 | 5 | 7 | 8 | 10 | 11 |
 
-- **Formula:** $v(t) = \frac{1}{C}\int_0^t i(\tau)\,d\tau$ (assuming $v(0) = 0$). Using cumulative Trapezoidal rule ($h = 1$):
-  - $v(0) = 0$
-  - $v(1) = \frac{1}{C}(1.0)$
-  - $v(2) = \frac{1}{C}(3.5)$
-  - $v(3) = \frac{1}{C}(7.5)$
-  - $v(4) = \frac{1}{C}(13.5)$
-  - $v(5) = \frac{1}{C}(21.0)$
-  - $v(6) = \frac{1}{C}(30.0)$
-  - $v(7) = \frac{1}{C}(40.5)$
+- **Formula:** $v(t) = \frac{1}{C}\int_0^t i(\tau)\,d\tau$ (assuming $v(0) = 0$). Using cumulative Trapezoidal rule ($h = 1$, $v(t_k) = v(t_{k-1}) + \frac{1}{C}\cdot\frac{1}{2}(i_{k-1} + i_k)$):
+  - $v(0) = \mathbf{0}$
+  - $v(1) = 0 + \frac{1}{C}\cdot\frac{0+2}{2} = \mathbf{\frac{1.0}{C}}$
+  - $v(2) = \frac{1.0}{C} + \frac{1}{C}\cdot\frac{2+3}{2} = \mathbf{\frac{3.5}{C}}$
+  - $v(3) = \frac{3.5}{C} + \frac{1}{C}\cdot\frac{3+5}{2} = \mathbf{\frac{7.5}{C}}$
+  - $v(4) = \frac{7.5}{C} + \frac{1}{C}\cdot\frac{5+7}{2} = \mathbf{\frac{13.5}{C}}$
+  - $v(5) = \frac{13.5}{C} + \frac{1}{C}\cdot\frac{7+8}{2} = \mathbf{\frac{21.0}{C}}$
+  - $v(6) = \frac{21.0}{C} + \frac{1}{C}\cdot\frac{8+10}{2} = \mathbf{\frac{30.0}{C}}$
+  - $v(7) = \frac{30.0}{C} + \frac{1}{C}\cdot\frac{10+11}{2} = \mathbf{\frac{40.5}{C}}$
 
 #### 52. **(p. 52, (c) — 2003 Semester Exam (EEE-251C))** Write a computer program to evaluate the integral $I = \int_{-1}^{1} (1 - x^2)\cos x\,dx$ using Simpson's $1/3$ rule.
 
@@ -592,17 +625,21 @@ print(f"I = {integral:.6f}")
 
 #### 55. **(p. 58, (b) — 2001 Regular Exam (EEE-251C))** Integrate the following function over a range of $x = 1$ to $x = 9$. Use Simpson's $1/3^{\text{rd}}$ rule for (i) $h = 1$ and (ii) $h = 2$. Determine the value of the integration by analytical method also and compare the result with that obtained by numerical method: $\int(2x^2 + 3x + 10)\,dx$
 
-- **Analytical value:** $\left[\frac{2}{3}x^3 + \frac{3}{2}x^2 + 10x\right]_1^9 = \mathbf{685.3333}$.
-- **(i) $h = 1$ ($n = 8$):** Simpson's $1/3$ gives **$\mathbf{685.3333}$**.
-- **(ii) $h = 2$ ($n = 4$):** Simpson's $1/3$ gives **$\mathbf{685.3333}$**.
+- **Analytical value:** $\left[\frac{2}{3}x^3 + \frac{3}{2}x^2 + 10x\right]_1^9 = \left(486 + 121.5 + 90\right) - \left(\frac{2}{3} + 1.5 + 10\right) = 697.5 - 12.1667 = \mathbf{685.3333}$.
+- **(i) $h = 1$ ($n = 8$, $y = [15,\ 24,\ 37,\ 54,\ 75,\ 100,\ 129,\ 162,\ 199]$):**
+  $$I = \frac{1}{3}\big[15 + 4(24 + 54 + 100 + 162) + 2(37 + 75 + 129) + 199\big] = \frac{2056}{3} = \mathbf{685.3333}$$
+- **(ii) $h = 2$ ($n = 4$, $y = [15,\ 37,\ 75,\ 129,\ 199]$):**
+  $$I = \frac{2}{3}\big[15 + 4(37 + 129) + 2(75) + 199\big] = \frac{2}{3}(1028) = \mathbf{685.3333}$$
 - **Comparison:** Both match the analytical result **exactly** because Simpson's $1/3$ rule has $O(h^4)$ error proportional to $f^{(4)}(x)$, which is $0$ for any quadratic/cubic polynomial.
 
 #### 56. **(p. 59, (b) — 2000 Regular Exam (EEE-251C, 98 Series))** Evaluate $I = \int_0^1 \frac{1}{1 + x}\,dx$ correct to three decimal places. Use both simpsons and trapezoidal rules and compare their results with comments.
 
 - **Exact value:** $\ln(2) = \mathbf{0.69315}$.
-- **With $n = 6$ ($h = 1/6$):**
-  - **Trapezoidal:** $I_{\text{trap}} = \mathbf{0.69488}$ (rounded to 3 d.p.: $0.695$, error $= 0.00173$)
-  - **Simpson's $1/3$:** $I_{\text{simp}} = \mathbf{0.69317}$ (rounded to 3 d.p.: $\mathbf{0.693}$, error $= 0.00002$)
+- **With $n = 6$ ($h = 1/6$):** $f(x_i) = [1.00000,\ 0.85714,\ 0.75000,\ 0.66667,\ 0.60000,\ 0.54545,\ 0.50000]$.
+  - **Trapezoidal:**
+    $$I_{\text{trap}} = \frac{1/6}{2}\big[1 + 2(0.85714 + 0.75 + 0.66667 + 0.6 + 0.54545) + 0.5\big] = \mathbf{0.69488} \quad (\approx 0.695,\ \text{error } 0.00173)$$
+  - **Simpson's $1/3$:**
+    $$I_{\text{simp}} = \frac{1/6}{3}\big[1 + 4(0.85714 + 0.66667 + 0.54545) + 2(0.75 + 0.6) + 0.5\big] = \mathbf{0.69317} \quad (\approx \mathbf{0.693},\ \text{error } 0.00002)$$
 - **Comment:** Simpson's $1/3$ achieves exact 3-decimal-place accuracy ($0.693$) with $n=6$, whereas Trapezoidal still has error in the 3rd decimal place ($0.695$).
 
 #### 57. **(p. 60, (b) — 1999 Semester Exam (EEE-251C, 97 Series))** Derive Simpson's rule for numerical integration. Write a computer program to evaluate the integral $I = \int_{x_0}^{x_n} y\,dx = \frac{h}{2}\left(y_0 + 2(y_1 + y_2 + \dots) + y_n\right)$ using trapezoidal rule.
@@ -636,8 +673,8 @@ def trapezoidal(f, a, b, n):
 | $a(t)$ in km/sec | 40.00 | 45.25 | 48.5 | 51.25 | 54.35 | 59.48 | 61.5 | 64.3 |
 
 - **Trapezoidal rule ($h = 5\text{ s}$):**
-  - Velocity $v(35) = \mathbf{1862.4\text{ km/s}}$ (from Q.54 table).
-  - Position $s(35) = 5\left[\frac{0 + 1862.4}{2} + 213.125 + \dots + 1547.9\right] = \mathbf{30214.625\text{ km}}$.
+  - Velocity $v(35) = \mathbf{1862.4\text{ km/s}}$ (from Q.54 table: $v = [0,\ 213.125,\ 447.5,\ 696.875,\ 960.875,\ 1245.45,\ 1547.9,\ 1862.4]$).
+  - Position $s(35) = \frac{5}{2}\big[0 + 2(213.125 + 447.5 + 696.875 + 960.875 + 1245.45 + 1547.9) + 1862.4\big] = \mathbf{30214.625\text{ km}}$.
 - **Simpson's rule ($n = 7$, use Simpson's $1/3$ on $[0, 30]$ + Trapezoidal on $[30, 35]$, or Simpson's $1/3$ on $[0, 20]$ + $3/8$ on $[20, 35]$):**
   - $v(35) = \frac{5}{3}[40 + 4(45.25) + 2(48.5) + 4(51.25) + 54.35] + \frac{3(5)}{8}[54.35 + 3(59.48) + 3(61.5) + 64.3] = 962.25 + 902.981 = \mathbf{1865.23\text{ km/s}}$.
   - Integrating $v(t)$ similarly gives $s(35) \approx \mathbf{30225\text{ km}}$.
@@ -689,10 +726,15 @@ def trapezoidal(f, a, b, n):
 | $I(t)$ | 0 | 3.93 | 6.32 | 7.77 | 8.65 | 9.18 | 9.50 | 9.70 | 9.82 | 9.89 | 9.93 | 9.96 | 9.98 |
 
 - **Energy formula:** $E_R = \int_0^6 I^2(t)R\,dt = 10 \int_0^6 I^2(t)\,dt$.
-- **Using $h = 2.0, 1.0, 0.5\text{ s}$ (halving twice for 3 levels, $O(h^6)$) on $\int_0^6 I^2\,dt$:**
-  - $R_{0,0}$ ($h=2.0$): $442.1102$
-  - $R_{1,0}$ ($h=1.0$): $449.8524 \implies R_{1,1} = \frac{4(449.8524) - 442.1102}{3} = 452.4331$
-  - $R_{2,0}$ ($h=0.5$): $450.5232 \implies R_{2,1} = 450.7467 \implies R_{2,2} = \frac{16(450.7467) - 452.4331}{15} = 450.6343$
+- **Compute $I^2(t)$ at $t = 0, 0.5, \dots, 6.0$:**
+  - $I^2 = [0,\ 15.4449,\ 39.9424,\ 60.3729,\ 74.8225,\ 84.2724,\ 90.2500,\ 94.0900,\ 96.4324,\ 97.8121,\ 98.6049,\ 99.2016,\ 99.6004]$
+- **Trapezoidal levels ($h = 2.0, 1.0, 0.5\text{ s}$) on $\int_0^6 I^2\,dt$:**
+  - $R_{0,0}$ ($h=2.0$): $\frac{2.0}{2}[0 + 2(74.8225 + 96.4324) + 99.6004] = 442.1102$
+  - $R_{1,0}$ ($h=1.0$): $\frac{1.0}{2}[0 + 2(39.9424 + 74.8225 + 90.25 + 96.4324 + 98.6049) + 99.6004] = 449.8524$
+  - $R_{2,0}$ ($h=0.5$): $\frac{0.5}{2}[0 + 2\sum_{k=1}^{11} I_k^2 + 99.6004] = 450.5232$
+- **Richardson Extrapolation:**
+  - Level 2 ($O(h^4)$): $R_{1,1} = \frac{4(449.8524) - 442.1102}{3} = 452.4331$, $\quad R_{2,1} = \frac{4(450.5232) - 449.8524}{3} = 450.7467$
+  - Level 3 ($O(h^6)$): $R_{2,2} = \frac{16(450.7467) - 452.4331}{15} = 450.6343$
 - **Total energy ($R = 10\ \Omega$):** $E_R = 10 \times 450.6343 = \mathbf{4506.34\text{ J}}$
   *(Note: Using $h = 6, 3, 1.5\text{ s}$ gives $R_{2,2} = 456.1415 \implies E_R = 4561.42\text{ J}$.)*
 
@@ -770,33 +812,52 @@ def trapezoidal(f, a, b, n):
 #### 72. **(p. 43, (b) — 2008 Semester Exam (EEE 251))** Evaluate $I = \int_0^1 \int_0^1 e^{x+y}\,dx\,dy$ using trapezoidal rule and Simpson's rule. Consider $h = 0.5$. Make a comment on the results obtained by two methods.
 
 - **Exact value:** $(e - 1)^2 = \mathbf{2.95249}$.
-- **Grid values ($x, y \in \{0, 0.5, 1.0\}$):** $f(x, y) = e^{x+y}$.
-- **Trapezoidal rule ($h = 0.5$):** $I_{\text{trap}} = \mathbf{3.07627}$ (Error $= 4.19\%$).
-- **Simpson's $1/3$ rule ($h = 0.5$):** $I_{\text{simp}} = \mathbf{2.95448}$ (Error $= 0.067\%$).
+- **Grid values ($h = k = 0.5$, $x, y \in \{0, 0.5, 1.0\}$):**
+
+| $x \backslash y$ | $0$ | $0.5$ | $1.0$ |
+| --- | --- | --- | --- |
+| $0$ | $1.00000$ | $1.64872$ | $2.71828$ |
+| $0.5$ | $1.64872$ | $2.71828$ | $4.48169$ |
+| $1.0$ | $2.71828$ | $4.48169$ | $7.38906$ |
+
+- **Trapezoidal rule ($h = 0.5$):**
+  - Integrate rows along $y$: $I_0 = 0.25[1 + 2(1.64872) + 2.71828] = 1.75393$, $I_{0.5} = 2.89174$, $I_{1.0} = 4.76768$.
+  - Integrate along $x$: $I_{\text{trap}} = 0.25[1.75393 + 2(2.89174) + 4.76768] = \mathbf{3.07627}$ (Error $= 4.19\%$).
+- **Simpson's $1/3$ rule ($h = 0.5$):**
+  - Integrate rows along $y$: $I_0 = \frac{0.5}{3}[1 + 4(1.64872) + 2.71828] = 1.71886$, $I_{0.5} = 2.83393$, $I_{1.0} = 4.67235$.
+  - Integrate along $x$: $I_{\text{simp}} = \frac{0.5}{3}[1.71886 + 4(2.83393) + 4.67235] = \mathbf{2.95448}$ (Error $= 0.067\%$).
 - **Comment:** Simpson's $1/3$ is vastly more accurate ($O(h^4)$ vs $O(h^2)$) for the same grid size.
 
 #### 73. **(p. 46, (b) — 2007 Regular Exam (EEE-251))** Evaluate the double integral $\int_{x=0}^{8}\int_{y=0}^{6}(2xy + 2x - x^2 - 2y^2 + 72)\,dx\,dy$.
 
-- Using **Trapezoidal / Simpson's $1/3$ rule** ($h_x = 4, h_y = 3$, $n=2$ in each direction):
-  - Since the integrand is quadratic in $x$ and $y$, **Simpson's $1/3$ rule** gives the **exact** result:
-    $$I = \mathbf{2816}$$
+- **Grid values ($h_x = 4, h_y = 3$, $x \in \{0, 4, 8\}$, $y \in \{0, 3, 6\}$):**
+  - $y = 0$: $f(0,0) = 72,\ f(4,0) = 64,\ f(8,0) = 24$
+  - $y = 3$: $f(0,3) = 54,\ f(4,3) = 70,\ f(8,3) = 54$
+  - $y = 6$: $f(0,6) = 0,\ f(4,6) = 40,\ f(8,6) = 48$
+- **1D Simpson's $1/3$ along $x$ ($h_x = 4$):**
+  - $I(y=0) = \frac{4}{3}[72 + 4(64) + 24] = \frac{4}{3}(352) = 469.3333$
+  - $I(y=3) = \frac{4}{3}[54 + 4(70) + 54] = \frac{4}{3}(388) = 517.3333$
+  - $I(y=6) = \frac{4}{3}[0 + 4(40) + 48] = \frac{4}{3}(208) = 277.3333$
+- **1D Simpson's $1/3$ along $y$ ($h_y = 3$):**
+  $$I = \frac{3}{3}\big[469.3333 + 4(517.3333) + 277.3333\big] = \mathbf{2816} \quad (\text{exact, since integrand is quadratic})$$
 
 #### 74. **(p. 46, (c) — 2007 Regular Exam (EEE-251))** Determine the rms value of the voltage $v = 10\sin(2\pi \times 50t)$ using Romberg integration formula. Check your result confirming $V_{\text{rms}} = V_m/\sqrt{2}$.
 
 - **RMS definition over half-period $[0, 0.01\text{ s}]$ ($T/2 = 1/100\text{ s}$):**
   $$V_{\text{rms}} = \sqrt{\frac{1}{0.01}\int_0^{0.01} 100\sin^2(100\pi t)\,dt}$$
 - **Romberg integration on $f(t) = 100\sin^2(100\pi t)$:**
-  - $h = 0.01$ ($n=1$): $R_{0,0} = 0$
-  - $h = 0.005$ ($n=2$): $R_{1,0} = 0.5 \implies R_{1,1} = \frac{4(0.5)-0}{3} = 0.6667$
-  - $h = 0.0025$ ($n=4$): $R_{2,0} = 0.5 \implies R_{2,1} = 0.5 \implies R_{2,2} = \frac{16(0.5)-0.6667}{15} = 0.4889$ (converges to $0.5000$ at $n=8$)
+  - $h = 0.01$ ($n=1$): $R_{0,0} = \frac{0.01}{2}[0 + 0] = 0$
+  - $h = 0.005$ ($n=2$): $R_{1,0} = \frac{0.005}{2}[0 + 2(100) + 0] = 0.5 \implies R_{1,1} = \frac{4(0.5)-0}{3} = 0.6667$
+  - $h = 0.0025$ ($n=4$): $R_{2,0} = \frac{0.0025}{2}[0 + 2(50 + 100 + 50) + 0] = 0.5 \implies R_{2,1} = \frac{4(0.5)-0.5}{3} = 0.5 \implies R_{2,2} = \frac{16(0.5)-0.6667}{15} = 0.4889$ (and $R_{3,0}=0.5 \implies R_{3,2} = 0.5000$)
 - **Result:** $V_{\text{rms}} = \sqrt{\frac{0.5}{0.01}} = \sqrt{50} = \mathbf{7.071\text{ V}} = \frac{10}{\sqrt{2}}$.
 
 #### 75. **(p. 47, (b) — 2006 Semester Exam (EEE 251))** Evaluate the integral of $f(x) = 0.2 + 25x - 200x^2$ from $a = 0$ to $b = 0.8$ using Romberg integration.
 
+- **Function values:** $f(0) = 0.2$, $f(0.2) = -2.8$, $f(0.4) = -21.8$, $f(0.6) = -56.8$, $f(0.8) = -107.8$.
 - **Trapezoidal values:**
-  - $n = 1$ ($h=0.8$): $R_{0,0} = 0.4(0.2 - 107.8) = -43.04$
-  - $n = 2$ ($h=0.4$): $R_{1,0} = -30.24$
-  - $n = 4$ ($h=0.2$): $R_{2,0} = -27.04$
+  - $n = 1$ ($h=0.8$): $R_{0,0} = \frac{0.8}{2}(0.2 - 107.8) = -43.04$
+  - $n = 2$ ($h=0.4$): $R_{1,0} = \frac{0.4}{2}[0.2 + 2(-21.8) - 107.8] = -30.24$
+  - $n = 4$ ($h=0.2$): $R_{2,0} = \frac{0.2}{2}[0.2 + 2(-2.8 - 21.8 - 56.8) - 107.8] = -27.04$
 - **Extrapolation:**
   - $R_{1,1} = \frac{4(-30.24) - (-43.04)}{3} = \mathbf{-25.9733}$
   - $R_{2,1} = \frac{4(-27.04) - (-30.24)}{3} = \mathbf{-25.9733}$

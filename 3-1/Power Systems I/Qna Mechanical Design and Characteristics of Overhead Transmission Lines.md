@@ -160,7 +160,10 @@
   - $V_4 = (1 + 0.6 + 0.05 + 0.001)V_1 = 1.651\,V_1$
   - Total $V = 5.061\,V_1$
 - **(i) Percentage Voltage Distribution:**
-  - $V_1 = \mathbf{19.76\%}$, $V_2 = \mathbf{21.73\%}$, $V_3 = \mathbf{25.88\%}$, $V_4 = \mathbf{32.62\%}$
+  - $V_1 = \frac{1.000}{5.061} \times 100\% = \mathbf{19.76\%}$
+  - $V_2 = \frac{1.100}{5.061} \times 100\% = \mathbf{21.73\%}$
+  - $V_3 = \frac{1.310}{5.061} \times 100\% = \mathbf{25.88\%}$
+  - $V_4 = \frac{1.651}{5.061} \times 100\% = \mathbf{32.62\%}$
 - **(ii) String Efficiency:**
   $$\eta = \frac{5.061}{4 \times 1.651} \times 100\% = \mathbf{76.64\%}$$
 
@@ -189,7 +192,9 @@
   $$V_3 C + V_3(0.3C) = V_2 C + (V_1 + V_2)(0.2C) \implies 1.3 V_3 = 1.2 V_2 + 0.2 V_1$$
 - **Solving in terms of $V_1$:**
   - Substitute $V_3 = \frac{1.2 V_2 + 0.2 V_1}{1.3}$ into the first equation:
-    $$1.1 V_2 + 0.1\left(\frac{1.2 V_2 + 0.2 V_1}{1.3}\right) = 1.2 V_1 \implies 1.55 V_2 = 1.54 V_1 \implies V_2 = 0.9935\,V_1$$
+    $$1.1 V_2 + 0.1\left(\frac{1.2 V_2 + 0.2 V_1}{1.3}\right) = 1.2 V_1$$
+    Multiplying through by $1.3$:
+    $$1.43 V_2 + 0.12 V_2 + 0.02 V_1 = 1.56 V_1 \implies 1.55 V_2 = 1.54 V_1 \implies V_2 = 0.9935\,V_1$$
   - $V_3 = \frac{1.2(0.9935) + 0.2}{1.3}\,V_1 = 1.0710\,V_1$
   - Total voltage: $V = V_1 + V_2 + V_3 = 3.0645\,V_1$
 - **String Efficiency:**
@@ -208,7 +213,7 @@
 #### 17. (p. 27, Q.1 (b) — Odd Semester Exam 2017 (EEE 4141)) After deducing string efficiency formulae for 3 disc suspension type insulator show that shorter string has more efficiency than the larger one.
 
 - **3-Disc String Efficiency Formula:**
-  From Q.14, $V = V_1(3 + 4K + K^2)$ and $V_3 = V_1(1 + 3K + K^2)$:
+  From Q.14, $V = V_1 + V_2 + V_3 = V_1\left[1 + (1 + K) + (1 + 3K + K^2)\right] = V_1(3 + 4K + K^2)$ and $V_3 = V_1(1 + 3K + K^2)$:
   $$\eta_3 = \frac{3 + 4K + K^2}{3(1 + 3K + K^2)} \times 100\%$$
 - **Shorter vs. Longer String:**
   For a 2-disc string, $\eta_2 = \frac{2 + K}{2(1 + K)}$. Comparing $\eta_2, \eta_3, \eta_4$ (e.g., for $K = 0.1$):
@@ -244,7 +249,9 @@
 
 - **Given:** $n = 3$, highest-stressed unit (nearest bus-bar/live end) $= 13.1\text{ kV}$, middle unit $= 11\text{ kV}$.
 - **Find $K$:**
-  $$\frac{1 + 3K + K^2}{1 + K} = \frac{13.1}{11} \implies 11K^2 + 19.9K - 2.1 = 0 \implies K = 0.1000$$
+  $$\frac{1 + 3K + K^2}{1 + K} = \frac{13.1}{11} \implies 11(1 + 3K + K^2) = 13.1(1 + K)$$
+  $$11K^2 + 33K + 11 = 13.1K + 13.1 \implies 11K^2 + 19.9K - 2.1 = 0$$
+  $$K = \frac{-19.9 + \sqrt{19.9^2 - 4(11)(-2.1)}}{2(11)} = \frac{-19.9 + \sqrt{396.01 + 92.4}}{22} = \frac{-19.9 + 22.1}{22} = 0.1000$$
 - **Remaining Unit Voltage:**
   - $V_{\text{earth-end}} = \frac{11}{1 + 0.1} = 10.0\text{ kV}$
 - **Bus-Bar Voltage:**
@@ -401,11 +408,12 @@
   Consider an elemental section of conductor of arc length $ds$ at distance $x$ from the lowest point $O$ (origin), where tension is horizontal ($H$). Let $W$ be weight per unit length, and $s$ be the arc length from $O$ to $(x, y)$.
   - **Force equilibrium at $(x, y)$:**
     $$T\cos\theta = H, \qquad T\sin\theta = Ws \implies \tan\theta = \frac{dy}{dx} = \frac{Ws}{H}$$
-  - **Using $ds = \sqrt{1 + (dy/dx)^2}\,dx$:**
+  - **Using $ds = \sqrt{1 + (dy/dx)^2}\,dx$, differentiate with respect to $x$:**
     $$\frac{d^2y}{dx^2} = \frac{W}{H}\frac{ds}{dx} = \frac{W}{H}\sqrt{1 + \left(\frac{dy}{dx}\right)^2}$$
-  - Integrating with $dy/dx = 0$ at $x = 0$:
-    $$\sinh^{-1}\left(\frac{dy}{dx}\right) = \frac{Wx}{H} \implies \frac{dy}{dx} = \sinh\left(\frac{Wx}{H}\right)$$
-  - Integrating again with $y = 0$ at $x = 0$:
+  - Let $p = \frac{dy}{dx}$; separating variables gives $\frac{dp}{\sqrt{1 + p^2}} = \frac{W}{H}\,dx$. Integrating both sides:
+    $$\sinh^{-1}\left(\frac{dy}{dx}\right) = \frac{Wx}{H} + C_1$$
+    At the lowest point ($x = 0$), $\frac{dy}{dx} = 0 \implies C_1 = 0$, so $\frac{dy}{dx} = \sinh\left(\frac{Wx}{H}\right)$.
+  - Integrating again: $y = \frac{H}{W}\cosh\left(\frac{Wx}{H}\right) + C_2$. Since $y = 0$ at $x = 0$, $C_2 = -\frac{H}{W}$:
     $$y = \frac{H}{W}\left[\cosh\left(\frac{Wx}{H}\right) - 1\right]$$
 
 #### 34. (p. 23, Q.2 (b) — Odd Semester Exam 2019 (EEE 4141)) Give reasons for the followings (i) ACSR conductors are preferred for transmission and distribution lines. (ii) Conductors are not fully stretched between supports. *(Exact duplicate also on: p. 13, Q.2 (b) (Topic-Wise PYQ, Series 15))*
@@ -483,6 +491,8 @@
   $$W_t = \sqrt{(W_c + W_i)^2 + W_w^2}$$
 - **Location of Lowest Point $O$:**
   Using $x_1 + x_2 = L$ and $S_2 - S_1 = \frac{W_t(x_2^2 - x_1^2)}{2T} = h$:
+  $$\frac{W_t(x_2 - x_1)(x_2 + x_1)}{2T} = h \implies x_2 - x_1 = \frac{2Th}{W_t L}$$
+  Solving $x_2 + x_1 = L$ and $x_2 - x_1 = \frac{2Th}{W_t L}$ simultaneously:
   $$x_1 = \frac{L}{2} - \frac{Th}{W_t L}, \qquad x_2 = \frac{L}{2} + \frac{Th}{W_t L}$$
 - **Slant Sags & Vertical Sags:**
   $$S_1 = \frac{W_t x_1^2}{2T}, \qquad S_2 = \frac{W_t x_2^2}{2T}, \qquad S_{\text{vertical},1,2} = S_{1,2} \cdot \frac{W_c + W_i}{W_t}$$

@@ -45,6 +45,8 @@
 - Line current: $\vec{I}_{12} = \frac{|V_1|\angle\delta_1 - |V_2|\angle\delta_2}{jX}$.
 - Complex power leaving bus 1:
   $$S_{12} = \vec{V}_1 \vec{I}_{12}^* = |V_1|\angle\delta_1 \left(\frac{|V_1|\angle{-\delta_1} - |V_2|\angle{-\delta_2}}{-jX}\right) = \frac{|V_1|^2 - |V_1||V_2|\angle(\delta_1 - \delta_2)}{-jX}$$
+  Expanding $\angle(\delta_1 - \delta_2) = \cos(\delta_1 - \delta_2) + j\sin(\delta_1 - \delta_2)$ and multiplying numerator and denominator by $j$ ($\frac{1}{-j} = j$):
+  $$S_{12} = \frac{j\left[|V_1|^2 - |V_1||V_2|\cos(\delta_1 - \delta_2) - j|V_1||V_2|\sin(\delta_1 - \delta_2)\right]}{X}$$
   $$S_{12} = \frac{|V_1||V_2|\sin(\delta_1 - \delta_2)}{X} + j\frac{|V_1|^2 - |V_1||V_2|\cos(\delta_1 - \delta_2)}{X}$$
 - **(i) Real Power:** $P_{12} = \frac{|V_1||V_2|}{X}\sin(\delta_1 - \delta_2) \implies \mathbf{P_{12} \propto \sin(\delta_1 - \delta_2)}$.
 - **(ii) Reactive Power:** For small $\delta_1 - \delta_2$, $\cos(\delta_1 - \delta_2) \approx 1$:
@@ -106,12 +108,18 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 #### 13. **(p. 19, Q.4 b) — Odd Semester Exam 2021 (EEE 4141))** Find the limiting condition on real power transmission through a radial system for maintaining voltage stability. *(Exact duplicate also on: p. 10, Q.4 b) (Topic-Wise PYQ, Series 17))*
 
-- Consider a lossless radial line of reactance $X$ feeding a load $P + jQ$ ($Q = P\tan\phi$) from a constant source $E$:
+- Consider a lossless radial line of reactance $X$ feeding a load $P + jQ$ ($Q = P\tan\phi$) at receiving-end voltage $V$ from a constant source $E$:
+  $$P = \frac{E V}{X}\sin\delta \implies \sin\delta = \frac{PX}{EV}, \qquad Q = \frac{V(E\cos\delta - V)}{X} \implies \cos\delta = \frac{QX + V^2}{EV}$$
+- Eliminating $\delta$ using $\sin^2\delta + \cos^2\delta = 1$:
+  $$\left(\frac{PX}{EV}\right)^2 + \left(\frac{QX + V^2}{EV}\right)^2 = 1 \implies P^2 X^2 + Q^2 X^2 + 2QXV^2 + V^4 = E^2 V^2$$
   $$V^4 + (2QX - E^2)V^2 + (P^2 + Q^2)X^2 = 0$$
-- For real positive $V^2$ (voltage stability), the discriminant must be $\ge 0$:
-  $$(2QX - E^2)^2 - 4(P^2 + Q^2)X^2 \ge 0$$
-- At unity power factor ($Q = 0$): $E^4 - 4 P^2 X^2 \ge 0 \implies \mathbf{P_{\max} = \frac{E^2}{2X}}$ (occurring at critical voltage $V_{\text{cr}} = \frac{E}{\sqrt{2}}$ and load impedance $Z_L = X$).
-- In general (with $\tan\phi = Q/P$): $\mathbf{P_{\max} = \frac{E^2}{2X}\frac{\cos\phi}{1 + \sin\phi}}$.
+- For real positive $V^2$ (voltage stability), the discriminant of this quadratic in $V^2$ must be $\ge 0$:
+  $$(2QX - E^2)^2 - 4(P^2 + Q^2)X^2 \ge 0 \implies E^4 - 4E^2 QX - 4P^2 X^2 \ge 0$$
+- At unity power factor ($Q = 0$): $E^4 - 4 P^2 X^2 \ge 0 \implies \mathbf{P_{\max} = \frac{E^2}{2X}}$ (occurring at critical voltage $V_{\text{cr}} = \sqrt{\frac{E^2}{2}} = \frac{E}{\sqrt{2}}$ and load impedance $Z_L = X$).
+- In general (substituting $Q = P\tan\phi$):
+  $$4P^2 X^2 + 4E^2 X \tan\phi \cdot P - E^4 \le 0$$
+  Solving the quadratic for the positive root:
+  $$P_{\max} = \frac{-4E^2 X \tan\phi + \sqrt{16E^4 X^2 \tan^2\phi + 16 E^4 X^2}}{8X^2} = \frac{E^2}{2X}\left(\sqrt{1 + \tan^2\phi} - \tan\phi\right) = \mathbf{\frac{E^2}{2X}\frac{\cos\phi}{1 + \sin\phi}}$$
 
 #### 14. **(p. 19, Q.4 c) — Odd Semester Exam 2021 (EEE 4141))** Illustrate the basic implementation of phase angle regulator can make it theoretically possible to keep the power at its maximum value at any angle. *(Exact duplicate also on: p. 10, Q.4 c) (Topic-Wise PYQ, Series 17))*
 
@@ -219,7 +227,7 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 > - **Swing Equation (SMIB):** $\frac{H}{\pi f}\frac{d^2\delta}{dt^2} = P_m - P_e$ (rad) or $\mathbf{\frac{H}{180 f}\frac{d^2\delta}{dt^2} = P_m - P_e}$ (elec. deg), where $M = \frac{GH}{180f}$ (or $\frac{H}{180f}$ in pu).
 > - **Power Angle Equation:** $P_e = P_{\max}\sin\delta$, where $P_{\max} = \frac{|E'||V|}{X_{\text{eq}}}$.
 > - **Equal Area Criterion:** System is transiently stable if **decelerating area $A_2 \ge$ accelerating area $A_1$**.
->   - Critical clearing angle (faulted $P_e = 0$, post-fault = pre-fault): $\delta_{cr} = \cos^{-1}\left[(\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0\right]$? Wait: $\delta_{\max} = \pi - \delta_0$, so $\cos\delta_{cr} = \frac{P_m(\delta_{\max} - \delta_0) + P_{\max,\text{post}}\cos\delta_{\max} - P_{\max,f}\cos\delta_0}{P_{\max,\text{post}} - P_{\max,f}}$.
+>   - Critical clearing angle: $\cos\delta_{cr} = \frac{P_m(\delta_{\max} - \delta_0) + P_{\max,\text{post}}\cos\delta_{\max} - P_{\max,f}\cos\delta_0}{P_{\max,\text{post}} - P_{\max,f}}$ (where $\delta_{\max} = \pi - \sin^{-1}(P_m/P_{\max,\text{post}})$; when $P_{\max,f} = 0$ and $P_{\max,\text{post}} = P_{\max}$, $\delta_{cr} = \cos^{-1}\left[(\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0\right]$).
 >   - Critical clearing time (for $P_e = 0$ during fault): $t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_s P_m}}$.
 > - **Natural Frequency of Oscillation:** $\omega_n = \sqrt{\frac{\omega_s S_p}{2H}}\text{ rad/s}$, where $S_p = \frac{dP_e}{d\delta} = P_{\max}\cos\delta_0$ is the synchronizing power coefficient.
 
@@ -260,8 +268,11 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 - For stability, the rotor must come to rest ($\frac{d\delta}{dt} = 0$) at some $\delta_m \le \delta_{\max}$:
   $$\int_{\delta_0}^{\delta_{cr}} (P_m - P_{e,\text{fault}})\,d\delta = \int_{\delta_{cr}}^{\delta_{\max}} (P_{e,\text{post}} - P_m)\,d\delta \implies \mathbf{A_1 = A_2}$$
 - **Critical Clearing Angle (for $P_{e,\text{fault}} = 0$, $P_{e,\text{post}} = P_{\max}\sin\delta$, $\delta_{\max} = \pi - \delta_0$):**
-  $$P_m(\delta_{cr} - \delta_0) = \int_{\delta_{cr}}^{\pi - \delta_0} (P_{\max}\sin\delta - P_m)\,d\delta \implies \cos\delta_{cr} = \frac{P_m(\pi - 2\delta_0)}{P_{\max}} - \cos\delta_0 = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0$$
-  $$\mathbf{\delta_{cr} = \cos^{-1}\left[(\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0\right]}$$
+  $$P_m(\delta_{cr} - \delta_0) = \int_{\delta_{cr}}^{\pi - \delta_0} (P_{\max}\sin\delta - P_m)\,d\delta = P_{\max}\left[-\cos\delta\right]_{\delta_{cr}}^{\pi - \delta_0} - P_m(\pi - \delta_0 - \delta_{cr})$$
+  Using $\cos(\pi - \delta_0) = -\cos\delta_0$ and $P_m\delta_{cr}$ canceling on both sides:
+  $$P_m(\pi - 2\delta_0) = P_{\max}(\cos\delta_{cr} + \cos\delta_0) \implies \cos\delta_{cr} = \frac{P_m}{P_{\max}}(\pi - 2\delta_0) - \cos\delta_0$$
+  Since $P_m = P_{\max}\sin\delta_0$:
+  $$\cos\delta_{cr} = (\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0 \implies \mathbf{\delta_{cr} = \cos^{-1}\left[(\pi - 2\delta_0)\sin\delta_0 - \cos\delta_0\right]}$$
 
 #### 32. **(p. 19, Q.2 c) — Odd Semester Exam 2021 (EEE 4141))** **[figure Involved]** A power system is shown below having both terminal voltage and infinite bus voltage of 1 per unit. The delivered power is 0.8 per unit. If a three phase fault occurs on the power system at the transmission line as indicated in the following figure. Determine (i) the power angle equation and (ii) the swing equation during fault. Let $H = 5.00\text{ MJ/MVA}$.
 
@@ -269,7 +280,8 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 - **From Figure (Admittances marked):** $y_{13} = -j3.333$, $y_{23} = -j2.0$, $y_{30} = -j6.67$ (fault branch at bus 3), $y_{20} = -j2.857$.
 - **Kron Reduction (eliminating bus 3):**
-  $$y_{12,\text{fault}} = \frac{y_{13} \cdot y_{23}}{y_{13} + y_{23} + y_{30}} = \frac{(-j3.333)(-j2.0)}{-j(3.333 + 2.0 + 6.667)} = -j0.5556\text{ pu} \implies X_{12} = 1.80\text{ pu}$$
+  $$y_{12,\text{fault}} = \frac{y_{13} \cdot y_{23}}{y_{13} + y_{23} + y_{30}} = \frac{(-j3.333)(-j2.0)}{-j(3.333 + 2.0 + 6.667)} = \frac{-6.666}{-j12.000} = -j0.5555\text{ pu}$$
+  $$X_{12} = \frac{1}{0.5555} = 1.80\text{ pu}$$
 - **(i) Power Angle Equation during fault** (with $|V_1| = |V_2| = 1.0\text{ pu}$):
   $$P_e = \frac{|V_1||V_2|}{X_{12}}\sin\delta = \frac{1.0 \times 1.0}{1.80}\sin\delta = \mathbf{0.556\sin\delta\text{ pu}}$$
 - **(ii) Swing Equation during fault** ($H = 5.0$, $f = 50\text{ Hz}$, $P_m = 0.8\text{ pu}$):
@@ -288,12 +300,17 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 ![[attachments/fig_p21_q1_b.png]]
 
-- **Find $E'$:** $X_{\text{ext}} = 0.1 + (0.4 \parallel 0.4) = 0.3\text{ pu}$. $P = \frac{1\cdot 1}{0.3}\sin\theta_t = 1.0 \implies \theta_t = 17.46^\circ$, $\vec{V}_t = 1.0\angle 17.46^\circ$.
-  $$\vec{I} = \frac{1.0\angle 17.46^\circ - 1.0\angle 0^\circ}{j0.3} = 1.0 + j0.1535\text{ pu}, \qquad \vec{E}' = \vec{V}_t + j0.2\vec{I} = \mathbf{1.050\angle 28.44^\circ\text{ pu}}$$
+- **Find $E'$:**
+  - External reactance: $X_{\text{ext}} = 0.1 + (0.4 \parallel 0.4) = 0.1 + 0.2 = 0.3\text{ pu}$.
+  - From $P = \frac{|V_t||V_\infty|}{X_{\text{ext}}}\sin\theta_t = 1.0 \implies \frac{1\cdot 1}{0.3}\sin\theta_t = 1.0 \implies \sin\theta_t = 0.3 \implies \theta_t = 17.46^\circ$, so $\vec{V}_t = 1.0\angle 17.46^\circ = 0.9539 + j0.3000\text{ pu}$.
+  - Line current:
+    $$\vec{I} = \frac{\vec{V}_t - \vec{V}_\infty}{jX_{\text{ext}}} = \frac{(0.9539 + j0.3000) - 1.0}{j0.3} = \frac{-0.0461 + j0.3000}{j0.3} = 1.0 + j0.1535\text{ pu}$$
+  - Internal EMF:
+    $$\vec{E}' = \vec{V}_t + jX_d'\vec{I} = (0.9539 + j0.3000) + j0.2(1.0 + j0.1535) = 0.9232 + j0.5000 = \mathbf{1.050\angle 28.44^\circ\text{ pu}}$$
 - **(i) Pre-fault:** $X_{\text{pre}} = 0.2 + 0.1 + 0.2 = 0.5\text{ pu} \implies P_{\max,\text{pre}} = \frac{1.050}{0.5} = 2.10\text{ pu}$.
-  - Power angle eq.: $\mathbf{P_e = 2.10\sin\delta}$; Swing eq.: $\frac{5}{9000}\ddot{\delta} = 1.0 - 2.10\sin\delta \implies \mathbf{\ddot{\delta} = 1800(1.0 - 2.10\sin\delta)}$.
+  - Power angle eq.: $\mathbf{P_e = 2.10\sin\delta}$; Swing eq.: $\frac{5}{180 \times 50}\ddot{\delta} = 1.0 - 2.10\sin\delta \implies \mathbf{\ddot{\delta} = 1800(1.0 - 2.10\sin\delta)}$.
 - **(ii) During fault (3-$\phi$ fault at midpoint F):** Eliminating bus 1 ($Y_{1E}=1/0.3, Y_{12}=1/0.4, Y_{10}=1/0.2$):
-  $$X_{\text{fault}} = \frac{1/0.3 + 1/0.4 + 1/0.2}{(1/0.3)(1/0.4)} = 1.30\text{ pu} \implies P_{\max,\text{fault}} = \frac{1.050}{1.30} = 0.808\text{ pu}$$
+  $$X_{\text{fault}} = \frac{Y_{1E} + Y_{12} + Y_{10}}{Y_{1E} Y_{12}} = \frac{3.333 + 2.5 + 5.0}{3.333 \times 2.5} = \frac{10.833}{8.333} = 1.30\text{ pu} \implies P_{\max,\text{fault}} = \frac{1.050}{1.30} = 0.808\text{ pu}$$
   - Power angle eq.: $\mathbf{P_e = 0.808\sin\delta}$; Swing eq.: $\mathbf{\ddot{\delta} = 1800(1.0 - 0.808\sin\delta)}$.
 - **(iii) Post-fault (faulted line cleared):** $X_{\text{post}} = 0.2 + 0.1 + 0.4 = 0.7\text{ pu} \implies P_{\max,\text{post}} = \frac{1.050}{0.7} = 1.50\text{ pu}$.
   - Power angle eq.: $\mathbf{P_e = 1.50\sin\delta}$; Swing eq.: $\mathbf{\ddot{\delta} = 1800(1.0 - 1.50\sin\delta)}$.
@@ -324,10 +341,12 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 #### 38. **(p. 21, Q.2 (c) — Odd Semester Exam 2020 (EEE-4141))** A loss-free generator supplies $50\text{ MW}$ to an infinite bus, the steady-state limit of the system being $100\text{ MW}$. Determine whether the generator will remain in synchronism if the prime mover input is abruptly increased by $30\text{ MW}$.
 
-- **Given:** $P_0 = 50\text{ MW}$, $P_{\max} = 100\text{ MW}$, $P_m' = 50 + 30 = 80\text{ MW}$.
+- **Given:** $P_0 = 50\text{ MW}$ ($0.5\text{ pu}$), $P_{\max} = 100\text{ MW}$ ($1.0\text{ pu}$), $P_m' = 50 + 30 = 80\text{ MW}$ ($0.8\text{ pu}$ on $100\text{ MVA}$ base).
 - $\delta_0 = \sin^{-1}(0.5) = 30^\circ$ ($0.5236\text{ rad}$); $\delta_1 = \sin^{-1}(0.8) = 53.13^\circ$ ($0.9273\text{ rad}$); $\delta_{\max} = 180^\circ - 53.13^\circ = 126.87^\circ$ ($2.2143\text{ rad}$).
-- **Accelerating Area:** $A_1 = 0.8(\delta_1 - \delta_0) + (\cos\delta_1 - \cos\delta_0) = 0.8(0.4037) + (0.6 - 0.866) = \mathbf{0.0569\text{ pu}}$.
-- **Available Decelerating Area:** $A_2 = (\cos\delta_1 - \cos\delta_{\max}) - 0.8(\delta_{\max} - \delta_1) = (0.6 - (-0.6)) - 0.8(1.287) = \mathbf{0.1704\text{ pu}}$.
+- **Accelerating Area:**
+  $$A_1 = \int_{\delta_0}^{\delta_1} (0.8 - \sin\delta)\,d\delta = 0.8(\delta_1 - \delta_0) + (\cos\delta_1 - \cos\delta_0) = 0.8(0.9273 - 0.5236) + (0.6 - 0.866) = 0.3230 - 0.2660 = \mathbf{0.0569\text{ pu}}$$
+- **Available Decelerating Area:**
+  $$A_2 = \int_{\delta_1}^{\delta_{\max}} (\sin\delta - 0.8)\,d\delta = (\cos\delta_1 - \cos\delta_{\max}) - 0.8(\delta_{\max} - \delta_1) = (0.6 - (-0.6)) - 0.8(2.2143 - 0.9273) = 1.2 - 1.0296 = \mathbf{0.1704\text{ pu}}$$
 - Since **$A_2 > A_1$**, the generator **will remain in synchronism**.
 
 #### 39. **(p. 21, Q.3 (b) — Odd Semester Exam 2020 (EEE-4141))** What are the causes of sub-synchronous resonance (SSR) in power system? What are the major impacts of SSR on power system operation? Briefly explain SSR phenomenon.
@@ -339,7 +358,8 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 #### 40. **(p. 21, Q.3 (c) — Odd Semester Exam 2020 (EEE-4141))** A generator with constant excitation supplies $30\text{ MW}$ trough a step-up transformer and a high voltage line to an infinite busbar. If the steady-state stability limit of the system is $60\text{ MW}$, estimate the maximum permissible sudden increase of generator output if the stability is to be maintained. Neglect resistances of the generator, transformer and transmission line.
 
 - **Given:** $P_0 = 30\text{ MW}$, $P_{\max} = 60\text{ MW} \implies \delta_0 = \sin^{-1}(30/60) = 30^\circ$ ($0.5236\text{ rad}$).
-- At the stability limit, $A_1 + A_2$ total balance gives $P_m'(\delta_{\max} - \delta_0) = P_{\max}(\cos\delta_0 - \cos\delta_{\max})$, where $P_m' = P_{\max}\sin\delta_1$ and $\delta_{\max} = \pi - \delta_1$:
+- At the stability limit ($A_1 = A_2$), $\int_{\delta_0}^{\delta_1}(P_m' - P_{\max}\sin\delta)\,d\delta = \int_{\delta_1}^{\delta_{\max}}(P_{\max}\sin\delta - P_m')\,d\delta$, which simplifies to $P_m'(\delta_{\max} - \delta_0) = P_{\max}(\cos\delta_0 - \cos\delta_{\max})$.
+- Substituting $P_m' = P_{\max}\sin\delta_1$ and $\delta_{\max} = \pi - \delta_1$ (so $\cos\delta_{\max} = -\cos\delta_1$):
   $$\sin\delta_1 (\pi - \delta_1 - 0.5236) = \cos(0.5236) + \cos\delta_1$$
 - Solving numerically: $\delta_1 = 60.41^\circ \implies P_m' = 60\sin(60.41^\circ) = 52.18\text{ MW}$.
 - **Maximum Permissible Sudden Increase:** $\Delta P = 52.18 - 30 = \mathbf{22.18\text{ MW}}$.
@@ -352,9 +372,11 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 #### 42. **(p. 24, Q.6 (b) — Odd Semester Exam 2019 (EEE 4141))** For a single machine infinite bus system, prove that $\frac{H}{180 f}\frac{d^2\delta}{dt^2} = P_m - P_e$, where the symbols have their usual meanings.
 
-- Rotor accelerating torque: $T_a = J\alpha_m = T_m - T_e$. Multiplying by $\omega_m$: $J\omega_m \frac{d^2\theta_m}{dt^2} = P_m - P_e$.
-- Using angular momentum $M_m = J\omega_m = \frac{2 KE}{\omega_m} = \frac{2 G H}{\omega_{sm}}$, and converting mechanical angle to electrical degrees ($\theta_e = \frac{P}{2}\theta_m$, $\omega_s = 2\pi f\text{ rad/s} = 360 f\text{ deg/s}$):
-  $$M = \frac{G H}{180 f}\text{ MJ}\cdot\text{s/elec. deg}$$
+- Rotor accelerating torque: $T_a = J\alpha_m = T_m - T_e$. Multiplying by mechanical angular speed $\omega_{sm}$:
+  $$J\omega_{sm} \frac{d^2\theta_m}{dt^2} = P_m - P_e$$
+- Stored kinetic energy is $KE = \frac{1}{2}J\omega_{sm}^2 = G H$, so the mechanical angular momentum is $M_m = J\omega_{sm} = \frac{2 G H}{\omega_{sm}}$.
+- Converting mechanical angle $\theta_m$ to electrical angle $\theta_e = \frac{P}{2}\theta_m = \omega_s t + \delta$ (where $\frac{d^2\theta_e}{dt^2} = \frac{d^2\delta}{dt^2}$ and $\omega_s = \frac{P}{2}\omega_{sm} = 360 f\text{ elec. deg/s}$):
+  $$M = \frac{2 G H}{\omega_s} = \frac{2 G H}{360 f} = \frac{G H}{180 f}\text{ MJ}\cdot\text{s/elec. deg}$$
 - Dividing by base MVA $G$ to express $P_m, P_e$ in per unit:
   $$\mathbf{\frac{H}{180 f}\frac{d^2\delta}{dt^2} = P_m - P_e} \quad \text{(Proved)}$$
 
@@ -375,10 +397,13 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 ![[attachments/fig_p24_q7_c.png]]
 
 - **From Figure:** $X_d' = 0.2$, $X_t = 0.2$, two parallel lines each $0.4$, fault at midpoint P.
-- **Find $E'$:** $X_{\text{ext}} = 0.2 + 0.2 = 0.4 \implies \theta_t = \sin^{-1}(0.4) = 23.58^\circ$.
-  $$\vec{I} = \frac{1\angle 23.58^\circ - 1}{j0.4} = 1.0 + j0.2087 \implies \vec{E}' = 1\angle 23.58^\circ + j0.2(1.0 + j0.2087) = \mathbf{1.061\angle 34.45^\circ\text{ pu}}$$
-- **During-Fault Reactance:** Eliminating bus 1 ($Y_{1E} = 1/0.4, Y_{12} = 1/0.4, Y_{10} = 1/0.2$):
-  $$X_{\text{fault}} = \frac{2.5 + 2.5 + 5.0}{2.5 \times 2.5} = 1.60\text{ pu} \implies P_{\max,\text{fault}} = \frac{1.061}{1.60} = 0.663\text{ pu}$$
+- **Find $E'$:**
+  - $X_{\text{ext}} = 0.2 + (0.4 \parallel 0.4) = 0.2 + 0.2 = 0.4\text{ pu}$.
+  - $P = \frac{1\cdot 1}{0.4}\sin\theta_t = 1.0 \implies \sin\theta_t = 0.4 \implies \theta_t = 23.58^\circ$, so $\vec{V}_t = 1.0\angle 23.58^\circ = 0.9165 + j0.4000\text{ pu}$.
+  $$\vec{I} = \frac{(0.9165 + j0.4000) - 1.0}{j0.4} = 1.0 + j0.2087\text{ pu}$$
+  $$\vec{E}' = \vec{V}_t + j0.2\vec{I} = (0.9165 + j0.4000) + j0.2(1.0 + j0.2087) = 0.8748 + j0.6000 = \mathbf{1.061\angle 34.45^\circ\text{ pu}}$$
+- **During-Fault Reactance:** Eliminating bus 1 ($Y_{1E} = 1/0.4 = 2.5, Y_{12} = 1/0.4 = 2.5, Y_{10} = 1/0.2 = 5.0$):
+  $$X_{\text{fault}} = \frac{2.5 + 2.5 + 5.0}{2.5 \times 2.5} = \frac{10.0}{6.25} = 1.60\text{ pu} \implies P_{\max,\text{fault}} = \frac{1.061}{1.60} = 0.663\text{ pu}$$
 - **Power Angle Eq.:** $\mathbf{P_e = 0.663\sin\delta}$; **Swing Eq. ($f=50\text{ Hz}$):** $\mathbf{\frac{d^2\delta}{dt^2} = 1800(1.0 - 0.663\sin\delta)}$.
 
 #### 47. **(p. 26, Q.5 (d) — Odd Semester Exam 2018 (EEE 4141))** What are the significances of the swing curve of the machine?
@@ -388,9 +413,11 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 #### 48. **(p. 26, Q.6 (a) — Odd Semester Exam 2018 (EEE 4141))** What do you mean by coherent machines? For any pair of non-coherent machine in a power system derive the swing equation.
 
 - **Coherent Machines:** Machines that swing together ($\delta_1 - \delta_2 = \text{const}$) during a disturbance.
-- **Non-Coherent Pair (1 & 2):** Subtracting $\frac{d^2\delta_2}{dt^2} = \frac{P_{a2}}{M_2}$ from $\frac{d^2\delta_1}{dt^2} = \frac{P_{a1}}{M_1}$ with $\delta_{12} = \delta_1 - \delta_2$:
-  $$\frac{d^2\delta_{12}}{dt^2} = \frac{P_{a1}}{M_1} - \frac{P_{a2}}{M_2} \implies M_{\text{eq}}\frac{d^2\delta_{12}}{dt^2} = P_{m,\text{eq}} - P_{e,\text{eq}}$$
-  where $M_{\text{eq}} = \frac{M_1 M_2}{M_1 + M_2}$, $P_{m,\text{eq}} = \frac{M_2 P_{m1} - M_1 P_{m2}}{M_1 + M_2}$, and $P_{e,\text{eq}} = \frac{M_2 P_{e1} - M_1 P_{e2}}{M_1 + M_2}$.
+- **Non-Coherent Pair (1 & 2):** Subtracting $\frac{d^2\delta_2}{dt^2} = \frac{P_{m2} - P_{e2}}{M_2}$ from $\frac{d^2\delta_1}{dt^2} = \frac{P_{m1} - P_{e1}}{M_1}$ with $\delta_{12} = \delta_1 - \delta_2$:
+  $$\frac{d^2\delta_{12}}{dt^2} = \frac{P_{m1} - P_{e1}}{M_1} - \frac{P_{m2} - P_{e2}}{M_2} = \frac{M_2 P_{m1} - M_1 P_{m2}}{M_1 M_2} - \frac{M_2 P_{e1} - M_1 P_{e2}}{M_1 M_2}$$
+  Multiplying both sides by $M_{\text{eq}} = \frac{M_1 M_2}{M_1 + M_2}$:
+  $$M_{\text{eq}}\frac{d^2\delta_{12}}{dt^2} = P_{m,\text{eq}} - P_{e,\text{eq}}$$
+  where $P_{m,\text{eq}} = \frac{M_2 P_{m1} - M_1 P_{m2}}{M_1 + M_2}$, and $P_{e,\text{eq}} = \frac{M_2 P_{e1} - M_1 P_{e2}}{M_1 + M_2}$.
 
 #### 49. **(p. 26, Q.6 (b) — Odd Semester Exam 2018 (EEE 4141))** Show that the angular frequency of the undamped oscillation in synchronous machine is given by $\omega_n = \sqrt{\frac{\omega_s S_p}{2H}}\text{ elec rad/s}$, where the symbols have their usual meaning.
 
@@ -400,9 +427,9 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 #### 50. **(p. 26, Q.6 (c) — Odd Semester Exam 2018 (EEE 4141))** Develop a formula to calculate the H constant from $WR^2$ and evaluate H for a nuclear generating unit rated at $1333\text{ MVA}$, $1800\text{ r/min}$ with $WR^2 = 5,820,000\text{ lb-ft}^2$.
 
-- **Formula:** Converting $WR^2$ ($\text{lb-ft}^2$) to $\text{kg}\cdot\text{m}^2$ ($\times 0.04214$) and $\omega = \frac{2\pi N}{60}$:
+- **Formula:** Converting $WR^2$ ($\text{lb-ft}^2$) to $\text{kg}\cdot\text{m}^2$ ($1\text{ lb-ft}^2 = 0.453592\text{ kg} \times (0.3048\text{ m})^2 = 0.04214\text{ kg}\cdot\text{m}^2$) and $\omega = \frac{2\pi N}{60}\text{ rad/s}$:
   $$KE = \frac{1}{2} J \omega^2 = \frac{1}{2}(0.04214\,WR^2)\left(\frac{2\pi N}{60}\right)^2 \times 10^{-6}\text{ MJ} = 2.31 \times 10^{-10}\,WR^2 N^2\text{ MJ}$$
-  $$\mathbf{H = \frac{2.31 \times 10^{-10}\,WR^2 N^2}{\text{MVA}}}$$
+  $$\mathbf{H = \frac{KE}{\text{MVA}} = \frac{2.31 \times 10^{-10}\,WR^2 N^2}{\text{MVA}}}$$
 - **Evaluation:** $H = \frac{2.31 \times 10^{-10} \times 5,820,000 \times 1800^2}{1333} = \mathbf{3.27\text{ MJ/MVA}}$.
 
 #### 51. **(p. 26, Q.7 (a) — Odd Semester Exam 2018 (EEE 4141))** What is dynamic stability? How does it differ from that of steady state stability and transient stability?
@@ -417,11 +444,13 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 
 ![[attachments/fig_p26_q7_c.png]]
 
-- **Pre-fault Reactance:** $X = 0.3 + 0.2 + (0.3 \parallel 0.3) = 0.65\text{ pu}$.
-- **Find $E'$:** $\vec{I} = \frac{0.8 - j0.074}{1.0} = 0.8 - j0.074\text{ pu} \implies \vec{E}' = 1.0 + j0.65(0.8 - j0.074) = 1.0481 + j0.520 = 1.170\angle 26.39^\circ\text{ pu}$.
-- **Power Limit & Angles:** $P_{\max} = \frac{1.170 \times 1.0}{0.65} = 1.80\text{ pu}$; $\delta_0 = 26.39^\circ$ ($0.4606\text{ rad}$); $\delta_{\max} = 180^\circ - 26.39^\circ = 153.61^\circ$ ($2.681\text{ rad}$).
+- **Pre-fault Reactance:** $X = 0.3 + 0.2 + (0.3 \parallel 0.3) = 0.5 + 0.15 = 0.65\text{ pu}$.
+- **Find $E'$:**
+  $$\vec{I} = \left(\frac{P + jQ}{\vec{V}}\right)^* = \frac{0.8 - j0.074}{1.0\angle 0^\circ} = 0.8 - j0.074\text{ pu}$$
+  $$\vec{E}' = \vec{V} + jX\vec{I} = 1.0 + j0.65(0.8 - j0.074) = 1.0 + 0.0481 + j0.520 = 1.0481 + j0.520 = 1.170\angle 26.39^\circ\text{ pu}$$
+- **Power Limit & Angles:** $P_{\max} = \frac{1.170 \times 1.0}{0.65} = 1.80\text{ pu}$; $\delta_0 = 26.39^\circ$ ($0.4606\text{ rad}$); $\delta_{\max} = 180^\circ - 26.39^\circ = 153.61^\circ$ ($2.6810\text{ rad}$).
 - **Critical Clearing Angle** ($P_e = 0$ during fault, both lines intact post-fault):
-  $$\delta_{cr} = \cos^{-1}\left[\frac{0.8(2.681 - 0.4606) + 1.80\cos(153.61^\circ)}{1.80}\right] = \cos^{-1}(0.0911) = \mathbf{84.77^\circ}\text{ (}1.4796\text{ rad)}$$
+  $$\delta_{cr} = \cos^{-1}\left[\frac{0.8(2.6810 - 0.4606) + 1.80\cos(153.61^\circ)}{1.80}\right] = \cos^{-1}\left[\frac{1.7763 - 1.6124}{1.80}\right] = \cos^{-1}(0.0911) = \mathbf{84.77^\circ}\text{ (}1.4796\text{ rad)}$$
 - **Critical Clearing Time:**
   $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_s P_m}} = \sqrt{\frac{4 \times 5 \times (1.4796 - 0.4606)}{2\pi(50) \times 0.8}} = \mathbf{0.285\text{ s}}$$
 
@@ -476,7 +505,8 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 - **(iii) After 10 cycles ($t = 10/50 = 0.2\text{ s}$):**
   - Change in torque angle: $\Delta\delta = \frac{1}{2}\alpha t^2 = \frac{1}{2}(337.5)(0.2)^2 = \mathbf{6.75^\circ}$.
   - Synchronous speed: $N_s = \frac{120 f}{P} = \frac{120 \times 50}{4} = 1500\text{ rpm}$.
-  - Speed increase: $\Delta\omega_e = \alpha t = 337.5 \times 0.2 = 67.5\text{ elec. deg/s} \implies \Delta N = \frac{67.5 \times 60}{360 \times 2} = 5.625\text{ rpm}$.
+  - Speed increase (4-pole machine has $P/2 = 2$ pole pairs, i.e., $2$ elec. cycles per mech. rev):
+    $$\Delta\omega_e = \alpha t = 337.5 \times 0.2 = 67.5\text{ elec. deg/s} \implies \Delta N = \frac{\Delta\omega_e \times 60}{360 \times (P/2)} = \frac{67.5 \times 60}{360 \times 2} = 5.625\text{ rpm}$$
   - Final rotor speed: $N = 1500 + 5.625 = \mathbf{1505.625\text{ rpm}}$.
 
 #### 62. **(p. 30, Q.7 (b) — 7th Semester Exam 2016 (EEE 4141))** Prove that a system is transiently stable when $A_1 = A_2$, where the symbols have their usual meaning.
@@ -490,7 +520,7 @@ Hence, **$P$ is controlled by torque angle $\delta$** and **$Q$ is controlled by
 - **Critical Clearing Angle:** The maximum rotor angle $\delta_{cr}$ at which a fault may be cleared while still allowing the system to remain in synchronism ($A_1 = A_2$).
 - **Calculation** (fault at P makes $P_{e,\text{fault}} = 0$; after breaker B opens, both lines remain intact so $P_{e,\text{post}} = 2.10\sin\delta$):
   - $\delta_0 = 28.44^\circ = 0.4964\text{ rad}$, $\delta_{\max} = 180^\circ - 28.44^\circ = 151.56^\circ = 2.6452\text{ rad}$.
-  $$\delta_{cr} = \cos^{-1}\left[\frac{1.0(2.6452 - 0.4964) + 2.10\cos(151.56^\circ)}{2.10}\right] = \cos^{-1}(0.1439) = \mathbf{81.72^\circ}\text{ (}1.4263\text{ rad)}$$
+  $$\delta_{cr} = \cos^{-1}\left[\frac{1.0(2.6452 - 0.4964) + 2.10\cos(151.56^\circ)}{2.10}\right] = \cos^{-1}\left[\frac{2.1488 - 1.8466}{2.10}\right] = \cos^{-1}(0.1439) = \mathbf{81.72^\circ}\text{ (}1.4263\text{ rad)}$$
 - **Critical Clearing Time:**
   $$t_{cr} = \sqrt{\frac{4H(\delta_{cr} - \delta_0)}{\omega_s P_m}} = \sqrt{\frac{4H(1.4263 - 0.4964)}{\omega_s(1.0)}} = \mathbf{\sqrt{\frac{3.7196 H}{\omega_s}}\text{ s}}$$
   *(For standard $H = 5\text{ MJ/MVA}$ and $f = 50\text{ Hz}$: $t_{cr} = \mathbf{0.243\text{ s}}$.)*

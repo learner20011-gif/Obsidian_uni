@@ -76,8 +76,8 @@
 - **Justification:** If multiple radio stations transmit on the same carrier frequency, their spectra overlap in free space, making it impossible for a receiver's bandpass filter to isolate one station from another (co-channel interference). By assigning each station a distinct carrier frequency separated by at least one channel bandwidth (**Frequency Division Multiplexing, FDM**), a tunable receiver can select one station and reject all others.
 - **Numerical Example (AM Broadcast):**
   - Standard AM audio bandwidth $f_m = 5\text{ kHz} \implies$ channel bandwidth $BW = 2f_m = 10\text{ kHz}$.
-  - Station A transmits at $f_{c1} = 550\text{ kHz}$ (occupies $545\text{–}555\text{ kHz}$).
-  - Station B transmits at $f_{c2} = 560\text{ kHz}$ (occupies $555\text{–}565\text{ kHz}$).
+  - Station A transmits at $f_{c1} = 550\text{ kHz}$ (occupies $f_{c1} \pm f_m = 545\text{–}555\text{ kHz}$).
+  - Station B transmits at $f_{c2} = 560\text{ kHz}$ (occupies $f_{c2} \pm f_m = 555\text{–}565\text{ kHz}$).
   - Because their bands do not overlap, tuning a receiver's BPF to $550\text{ kHz}$ cleanly isolates Station A.
 
 #### 6. **(p. 2, (c) [Q.1] — Topic-Wise PYQ, Series 21)** What is the significance of sidetone in a telephone conversation? Mention the basic elements of telecommunication switching system.
@@ -168,5 +168,5 @@
 *(Exact duplicate also on: p. 2, (b) (Topic-Wise PYQ, Series 20))*
 - **Preference:** I would utilize the **Switching System**.
 - **Justification (for $N = 50$ subscribers):**
-  - **Fully Interconnected (Mesh) System:** Requires $\frac{N(N-1)}{2} = \frac{50 \times 49}{2} = \mathbf{1,225}$ dedicated cable links, which is prohibitively expensive, bulky, and hard to expand (adding 1 user requires 50 new lines).
+  - **Fully Interconnected (Mesh) System:** Requires $\frac{N(N-1)}{2} = \frac{50 \times 49}{2} = \frac{2450}{2} = \mathbf{1,225}$ dedicated cable links, which is prohibitively expensive, bulky, and hard to expand (adding 1 user requires 50 new lines).
   - **Switching System (Star topology):** Requires only $N = \mathbf{50}$ subscriber lines connected to a central exchange/switch, drastically reducing cabling cost, maintenance, and simplifying scalability.

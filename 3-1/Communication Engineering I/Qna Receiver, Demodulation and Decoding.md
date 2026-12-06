@@ -45,9 +45,9 @@
   $$f_{si} = f_s + 2f_{IF} = 15 + 2(0.45) = 15.9\text{ MHz}$$
 - **Calculate $\rho$:**
   $$\rho = \frac{f_{si}}{f_s} - \frac{f_s}{f_{si}} = \frac{15.9}{15} - \frac{15}{15.9} = 1.06 - 0.9434 = 0.1166$$
-- **Find $Q$:** With two identical tuned stages (RF + mixer input), each stage provides $\alpha_{\text{stage}} = \sqrt{120} \approx 10.954$:
-  $$\alpha_{\text{stage}} = \sqrt{1 + Q^2 \rho^2} \implies 120 = 1 + Q^2 (0.1166)^2$$
-  $$Q^2 = \frac{119}{0.013596} = 8752.8 \implies Q \approx \mathbf{93.56}$$
+- **Find $Q$:** With two identical tuned stages (RF + mixer input), total rejection is $\alpha_{\text{total}} = \alpha_{\text{RF}} \times \alpha_{\text{mixer}} = \alpha_{\text{stage}}^2$:
+  $$\alpha_{\text{stage}} = \sqrt{1 + Q^2 \rho^2} \implies \alpha_{\text{total}} = 1 + Q^2 \rho^2$$
+  $$120 = 1 + Q^2 (0.1166)^2 \implies Q^2 = \frac{120 - 1}{0.013596} = \frac{119}{0.013596} \approx 8752.6 \implies Q = \sqrt{8752.6} \approx \mathbf{93.56}$$
 
 #### 4. **(p. 5, (c) [Rx2] — Topic-Wise PYQ, Series 21)** Explain how the use of an RF amplifier improves the SNR of a super-heterodyne receiver.
 - **Why an RF amplifier improves SNR:**
@@ -78,13 +78,13 @@
 - **Given:** $L = 9 \times 10^{-6}\text{ H}$, $\text{BW} = 10\text{ kHz}$ at $f_0 = 1100\text{ kHz}$.
 - **Quality Factor ($Q$):**
   $$Q = \frac{f_0}{\text{BW}} = \frac{1100\text{ kHz}}{10\text{ kHz}} = 110$$
-- **(i) Capacitance Range ($C = \frac{1}{4\pi^2 f^2 L}$):**
+- **(i) Capacitance Range** (from $f = \frac{1}{2\pi\sqrt{LC}} \implies C = \frac{1}{4\pi^2 f^2 L}$):
   - At $f_{\min} = 550\text{ kHz}$:
-    $$C_{\max} = \frac{1}{4\pi^2 (550 \times 10^3)^2 (9 \times 10^{-6})} \approx \mathbf{9.30\text{ nF}}$$
+    $$C_{\max} = \frac{1}{4\pi^2 (550 \times 10^3)^2 (9 \times 10^{-6})} = \frac{1}{1.0748 \times 10^8} \approx \mathbf{9.30\text{ nF}}$$
   - At $f_{\max} = 1550\text{ kHz}$:
-    $$C_{\min} = \frac{1}{4\pi^2 (1550 \times 10^3)^2 (9 \times 10^{-6})} \approx \mathbf{1.17\text{ nF}}$$
+    $$C_{\min} = \frac{1}{4\pi^2 (1550 \times 10^3)^2 (9 \times 10^{-6})} = \frac{1}{8.5362 \times 10^8} \approx \mathbf{1.17\text{ nF}}$$
   - **Capacitance range:** **$1.17\text{ nF}$ to $9.30\text{ nF}$**.
-- **(ii) Bandwidth at $550\text{ kHz}$ and $1550\text{ kHz}$** (assuming constant $Q = 110$):
+- **(ii) Bandwidth at $550\text{ kHz}$ and $1550\text{ kHz}$** (using $\text{BW} = \frac{f}{Q}$ with constant $Q = 110$):
   - At $550\text{ kHz}$: $\text{BW}_{550} = \frac{550\text{ kHz}}{110} = \mathbf{5\text{ kHz}}$
   - At $1550\text{ kHz}$: $\text{BW}_{1550} = \frac{1550\text{ kHz}}{110} \approx \mathbf{14.09\text{ kHz}}$
 - **(iii) Investigation of Problems:**
@@ -106,7 +106,7 @@
   $$f_{si} = f_s + 2f_{IF} = 1000 + 2(455) = \mathbf{1910\text{ kHz}}$$
 - **Image Rejection Ratio ($\alpha$):**
   $$\rho = \frac{f_{si}}{f_s} - \frac{f_s}{f_{si}} = \frac{1910}{1000} - \frac{1000}{1910} = 1.91 - 0.5236 = 1.3864$$
-  $$\alpha = \sqrt{1 + Q^2 \rho^2} = \sqrt{1 + (100)^2 (1.3864)^2} = \sqrt{1 + 19221} \approx \mathbf{138.64} \quad (\text{or } 20\log_{10}(138.64) \approx \mathbf{42.84\text{ dB}})$$
+  $$\alpha = \sqrt{1 + Q^2 \rho^2} = \sqrt{1 + (100)^2 (1.3864)^2} = \sqrt{1 + 10000 \times 1.9221} = \sqrt{19222} \approx \mathbf{138.64} \quad (\text{or } 20\log_{10}(138.64) \approx \mathbf{42.84\text{ dB}})$$
 
 #### 9. **(p. 14, Q.4 (b) — Odd Semester Exam 2023 (20 Series))** What is meant by the selectivity of a Radio receiver? If the image frequency rejection of a receiver is insufficient, what steps could be taken to improve it?
 *(Exact duplicate also on: p. 5, (b) [2nd] (Topic-Wise PYQ, Series 20))*

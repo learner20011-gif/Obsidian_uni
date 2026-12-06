@@ -97,8 +97,8 @@ where the symbols have their usual meaning.
   - Neglecting $R_1$ (or using $R_{\text{th}} \approx 0$):
     $$s_{\max} = \frac{R_2}{X_2}, \qquad N_{\text{pullout}} = N_s(1 - s_{\max}) = N_s\left(1 - \frac{R_2}{X_2}\right)$$
     - As $R_2$ **increases**, $s_{\max}$ increases, so **pullout speed $N_{\text{pullout}}$ decreases**.
-  - Substituting $s = s_{\max} = \frac{R_2}{X_2}$ into the torque equation:
-    $$T_{\max} = \frac{3 E_2^2}{2\omega_s X_2}$$
+  - Substituting $s = s_{\max} = \frac{R_2}{X_2}$ into the torque equation $T = \frac{3}{\omega_s} \frac{s E_2^2 R_2}{R_2^2 + (s X_2)^2}$:
+    $$T_{\max} = \frac{3}{\omega_s} \frac{\left(\frac{R_2}{X_2}\right) E_2^2 R_2}{R_2^2 + \left(\frac{R_2}{X_2} X_2\right)^2} = \frac{3}{\omega_s} \frac{E_2^2 R_2^2 / X_2}{2 R_2^2} = \frac{3 E_2^2}{2\omega_s X_2}$$
     - $R_2$ cancels out completely, proving **$T_{\max}$ is independent of $R_2$** and remains **constant**.
 - **Torque–Speed Curve:**
   ```text
@@ -184,7 +184,10 @@ where the symbols have their usual meaning.
   $$\Phi_x = \Phi_A \cos 0^\circ + \Phi_B \cos 120^\circ + \Phi_C \cos 240^\circ = \Phi_A - \frac{1}{2}(\Phi_B + \Phi_C)$$
   - Since $\Phi_A + \Phi_B + \Phi_C = 0 \implies \Phi_B + \Phi_C = -\Phi_A$, we get:
     $$\Phi_x = \Phi_A - \frac{1}{2}(-\Phi_A) = \frac{3}{2}\Phi_A = 1.5\,\Phi_m \sin(\omega t)$$
-  $$\Phi_y = \Phi_A \sin 0^\circ + \Phi_B \sin 120^\circ + \Phi_C \sin 240^\circ = \frac{\sqrt{3}}{2}(\Phi_B - \Phi_C) = -1.5\,\Phi_m \cos(\omega t)$$
+  $$\Phi_y = \Phi_A \sin 0^\circ + \Phi_B \sin 120^\circ + \Phi_C \sin 240^\circ = \frac{\sqrt{3}}{2}(\Phi_B - \Phi_C)$$
+  - Using $\sin\alpha - \sin\beta = 2\cos\!\left(\frac{\alpha+\beta}{2}\right)\sin\!\left(\frac{\alpha-\beta}{2}\right)$:
+    $$\Phi_B - \Phi_C = \Phi_m\left[\sin(\omega t - 120^\circ) - \sin(\omega t - 240^\circ)\right] = 2\Phi_m\cos(\omega t - 180^\circ)\sin 60^\circ = -\sqrt{3}\,\Phi_m\cos(\omega t)$$
+    $$\implies \Phi_y = \frac{\sqrt{3}}{2}\left(-\sqrt{3}\,\Phi_m\cos\omega t\right) = -1.5\,\Phi_m \cos(\omega t)$$
 - **Resultant Flux Magnitude:**
   $$\Phi_R = \sqrt{\Phi_x^2 + \Phi_y^2} = 1.5\,\Phi_m \sqrt{\sin^2\omega t + \cos^2\omega t} = \mathbf{1.5\,\Phi_m}$$
   - Constant magnitude $1.5\,\Phi_m$, rotating at synchronous speed $\omega$.
@@ -225,12 +228,15 @@ where the symbols have their usual meaning.
 
 - **Given:** $V_{\text{ph}} = \frac{208}{\sqrt{3}} = 120.09\text{ V}$, $P = 4$, $f = 60\text{ Hz} \implies N_s = 1800\text{ rpm}$, $\omega_s = 188.50\text{ rad/s}$.
 - **Thevenin Equivalent:**
-  $$V_{\text{th}} = V_{\text{ph}} \left|\frac{jX_m}{R_1 + j(X_1 + X_m)}\right| = 120.09 \times \frac{10.0}{|0.10 + j10.21|} = 117.61\text{ V}$$
-  $$Z_{\text{th}} = \frac{j10.0(0.10 + j0.21)}{0.10 + j10.21} = 0.0959 + j0.2066\ \Omega \implies R_{\text{th}} = 0.0959\ \Omega,\ X_{\text{th}} = 0.2066\ \Omega$$
+  - $|R_1 + j(X_1 + X_m)| = |0.10 + j10.21| = \sqrt{0.10^2 + 10.21^2} = 10.2105\ \Omega$:
+    $$V_{\text{th}} = V_{\text{ph}} \left|\frac{jX_m}{R_1 + j(X_1 + X_m)}\right| = 120.09 \times \frac{10.0}{10.2105} = 117.61\text{ V}$$
+    $$Z_{\text{th}} = \frac{j10.0(0.10 + j0.21)}{0.10 + j10.21} = \frac{-2.10 + j1.00}{0.10 + j10.21} = \frac{2.3259\angle 154.54^\circ}{10.2105\angle 89.44^\circ} = 0.2278\angle 65.10^\circ = 0.0959 + j0.2066\ \Omega$$
+    $\implies R_{\text{th}} = 0.0959\ \Omega,\ X_{\text{th}} = 0.2066\ \Omega$.
 - **(i) Slip at Pullout Torque:**
-  $$s_{\max} = \frac{R_2}{\sqrt{R_{\text{th}}^2 + (X_{\text{th}} + X_2)^2}} = \frac{0.07}{\sqrt{0.0959^2 + (0.2066 + 0.21)^2}} = \frac{0.07}{0.4275} = \mathbf{0.1637\ (16.37\%)}$$
+  - Denominator: $\sqrt{R_{\text{th}}^2 + (X_{\text{th}} + X_2)^2} = \sqrt{0.0959^2 + (0.2066 + 0.21)^2} = \sqrt{0.00920 + 0.17356} = 0.4275\ \Omega$
+  $$s_{\max} = \frac{R_2}{\sqrt{R_{\text{th}}^2 + (X_{\text{th}} + X_2)^2}} = \frac{0.07}{0.4275} = \mathbf{0.1637\ (16.37\%)}$$
 - **(ii) Value of Pullout Torque:**
-  $$T_{\max} = \frac{3 V_{\text{th}}^2}{2\omega_s \left[R_{\text{th}} + \sqrt{R_{\text{th}}^2 + (X_{\text{th}} + X_2)^2}\right]} = \frac{3 (117.61)^2}{2(188.50)(0.0959 + 0.4275)} = \mathbf{210.30\text{ N}\cdot\text{m}}$$
+  $$T_{\max} = \frac{3 V_{\text{th}}^2}{2\omega_s \left[R_{\text{th}} + \sqrt{R_{\text{th}}^2 + (X_{\text{th}} + X_2)^2}\right]} = \frac{3 (117.61)^2}{2(188.50)(0.0959 + 0.4275)} = \frac{41496.3}{197.32} = \mathbf{210.30\text{ N}\cdot\text{m}}$$
 
 #### 19. **(p. 14, Q.3 (a) — Odd Semester Exam 2023 (20 Series))** Why is a starter needed to start a 3-induction motor? Explain with the help of neat sketch, the starting method of $\text{Y-}\Delta$ starter.
 
@@ -376,12 +382,13 @@ where the symbols have their usual meaning.
 
 - **Case:** Rotor circuit is **purely inductive** ($R_2 = 0$, $Z_2 = jX_2$).
 - **Phase Relationship:**
-  - Induced rotor EMF $E_r$ lags the air-gap flux $B$ by $90^\circ$? No: $E_r$ is **in phase** with $B$ ($E_r = B l v$), while in a purely inductive rotor, current $I_r$ **lags $E_r$ (and $B$) by $90^\circ$**.
+  - By $E_r = B l v$, induced rotor EMF $E_r$ is **in phase** with the air-gap flux density $B$. In a purely inductive rotor ($R_2 = 0$), rotor current $I_r$ **lags $E_r$ (and $B$) by $90^\circ$**.
   - Let $B(\theta) = B_m \sin\theta$ and $I_r(\theta) = I_m \sin(\theta - 90^\circ) = -I_m \cos\theta$.
 - **Instantaneous & Average Torque:**
-  $$T(\theta) \propto B(\theta) I_r(\theta) = -B_m I_m \sin\theta \cos\theta = -\frac{1}{2} B_m I_m \sin(2\theta)$$
+  - Using $\sin\theta\cos\theta = \frac{1}{2}\sin(2\theta)$:
+    $$T(\theta) \propto B(\theta) I_r(\theta) = -B_m I_m \sin\theta \cos\theta = -\frac{1}{2} B_m I_m \sin(2\theta)$$
   - Over one full cycle ($0$ to $2\pi$), the positive and negative lobes of $\sin(2\theta)$ are equal and opposite:
-    $$T_{\text{avg}} = \frac{1}{2\pi} \int_0^{2\pi} -\frac{1}{2} B_m I_m \sin(2\theta)\,d\theta = \mathbf{0}$$
+    $$T_{\text{avg}} = \frac{1}{2\pi} \int_0^{2\pi} -\frac{1}{2} B_m I_m \sin(2\theta)\,d\theta = \left[\frac{1}{4\pi} B_m I_m \cos(2\theta)\right]_0^{2\pi} = \mathbf{0}$$
 - **Diagram:** $B$ and $I_r$ are $90^\circ$ out of phase, so their product $T(\theta)$ is a double-frequency sine wave with **zero average value**.
 
 #### 35. **(p. 3, Q.7 c) — Topic-Wise PYQ, Series 19)** Prove that $\frac{\text{rotor Cu loss}}{\text{rotor gross output}} = \frac{s}{1-s}$, where the symbols have their usual meanings.
@@ -450,9 +457,10 @@ where the symbols have their usual meaning.
   - **Running Torque:**
     $$T = \frac{P_{\text{ag}}}{\omega_s} = \frac{3}{\omega_s} \frac{s E_2^2 R_2}{R_2^2 + (s X_2)^2}$$
 - **Maximum Torque:**
-  - Differentiating $T$ with respect to $s$ and setting $\frac{dT}{ds} = 0$ gives $R_2 = s X_2 \implies \mathbf{s_m = \frac{R_2}{X_2}}$.
-  - Substituting $s = s_m$:
-    $$T_{\max} = \frac{3 E_2^2}{2\omega_s X_2}$$
+  - Differentiating $T$ with respect to $s$ using the quotient rule and setting $\frac{dT}{ds} = 0$:
+    $$\frac{(R_2^2 + s^2 X_2^2)(1) - s(2 s X_2^2)}{(R_2^2 + s^2 X_2^2)^2} = 0 \implies R_2^2 - s^2 X_2^2 = 0 \implies \mathbf{s_m = \frac{R_2}{X_2}}$$
+  - Substituting $s = s_m = \frac{R_2}{X_2}$ into the torque equation:
+    $$T_{\max} = \frac{3}{\omega_s} \frac{\left(\frac{R_2}{X_2}\right) E_2^2 R_2}{R_2^2 + \left(\frac{R_2}{X_2} X_2\right)^2} = \frac{3}{\omega_s} \frac{E_2^2 R_2^2 / X_2}{2 R_2^2} = \frac{3 E_2^2}{2\omega_s X_2}$$
 
 #### 46. **(p. 4, Q.7 (c) — Topic-Wise PYQ, Series 18)** A $50\text{ Hz}$, 8-pole induction motor has F.L. slip of $4\%$. The rotor resistance/phase = $0.01\ \Omega$, and standstill reactance/phase = $0.1\ \Omega$. Find the ratio of maximum to full load torque and the speed at which the maximum torque occurs.
 
@@ -552,9 +560,9 @@ where the symbols have their usual meaning.
 - Block-rotor: Line voltage $100\text{ V}$, line current $26\text{ A}$, total input $1700\text{ W}$
 
 - **Step 1: Compute Phasor Angles & Scaled Short-Circuit Point:**
-  - **No-load:** $\cos\phi_0 = \frac{350}{\sqrt{3} \times 200 \times 5} = 0.2021 \implies \phi_0 = 78.34^\circ$ ($I_0 = 5\text{ A}$).
-  - **Blocked-rotor (at $100\text{ V}$):** $\cos\phi_{\text{sc}} = \frac{1700}{\sqrt{3} \times 100 \times 26} = 0.3775 \implies \phi_{\text{sc}} = 67.82^\circ$.
-  - **Scaled to rated $200\text{ V}$:**
+  - **No-load:** $\cos\phi_0 = \frac{350}{\sqrt{3} \times 200 \times 5} = \frac{350}{1732.05} = 0.2021 \implies \phi_0 = \cos^{-1}(0.2021) = 78.34^\circ$ ($I_0 = 5\text{ A}$).
+  - **Blocked-rotor (at $100\text{ V}$):** $\cos\phi_{\text{sc}} = \frac{1700}{\sqrt{3} \times 100 \times 26} = \frac{1700}{4503.33} = 0.3775 \implies \phi_{\text{sc}} = \cos^{-1}(0.3775) = 67.82^\circ$.
+  - **Scaled to rated $200\text{ V}$** (since $Z_{\text{lr}}$ is constant at $s = 1$, $I_{\text{sc}} \propto V$ and $W_{\text{sc}} \propto I_{\text{sc}}^2 \propto V^2$):
     $$I_{\text{sn}} = 26 \times \frac{200}{100} = \mathbf{52\text{ A}}, \qquad W_{\text{sn}} = 1700 \times \left(\frac{200}{100}\right)^2 = \mathbf{6800\text{ W}}$$
 - **Step 2: Construction Steps (Choose Scale, e.g., $1\text{ cm} = 5\text{ A}$):**
   1. Draw vertical axis $OV$ (voltage) and horizontal axis $OX$.
@@ -586,9 +594,12 @@ where the symbols have their usual meaning.
   $$s_m = \frac{R_2}{X_2} = \frac{0.2}{0.1} = 2.0 \implies N_{\max} = 1000(1 - 2.0) = \mathbf{-1000\text{ rpm}}$$
   *(Note: Since $R_2 > X_2$, $s_m = 2 > 1$, so maximum torque lies in the plugging/braking region. If $R_2$ were $0.02\ \Omega$, $s_m = 0.2$ and $N_{\max} = 800\text{ rpm}$.)*
 - **External Resistance for $T_{\text{st}} = 0.5\,T_{\max}$:**
-  $$\frac{T_{\text{st}}}{T_{\max}} = \frac{2 R_{\text{tot}} X_2}{R_{\text{tot}}^2 + X_2^2} = 0.5 \implies R_{\text{tot}}^2 - 4 X_2 R_{\text{tot}} + X_2^2 = 0$$
-  $$R_{\text{tot}} = X_2(2 + \sqrt{3}) = 0.1 \times 3.732 = 0.3732\ \Omega$$
-  $$R_{\text{ext}} = R_{\text{tot}} - R_2 = 0.3732 - 0.2 = \mathbf{0.1732\ \Omega/\text{phase}}$$
+  - Using $\frac{T}{T_{\max}} = \frac{2 s s_m}{s^2 + s_m^2}$ at starting ($s = 1$) with $s_m = \frac{R_{\text{tot}}}{X_2}$:
+    $$\frac{T_{\text{st}}}{T_{\max}} = \frac{2 R_{\text{tot}} X_2}{R_{\text{tot}}^2 + X_2^2} = 0.5 \implies 4 R_{\text{tot}} X_2 = R_{\text{tot}}^2 + X_2^2 \implies R_{\text{tot}}^2 - 4 X_2 R_{\text{tot}} + X_2^2 = 0$$
+  - Solving via the quadratic formula:
+    $$R_{\text{tot}} = \frac{4 X_2 \pm \sqrt{16 X_2^2 - 4 X_2^2}}{2} = X_2(2 \pm \sqrt{3})$$
+  - Choosing the root with $R_{\text{tot}} > R_2$ ($2 + \sqrt{3} = 3.732$; the root $2 - \sqrt{3} = 0.268$ gives $0.0268\ \Omega < R_2$, impossible by adding resistance):
+    $$R_{\text{tot}} = 0.1 \times 3.732 = 0.3732\ \Omega \implies R_{\text{ext}} = R_{\text{tot}} - R_2 = 0.3732 - 0.2 = \mathbf{0.1732\ \Omega/\text{phase}}$$
 
 #### 64. **(p. 5, Q.6 (a) — Topic-Wise PYQ, Series 16)** With the helps of neat sketch, determine the average torque of an induction motor if the rotor is assumed to be fully inductive.
 
@@ -622,7 +633,9 @@ where the symbols have their usual meaning.
   $$s_{\text{fl}} = \frac{1000 - 960}{1000} = 0.04, \qquad P_{\text{in}} = \frac{11190}{0.88} = 12715.9\text{ W}$$
   $$I_{\text{fl}} = \frac{P_{\text{in}}}{\sqrt{3} V_L \cos\phi} = \frac{12715.9}{\sqrt{3} \times 400 \times 0.85} = 21.59\text{ A}$$
 - **Torque Ratio with $\text{Y-}\Delta$ Starter:**
-  $$\frac{T_{\text{st,Y}\Delta}}{T_{\text{fl}}} = \frac{1}{3} \left(\frac{I_{\text{st,DOL}}}{I_{\text{fl}}}\right)^2 s_{\text{fl}} = \frac{1}{3} \left(\frac{86.4}{21.59}\right)^2 (0.04) = \frac{1}{3}(16.01)(0.04) = \mathbf{0.213}$$
+  - Since $T \propto I_2^2 \frac{R_2}{s}$, for DOL starting ($s = 1$), $\frac{T_{\text{st,DOL}}}{T_{\text{fl}}} = \left(\frac{I_{\text{st,DOL}}}{I_{\text{fl}}}\right)^2 s_{\text{fl}}$.
+  - A $\text{Y-}\Delta$ starter reduces phase voltage to $\frac{V_L}{\sqrt{3}}$, reducing starting torque to $\frac{1}{3}$ of the DOL value:
+    $$\frac{T_{\text{st,Y}\Delta}}{T_{\text{fl}}} = \frac{1}{3} \left(\frac{I_{\text{st,DOL}}}{I_{\text{fl}}}\right)^2 s_{\text{fl}} = \frac{1}{3} \left(\frac{86.4}{21.59}\right)^2 (0.04) = \frac{1}{3}(16.01)(0.04) = \mathbf{0.213}$$
 
 #### 69. **(p. 5, Q.7 (c) — Topic-Wise PYQ, Series 16)** Explain no load test of induction motor. Also, briefly explain, how windage and friction losses can be separated using no load test.
 
@@ -733,16 +746,18 @@ $$X_1 = 1.106\ \Omega,\quad X_2 = 0.464\ \Omega,\quad X_m = 26.3\ \Omega$$
 
 - **Given:** $V_{\text{ph}} = \frac{460}{\sqrt{3}} = 265.58\text{ V}$, $N_s = 1800\text{ rpm}$, $\omega_s = 188.50\text{ rad/s}$.
 - **Thevenin Equivalent:**
-  $$V_{\text{th}} = 265.58 \times \frac{26.3}{|0.641 + j27.406|} = 254.79\text{ V}$$
-  $$Z_{\text{th}} = \frac{j26.3(0.641 + j1.106)}{0.641 + j27.406} = 0.5900 + j1.0752\ \Omega$$
+  - $|0.641 + j27.406| = \sqrt{0.641^2 + 27.406^2} = 27.4135\ \Omega$:
+    $$V_{\text{th}} = 265.58 \times \frac{26.3}{27.4135} = 254.79\text{ V}$$
+    $$Z_{\text{th}} = \frac{j26.3(0.641 + j1.106)}{0.641 + j27.406} = \frac{-29.088 + j16.858}{0.641 + j27.406} = \frac{33.6200\angle 149.90^\circ}{27.4135\angle 88.66^\circ} = 1.2264\angle 61.24^\circ = 0.5900 + j1.0752\ \Omega$$
 - **(i) Original $R_2 = 0.332\ \Omega$:**
-  - $s_m = \frac{0.332}{\sqrt{0.5900^2 + (1.0752 + 0.464)^2}} = \frac{0.332}{1.6484} = \mathbf{0.2014\ (20.14\%)}$
+  - $\sqrt{R_{\text{th}}^2 + (X_{\text{th}} + X_2)^2} = \sqrt{0.5900^2 + (1.0752 + 0.464)^2} = \sqrt{0.3481 + 2.3691} = 1.6484\ \Omega$
+  - $s_m = \frac{0.332}{1.6484} = \mathbf{0.2014\ (20.14\%)}$
   - $N_m = 1800(1 - 0.2014) = \mathbf{1437.5\text{ rpm}}$
-  - $T_{\max} = \frac{3(254.79)^2}{2(188.50)(0.5900 + 1.6484)} = \mathbf{230.80\text{ N}\cdot\text{m}}$
+  - $T_{\max} = \frac{3(254.79)^2}{2(188.50)(0.5900 + 1.6484)} = \frac{194754}{843.88} = \mathbf{230.80\text{ N}\cdot\text{m}}$
 - **(ii) When Rotor Resistance is Doubled ($R_2' = 0.664\ \Omega$):**
   - $s_{m2} = 2 \times 0.2014 = 0.4028 \implies N_{m2} = 1800(1 - 0.4028) = \mathbf{1074.9\text{ rpm}}$
   - New Starting Torque ($s = 1$):
-    $$T_{\text{st2}} = \frac{3 V_{\text{th}}^2 R_2'}{\omega_s \left[(R_{\text{th}} + R_2')^2 + (X_{\text{th}} + X_2)^2\right]} = \frac{3(254.79)^2(0.664)}{188.50\left[(0.5900 + 0.664)^2 + (1.0752 + 0.464)^2\right]} = \mathbf{174.06\text{ N}\cdot\text{m}}$$
+    $$T_{\text{st2}} = \frac{3 V_{\text{th}}^2 R_2'}{\omega_s \left[(R_{\text{th}} + R_2')^2 + (X_{\text{th}} + X_2)^2\right]} = \frac{3(254.79)^2(0.664)}{188.50\left[(0.5900 + 0.664)^2 + (1.0752 + 0.464)^2\right]} = \frac{129317}{188.50(1.5725 + 2.3691)} = \mathbf{174.06\text{ N}\cdot\text{m}}$$
 
 #### 83. **(p. 7, Q.8 (a) — Topic-Wise PYQ, Series 18)** Why is $\text{Y-}\Delta$ starter need for 3-$\varphi$ induction motor? Explain with the help of neat sketch the $\text{Y-}\Delta$ starter to start 3-$\varphi$ induction motor.
 
@@ -822,28 +837,29 @@ f) $P_{conv}$ & $P_{AG}$ if the slip is $5\%$ for rated operating condition.
 - **a) Equivalent Circuit Parameters:**
   - **DC Test:** $R_1 = \frac{13.5}{2 \times 64} = \mathbf{0.1055\ \Omega}$
   - **Locked-Rotor Test (at $15\text{ Hz}$):**
-    $$Z_{\text{lr}} = \frac{24.6/\sqrt{3}}{64.5} = 0.2202\ \Omega, \qquad R_{\text{lr}} = \frac{2200}{3 \times (64.5)^2} = 0.1763\ \Omega$$
+    $$Z_{\text{lr}} = \frac{24.6/\sqrt{3}}{64.5} = \frac{14.203}{64.5} = 0.2202\ \Omega, \qquad R_{\text{lr}} = \frac{2200}{3 \times (64.5)^2} = \frac{2200}{12480.75} = 0.1763\ \Omega$$
     $$R_2 = R_{\text{lr}} - R_1 = 0.1763 - 0.1055 = \mathbf{0.0708\ \Omega}$$
-    $$X_{\text{lr,15}} = \sqrt{0.2202^2 - 0.1763^2} = 0.1320\ \Omega \implies X_{\text{lr,60}} = 0.1320 \times \frac{60}{15} = 0.5279\ \Omega$$
+    $$X_{\text{lr,15}} = \sqrt{0.2202^2 - 0.1763^2} = \sqrt{0.01741} = 0.1320\ \Omega \implies X_{\text{lr,60}} = 0.1320 \times \frac{60}{15} = 0.5279\ \Omega$$
     - For **NEMA Class B** ($X_1 = 0.4 X_{\text{lr}}$, $X_2 = 0.6 X_{\text{lr}}$):
       $$X_1 = 0.4(0.5279) = \mathbf{0.2112\ \Omega}, \qquad X_2 = 0.6(0.5279) = \mathbf{0.3167\ \Omega}$$
   - **No-Load Test (at $60\text{ Hz}$):**
-    $$Z_{\text{nl}} = \frac{208/\sqrt{3}}{24.0} = 5.004\ \Omega, \qquad R_{\text{nl}} = \frac{1400}{3 \times 24^2} = 0.810\ \Omega$$
-    $$X_{\text{nl}} = \sqrt{5.004^2 - 0.810^2} = 4.938\ \Omega \implies X_m = X_{\text{nl}} - X_1 = 4.938 - 0.211 = \mathbf{4.727\ \Omega}$$
+    $$Z_{\text{nl}} = \frac{208/\sqrt{3}}{24.0} = \frac{120.09}{24.0} = 5.004\ \Omega, \qquad R_{\text{nl}} = \frac{1400}{3 \times 24^2} = \frac{1400}{1728} = 0.810\ \Omega$$
+    $$X_{\text{nl}} = \sqrt{5.004^2 - 0.810^2} = \sqrt{24.384} = 4.938\ \Omega \implies X_m = X_{\text{nl}} - X_1 = 4.938 - 0.211 = \mathbf{4.727\ \Omega}$$
 - **b) Equivalent Circuit:** Per-phase Y-equivalent circuit as in Q.81 with $R_1 = 0.1055\ \Omega$, $X_1 = 0.2112\ \Omega$, $X_m = 4.727\ \Omega$, $X_2 = 0.3167\ \Omega$, $R_2 = 0.0708\ \Omega$.
 - **c) Rotational Loss:**
-  $$P_{\text{rot}} = P_{\text{nl}} - 3 I_{\text{nl}}^2 R_1 = 1400 - 3(24.0)^2(0.1055) = \mathbf{1217.75\text{ W}}$$
+  $$P_{\text{rot}} = P_{\text{nl}} - 3 I_{\text{nl}}^2 R_1 = 1400 - 3(24.0)^2(0.1055) = 1400 - 182.25 = \mathbf{1217.75\text{ W}}$$
 - **d) Slip at Pullout Torque:**
-  - $V_{\text{ph}} = \frac{208}{\sqrt{3}} = 120.09\text{ V}$; $V_{\text{th}} = 120.09 \times \frac{4.727}{|0.1055 + j4.938|} = 114.93\text{ V}$
-  - $Z_{\text{th}} = \frac{j4.727(0.1055 + j0.2112)}{0.1055 + j4.938} = 0.0966 + j0.2042\ \Omega$
-  $$s_{\max} = \frac{0.0708}{\sqrt{0.0966^2 + (0.2042 + 0.3167)^2}} = \frac{0.0708}{0.5298} = \mathbf{0.1336\ (13.36\%)}$$
+  - $V_{\text{ph}} = \frac{208}{\sqrt{3}} = 120.09\text{ V}$; $|0.1055 + j4.938| = 4.939\ \Omega \implies V_{\text{th}} = 120.09 \times \frac{4.727}{4.939} = 114.93\text{ V}$
+  - $Z_{\text{th}} = \frac{j4.727(0.1055 + j0.2112)}{0.1055 + j4.938} = \frac{-0.9983 + j0.4987}{0.1055 + j4.938} = \frac{1.1159\angle 153.46^\circ}{4.9388\angle 88.78^\circ} = 0.2259\angle 64.68^\circ = 0.0966 + j0.2042\ \Omega$
+  $$s_{\max} = \frac{0.0708}{\sqrt{0.0966^2 + (0.2042 + 0.3167)^2}} = \frac{0.0708}{\sqrt{0.00933 + 0.27134}} = \frac{0.0708}{0.5298} = \mathbf{0.1336\ (13.36\%)}$$
 - **e) Pullout Torque:**
-  - $N_s = \frac{120 \times 60}{6} = 1200\text{ rpm} \implies \omega_s = 125.66\text{ rad/s}$
-  $$T_{\max} = \frac{3(114.93)^2}{2(125.66)(0.0966 + 0.5298)} = \mathbf{251.70\text{ N}\cdot\text{m}}$$
+  - $N_s = \frac{120 \times 60}{6} = 1200\text{ rpm} \implies \omega_s = \frac{2\pi(1200)}{60} = 125.66\text{ rad/s}$
+  $$T_{\max} = \frac{3(114.93)^2}{2(125.66)(0.0966 + 0.5298)} = \frac{39626.7}{157.43} = \mathbf{251.70\text{ N}\cdot\text{m}}$$
 - **f) $P_{\text{conv}}$ & $P_{\text{AG}}$ at $s = 0.05$:**
-  - $Z_r = \frac{0.0708}{0.05} + j0.3167 = 1.416 + j0.3167\ \Omega$; $Z_p = j4.727 \parallel Z_r = 1.153 + j0.621\ \Omega$
-  - $Z_{\text{in}} = (0.1055 + j0.2112) + (1.153 + j0.621) = 1.258 + j0.832\ \Omega$, $|Z_{\text{in}}| = 1.508\ \Omega$
-  - $I_1 = \frac{120.09}{1.508} = 79.61\text{ A} \implies P_{\text{AG}} = 3(79.61)^2(1.153) = \mathbf{21.92\text{ kW}}$, $P_{\text{conv}} = 0.95 P_{\text{AG}} = \mathbf{20.83\text{ kW}}$.
+  - $Z_r = \frac{0.0708}{0.05} + j0.3167 = 1.416 + j0.3167\ \Omega$
+  - $Z_p = j4.727 \parallel Z_r = \frac{j4.727(1.416 + j0.3167)}{1.416 + j(4.727 + 0.3167)} = \frac{-1.497 + j6.693}{1.416 + j5.044} = \frac{6.8581\angle 102.61^\circ}{5.2382\angle 74.32^\circ} = 1.3092\angle 28.29^\circ = 1.153 + j0.621\ \Omega$
+  - $Z_{\text{in}} = (0.1055 + j0.2112) + (1.153 + j0.621) = 1.258 + j0.832\ \Omega$, $\quad |Z_{\text{in}}| = \sqrt{1.258^2 + 0.832^2} = 1.508\ \Omega$
+  - $I_1 = \frac{120.09}{1.508} = 79.62\text{ A} \implies P_{\text{AG}} = 3(79.62)^2(1.153) = 21923\text{ W} = \mathbf{21.92\text{ kW}}$, $\quad P_{\text{conv}} = 0.95 P_{\text{AG}} = \mathbf{20.83\text{ kW}}$.
 
 #### 92. **(p. 70, Q.No.2 (Top Slip) — CT(1) on EEE-3107)** Draw the connection diagram of $\text{Y-}\Delta$ starter to start three phase induction motor.
 

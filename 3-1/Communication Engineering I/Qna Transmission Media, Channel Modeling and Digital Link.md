@@ -89,8 +89,8 @@ _No questions found for this subtopic in the provided PYQ PDF._
 - **Signal-to-Interference-plus-Noise Ratio (SINR):**
   $$\text{SINR} = \frac{S}{N + I} = \frac{5}{0.001 + 4} = \frac{5}{4.001} \approx 1.2497$$
 - **Channel Capacity:**
-  $$C = B\log_2(1 + \text{SINR}) = 3 \times 10^6 \times \log_2(1 + 1.2497) = 3 \times 10^6 \times \log_2(2.2497)$$
-  $$C = 3 \times 10^6 \times 1.1697 \approx \mathbf{3.509\text{ Mbps}}$$
+  $$C = B\log_2(1 + \text{SINR}) = 3 \times 10^6 \times \log_2(1 + 1.2497) = 3 \times 10^6 \times \frac{\log_{10}(2.2497)}{\log_{10}(2)}$$
+  $$C = 3 \times 10^6 \times \frac{0.3521}{0.3010} = 3 \times 10^6 \times 1.1697 \approx \mathbf{3.509\text{ Mbps}}$$
 
 #### 6. **(p. 8, Q.3 — CT-04, Sec A (Selim Sir))** What is BER? $12\%$ BER
 - **Bit Error Rate (BER):** The ratio of the number of bits received in error to the total number of transmitted bits over a given time interval:

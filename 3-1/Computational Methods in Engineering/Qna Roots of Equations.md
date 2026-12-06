@@ -52,27 +52,33 @@ To match impedance, $z(\omega) = 50\ \Omega$ is needed. Given, $R = 10\ \Omega$,
 
 Let $f(\omega) = \sqrt{10^2 + \left(10^{-3}\omega - \frac{10^6}{\omega}\right)^2} - 50 = 0$.
 - **Note on given interval $[5000, 10000]$:** $f(5000) = +145.26\ \Omega > 0$ and $f(10000) = +40.55\ \Omega > 0$. There is **no sign change** in $[5000, 10000]$ (resonance is at $\omega_0 = \frac{1}{\sqrt{LC}} = 31622.8\text{ rad/s}$, so $z=50\ \Omega$ occurs near $\omega \approx 15540$ and $\omega \approx 64350\text{ rad/s}$).
-- Using a valid bracketing interval $[10000, 20000]\text{ rad/s}$ ($f(10000) = +40.554$, $f(20000) = -18.377$):
-  - **Iter 1:** $\omega_r = 20000 - \frac{-18.377(10000 - 20000)}{40.554 - (-18.377)} = \mathbf{16881.57\text{ rad/s}}$, $f(\omega_r) = -6.481 \implies [10000, 16881.57]$
-  - **Iter 2:** $\omega_r = \mathbf{15933.37\text{ rad/s}}$, $f(\omega_r) = -2.116 \implies [10000, 15933.37]$
-  - **Iter 3:** $\omega_r = \mathbf{15639.11\text{ rad/s}}$, $f(\omega_r) = -0.673$
+- Using a valid bracketing interval $[10000, 20000]\text{ rad/s}$ ($f(10000) = +40.5539$, $f(20000) = -18.3772$), apply $\omega_r = \omega_u - \frac{f(\omega_u)(\omega_l - \omega_u)}{f(\omega_l) - f(\omega_u)}$:
+  - **Iter 1:** $\omega_r = 20000 - \frac{(-18.3772)(10000 - 20000)}{40.5539 - (-18.3772)} = \mathbf{16881.57\text{ rad/s}}$, $f(\omega_r) = -6.4809 < 0 \implies [10000, 16881.57]$
+  - **Iter 2:** $\omega_r = 16881.57 - \frac{(-6.4809)(10000 - 16881.57)}{40.5539 - (-6.4809)} = \mathbf{15933.37\text{ rad/s}}$, $f(\omega_r) = -2.1162 < 0 \implies [10000, 15933.37]$
+  - **Iter 3:** $\omega_r = 15933.37 - \frac{(-2.1162)(10000 - 15933.37)}{40.5539 - (-2.1162)} = \mathbf{15639.11\text{ rad/s}}$, $f(\omega_r) = -0.6726$
 
 #### 6. **(p. 11, (c) — Topic 2: Bracketing Methods (Series 18))** What is transcendental equation? Use bisection method to find a real root of the equation $x \sin x - 1 = 0$.
 
 - **Transcendental equation:** → *See Q.1.*
-- Let $f(x) = x\sin x - 1$ (in radians). Choose $[1, 2]$: $f(1) = -0.1585 < 0$, $f(2) = +0.8186 > 0$.
-  - **Iter 1:** $x_r = 1.5$, $f(1.5) = +0.4962 > 0 \implies [1, 1.5]$
-  - **Iter 2:** $x_r = 1.25$, $f(1.25) = +0.1862 > 0 \implies [1, 1.25]$
-  - **Iter 3:** $x_r = 1.125$, $f(1.125) = +0.0151 > 0 \implies [1, 1.125]$
-  - **Iter 4:** $x_r = 1.0625$, $f(1.0625) = -0.0718 < 0 \implies [1.0625, 1.125]$
-  - **Iter 5:** $x_r = 1.09375$, $f(1.09375) = -0.0284 < 0 \implies \text{Root} \approx \mathbf{1.114}$ (converges to $1.11416$).
+- Let $f(x) = x\sin x - 1$ (in radians). Choose $[1, 2]$ ($f(1) = -0.1585 < 0$, $f(2) = +0.8186 > 0$) and apply $x_r = \frac{x_l + x_u}{2}$:
+  - **Iter 1:** $x_r = \frac{1 + 2}{2} = 1.5$, $f(1.5) = +0.4962 > 0$; $f(1)f(1.5) < 0 \implies [1, 1.5]$
+  - **Iter 2:** $x_r = \frac{1 + 1.5}{2} = 1.25$, $f(1.25) = +0.1862 > 0$; $f(1)f(1.25) < 0 \implies [1, 1.25]$
+  - **Iter 3:** $x_r = \frac{1 + 1.25}{2} = 1.125$, $f(1.125) = +0.0151 > 0$; $f(1)f(1.125) < 0 \implies [1, 1.125]$
+  - **Iter 4:** $x_r = \frac{1 + 1.125}{2} = 1.0625$, $f(1.0625) = -0.0718 < 0$; $f(1)f(1.0625) > 0 \implies [1.0625, 1.125]$
+  - **Iter 5:** $x_r = \frac{1.0625 + 1.125}{2} = \mathbf{1.09375}$, $f(1.09375) = -0.0284 < 0 \implies \text{Root} \approx \mathbf{1.114}$ (converges to $1.11416$).
 
 #### 7. **(p. 11, (c) [2nd] — Topic 2: Bracketing Methods (Series 18))** Determine the two smallest roots of the following equation: $f(x) = x \sin x + \cos x = 0$ to $3$ significant digits using false position method.
 
-- **First positive root:** Bracket $[2, 3]$ ($f(2) = 1.4024 > 0$, $f(3) = -0.5666 < 0$):
-  - Iter 1: $x_r = 2.7122$; Iter 2: $2.7927$; Iter 3: $2.7980$; Iter 4: $\mathbf{2.7984} \approx \mathbf{2.80}$ (3 sig. figs).
-- **Second positive root:** Bracket $[5, 6]$ ($f(5) = -4.5109 < 0$, $f(6) = -0.7163 < 0$; wait: $f(6.2) \approx -0.044$, $f(6.3) = +1.106$, so bracket $[6, 6.5]$):
-  - Iter 1–4 on $[6.0, 6.5]$ converges to $\mathbf{6.12}$ ($6.1213$).
+Using $x_r = x_u - \frac{f(x_u)(x_l - x_u)}{f(x_l) - f(x_u)}$ (in radians):
+- **First positive root:** Bracket $[2, 3]$ ($f(2) = +1.40245$, $f(3) = -0.56663$):
+  - **Iter 1:** $x_r = 3 - \frac{(-0.56663)(2 - 3)}{1.40245 - (-0.56663)} = 2.71224$, $f(x_r) = +0.21983 > 0 \implies [2.71224, 3]$
+  - **Iter 2:** $x_r = 3 - \frac{(-0.56663)(2.71224 - 3)}{0.21983 - (-0.56663)} = 2.79267$, $f(x_r) = +0.01503 > 0 \implies [2.79267, 3]$
+  - **Iter 3:** $x_r = 3 - \frac{(-0.56663)(2.79267 - 3)}{0.01503 - (-0.56663)} = 2.79803$, $f(x_r) = +0.00094 > 0 \implies [2.79803, 3]$
+  - **Iter 4:** $x_r = 3 - \frac{(-0.56663)(2.79803 - 3)}{0.00094 - (-0.56663)} = \mathbf{2.79836} \approx \mathbf{2.80}$ (3 sig. figs, $|\epsilon_a| = 0.012\%$).
+- **Second positive root:** Bracket $[6, 6.5]$ ($f(6) = -0.71632$, $f(6.5) = +2.37487$):
+  - **Iter 1:** $x_r = 6.5 - \frac{2.37487(6 - 6.5)}{-0.71632 - 2.37487} = 6.11587$, $f(x_r) = -0.03250 < 0 \implies [6.11587, 6.5]$
+  - **Iter 2:** $x_r = 6.5 - \frac{2.37487(6.11587 - 6.5)}{-0.03250 - 2.37487} = 6.12105$, $f(x_r) = -0.00120 < 0 \implies [6.12105, 6.5]$
+  - **Iter 3:** $x_r = 6.5 - \frac{2.37487(6.12105 - 6.5)}{-0.00120 - 2.37487} = \mathbf{6.12124} \approx \mathbf{6.12}$ (3 sig. figs, $|\epsilon_a| = 0.0031\%$).
   - *(Note: The negative root symmetric to $2.80$ is $-2.80$; the two smallest positive roots are **$2.80$** and **$6.12$**.)*
 
 #### 8. **(p. 26, (b) — 2023 Odd Semester (EEE 3109))** Both the Secant and False Position methods use two points as initial guesses. How are they methodologically different?
@@ -89,12 +95,12 @@ Let $f(\omega) = \sqrt{10^2 + \left(10^{-3}\omega - \frac{10^6}{\omega}\right)^2
 $$\log x - \cos x = 0$$
 *(Exact duplicate also on: p. 11, (c) (Topic 2: Bracketing Methods (Series 20)))*
 
-Using common logarithm $\log_{10} x - \cos x = 0$ on $[1, 2]$ ($f(1) = -0.5403 < 0$, $f(2) = +0.7172 > 0$):
-- **Iter 1:** $x_r = 1.5$ ($f = +0.1054 > 0$) $\implies [1, 1.5]$
-- **Iter 2:** $x_r = 1.25$ ($f = -0.2184 < 0$) $\implies [1.25, 1.5]$
-- **Iter 3:** $x_r = 1.375$ ($f = -0.0562 < 0$) $\implies [1.375, 1.5]$
-- **Iter 4:** $x_r = 1.4375$ ($f = +0.0249 > 0$) $\implies [1.375, 1.4375]$
-- **Iter 5:** $x_r = \mathbf{1.40625}$ (Root $\approx 1.418$).
+Using common logarithm $\log_{10} x - \cos x = 0$ on $[1, 2]$ ($f(1) = -0.5403 < 0$, $f(2) = +0.7172 > 0$) with $x_r = \frac{x_l + x_u}{2}$:
+- **Iter 1:** $x_r = \frac{1 + 2}{2} = 1.5$, $f(1.5) = +0.1054 > 0$; $f(1)f(1.5) < 0 \implies [1, 1.5]$
+- **Iter 2:** $x_r = \frac{1 + 1.5}{2} = 1.25$, $f(1.25) = -0.2184 < 0$; $f(1)f(1.25) > 0 \implies [1.25, 1.5]$
+- **Iter 3:** $x_r = \frac{1.25 + 1.5}{2} = 1.375$, $f(1.375) = -0.0562 < 0$; $f(1.25)f(1.375) > 0 \implies [1.375, 1.5]$
+- **Iter 4:** $x_r = \frac{1.375 + 1.5}{2} = 1.4375$, $f(1.4375) = +0.0249 > 0$; $f(1.375)f(1.4375) < 0 \implies [1.375, 1.4375]$
+- **Iter 5:** $x_r = \frac{1.375 + 1.4375}{2} = \mathbf{1.40625}$ (Root $\approx 1.418$).
 *(If natural log $\ln x - \cos x = 0$ is intended: root on $[1, 2]$ is $\approx \mathbf{1.303}$.)*
 
 #### 10. **(p. 28, (c) — 2022 Odd Semester (EEE 3109))** Consider the following equation:
@@ -102,11 +108,11 @@ $$f(x) = 3x + \sin x - e^x = 0$$
 Find the root of the above equation using False-position method with initial guesses of $0$ and $1$. Perform $4$ iterations.
 *(Exact duplicate also on: p. 11, (c) (Topic 2: Bracketing Methods (Series 19)))*
 
-$f(0) = -1 < 0$, $f(1) = 3 + 0.84147 - 2.71828 = +1.12319 > 0$.
-- **Iter 1:** $x_r = 1 - \frac{1.12319(0-1)}{-1 - 1.12319} = \mathbf{0.47099}$, $f(x_r) = +0.26516 > 0 \implies [0, 0.47099]$
-- **Iter 2:** $x_r = \mathbf{0.37228}$, $f(x_r) = +0.02953 > 0 \implies [0, 0.37228]$
-- **Iter 3:** $x_r = \mathbf{0.36160}$, $f(x_r) = +0.00294 > 0 \implies [0, 0.36160]$
-- **Iter 4:** $x_r = \mathbf{0.36054}$, $f(x_r) = +0.00029$ (True root $\approx 0.36042$).
+$f(0) = -1 < 0$, $f(1) = 3 + 0.84147 - 2.71828 = +1.12319 > 0$. Using $x_r = x_u - \frac{f(x_u)(x_l - x_u)}{f(x_l) - f(x_u)}$:
+- **Iter 1:** $x_r = 1 - \frac{1.12319(0 - 1)}{-1 - 1.12319} = \mathbf{0.47099}$, $f(0.47099) = +0.26516 > 0 \implies [0, 0.47099]$
+- **Iter 2:** $x_r = 0.47099 - \frac{0.26516(0 - 0.47099)}{-1 - 0.26516} = \mathbf{0.37228}$, $f(0.37228) = +0.02953 > 0 \implies [0, 0.37228]$
+- **Iter 3:** $x_r = 0.37228 - \frac{0.02953(0 - 0.37228)}{-1 - 0.02953} = \mathbf{0.36160}$, $f(0.36160) = +0.00294 > 0 \implies [0, 0.36160]$
+- **Iter 4:** $x_r = 0.36160 - \frac{0.00294(0 - 0.36160)}{-1 - 0.00294} = \mathbf{0.36054}$, $f(0.36054) = +0.00029$ (True root $\approx 0.36042$).
 
 #### 11. **(p. 35, (b) — 2017 Odd Semester (EEE 3109))** For 10k 3A Betatherm thermistor, the relationship between the resistor R of the thermistor and the temperature is given by
 $$\frac{1}{T} = 1.129241 \times 10^{-3} + 2.341077 \times 10^{-4}\ln(R) + 8.775468 \times 10^{-8}[\ln(R)]^3$$
@@ -114,10 +120,11 @@ where $T$ is in Kelvin and $R$ is in ohm.
 Use False position method to find the resistance, $R$, at $18.99^{\circ}\text{C}$. Conduct three iterations to estimate $R$. Also find the relative approximate error at the end of each iteration.
 
 $T = 18.99 + 273.15 = 292.14\text{ K} \implies \frac{1}{T} = 3.423016 \times 10^{-3}\text{ K}^{-1}$.
-Choose bracket $[10000, 15000]\ \Omega$ ($f(10000) = -6.705 \times 10^{-5}$, $f(15000) = +3.443 \times 10^{-5}$):
-- **Iter 1:** $R_1 = \mathbf{13305.14\ \Omega}$, $f(R_1) = +4.477 \times 10^{-6}$ (no $|\epsilon_a|$ yet) $\implies [10000, 13305.14]$
-- **Iter 2:** $R_2 = \mathbf{13105.71\ \Omega}$, $f(R_2) = +5.335 \times 10^{-7}$, $|\epsilon_a| = \mathbf{1.522\%}$ $\implies [10000, 13105.71]$
-- **Iter 3:** $R_3 = \mathbf{13081.72\ \Omega}$, $f(R_3) = +6.27 \times 10^{-8}$, $|\epsilon_a| = \mathbf{0.183\%}$.
+Let $f(R) = 1.129241\times 10^{-3} + 2.341077\times 10^{-4}\ln(R) + 8.775468\times 10^{-8}[\ln(R)]^3 - 3.423016\times 10^{-3} = 0$.
+Choose $[10000, 15000]\ \Omega$ ($f(10000) = -6.900 \times 10^{-5}$, $f(15000) = +3.538 \times 10^{-5}$) and apply $R_r = R_u - \frac{f(R_u)(R_l - R_u)}{f(R_l) - f(R_u)}$:
+- **Iter 1:** $R_1 = 15000 - \frac{3.538\times 10^{-5}(10000 - 15000)}{-6.900\times 10^{-5} - 3.538\times 10^{-5}} = \mathbf{13305.14\ \Omega}$, $f(R_1) = +4.431 \times 10^{-6} > 0 \implies [10000, 13305.14]$ (no $|\epsilon_a|$ yet)
+- **Iter 2:** $R_2 = 13305.14 - \frac{4.431\times 10^{-6}(10000 - 13305.14)}{-6.900\times 10^{-5} - 4.431\times 10^{-6}} = \mathbf{13105.71\ \Omega}$, $f(R_2) = +5.372 \times 10^{-7} > 0$, $|\epsilon_a| = \left|\frac{13105.71 - 13305.14}{13105.71}\right| \times 100\% = \mathbf{1.522\%} \implies [10000, 13105.71]$
+- **Iter 3:** $R_3 = 13105.71 - \frac{5.372\times 10^{-7}(10000 - 13105.71)}{-6.900\times 10^{-5} - 5.372\times 10^{-7}} = \mathbf{13081.72\ \Omega}$, $f(R_3) = +6.487 \times 10^{-8}$, $|\epsilon_a| = \left|\frac{13081.72 - 13105.71}{13081.72}\right| \times 100\% = \mathbf{0.183\%}$.
 
 #### 12. **(p. 35, Q. 2(a) — 2017 Odd Semester (EEE 3109))** For Bisection method, if $|b - a| = 1$ and $\epsilon = 0.0005$, then show that $n > 10$, where symbols have their usual meanings.
 
@@ -131,8 +138,12 @@ $$V = \pi h^2 \frac{[3R - h]}{3}$$
 $V =$ volume $[\text{ft}^3]$, $h =$ depth of water in tank $[\text{ft}]$ and $R =$ tank radius $[\text{ft}]$. If $R = 3\text{ m}$, what depth must the tank be filled to so that it holds $30\text{ m}^3$? Use a bracketing method to get an answer correct to three significant figures.
 
 - **Bracketing methods:** → *See Q.4.*
-- $f(h) = \pi h^2 \frac{9 - h}{3} - 30 = 0$. Using False-Position on $[0, 3]$ ($f(0) = -30$, $f(3) = 26.5487$):
-  - Iter 1: $h = 1.5916$; Iter 2: $1.9866$; Iter 3: $2.0239$; Iter 4: $2.0267$; Iter 5: $\mathbf{2.0269\text{ m}} \approx \mathbf{2.03\text{ m}}$ (3 sig. figs).
+- $f(h) = \pi h^2 \frac{9 - h}{3} - 30 = 0$. Using False-Position $h_r = h_u - \frac{f(h_u)(h_l - h_u)}{f(h_l) - f(h_u)}$ on $[0, 3]$ ($f(0) = -30$, $f(3) = +26.5487$):
+  - **Iter 1:** $h_1 = 3 - \frac{26.5487(0 - 3)}{-30 - 26.5487} = 1.59155$, $f(h_1) = -10.3485 < 0 \implies [1.59155, 3]$
+  - **Iter 2:** $h_2 = 3 - \frac{26.5487(1.59155 - 3)}{-10.3485 - 26.5487} = 1.98658$, $f(h_2) = -1.0153 < 0 \implies [1.98658, 3]$
+  - **Iter 3:** $h_3 = 3 - \frac{26.5487(1.98658 - 3)}{-1.0153 - 26.5487} = 2.02390$, $f(h_3) = -0.0759 < 0 \implies [2.02390, 3]$
+  - **Iter 4:** $h_4 = 3 - \frac{26.5487(2.02390 - 3)}{-0.0759 - 26.5487} = 2.02669$, $f(h_4) = -0.0055 < 0 \implies [2.02669, 3]$
+  - **Iter 5:** $h_5 = 3 - \frac{26.5487(2.02669 - 3)}{-0.0055 - 26.5487} = \mathbf{2.02689\text{ m}} \approx \mathbf{2.03\text{ m}}$ ($|\epsilon_a| = 0.010\%$, correct to 3 sig. figs).
 
 #### 14. **(p. 37, Q. 2(a) — 2016 Odd Semester (EEE 3109))** Why do we use bisection method? Is it iterative? Discuss the answer.
 *(Exact duplicate also on: p. 7, (48) (Theory Questions EEE 3109))*
@@ -146,10 +157,11 @@ The Half-Power Beam Width ($\text{HPBW}$) is given by $\text{HPBW} = 2\theta_h$ 
 
 Maximum of $U(\theta)$ is $U(0^\circ) = 1$, so half-power occurs at $U(\theta_h) = 0.5$:
 $$f(\theta) = \cos^2(\theta)\cos^2(3\theta) - 0.5 = 0$$
-Bracket $[0^\circ, 30^\circ]$ ($f(0^\circ) = +0.5 > 0$, $f(30^\circ) = -0.5 < 0$):
-- **Iter 1:** $\theta_1 = 15^\circ$, $f(15^\circ) = -0.03349 < 0 \implies [0^\circ, 15^\circ]$
-- **Iter 2:** $\theta_2 = 7.5^\circ$, $f(7.5^\circ) = +0.33901 > 0 \implies [7.5^\circ, 15^\circ]$
-- **Iter 3:** $\theta_3 = 11.25^\circ$, $f(11.25^\circ) = +0.16503 > 0 \implies \text{HPBW} = 2(11.25^\circ) = \mathbf{22.5^\circ}$ (true HPBW $\approx 28.9^\circ$? Wait: $\theta_h \approx 14.43^\circ \implies \text{HPBW} \approx 28.86^\circ$).
+Bracket $[0^\circ, 30^\circ]$ ($f(0^\circ) = +0.5 > 0$, $f(30^\circ) = -0.5 < 0$) and apply $\theta_r = \frac{\theta_l + \theta_u}{2}$:
+- **Iter 1:** $\theta_1 = \frac{0^\circ + 30^\circ}{2} = 15^\circ$, $f(15^\circ) = -0.03349 < 0$; $f(0^\circ)f(15^\circ) < 0 \implies [0^\circ, 15^\circ]$
+- **Iter 2:** $\theta_2 = \frac{0^\circ + 15^\circ}{2} = 7.5^\circ$, $f(7.5^\circ) = +0.33901 > 0$; $f(0^\circ)f(7.5^\circ) > 0 \implies [7.5^\circ, 15^\circ]$
+- **Iter 3:** $\theta_3 = \frac{7.5^\circ + 15^\circ}{2} = \mathbf{11.25^\circ}$, $f(11.25^\circ) = +0.16503 > 0 \implies [11.25^\circ, 15^\circ]$
+- **Result after 3 iterations:** $\text{HPBW} = 2\theta_3 = 2(11.25^\circ) = \mathbf{22.5^\circ}$ (true $\theta_h \approx 14.40^\circ \implies \text{HPBW} \approx 28.8^\circ$).
 
 #### 16. **(p. 43, Q. 5(a) — 2008 Semester Exam (EEE 251))** Discuss the pitfalls of false position method.
 
@@ -263,10 +275,14 @@ $$0 = f(x_i) + f'(x_i)(x_{i+1} - x_i) \implies \mathbf{x_{i+1} = x_i - \frac{f(x
 #### 26. **(p. 11, (c) [2nd] — Topic 3: Open Methods (Series 21))** Use the modified secant method to estimate the root of $f(x) = e^{-x} - x$. Use a value of $0.01$ for $\delta$ and start with $x_0 = 1.0$. The true root is $0.56714329$. Continue iterations until $|\epsilon_a| = 2.365 \times 10^{-5}\%$.
 
 Formula: $x_{i+1} = x_i - \frac{\delta x_i f(x_i)}{f(x_i + \delta x_i) - f(x_i)}$ with $\delta = 0.01$:
-- **Iter 1:** $x_1 = \mathbf{0.53726267}$, $|\epsilon_a| = 86.13\%$
-- **Iter 2:** $x_2 = \mathbf{0.56700969}$, $|\epsilon_a| = 5.246\%$
-- **Iter 3:** $x_3 = \mathbf{0.56714342}$, $|\epsilon_a| = 2.358 \times 10^{-2}\%$
-- **Iter 4:** $x_4 = \mathbf{0.56714329}$, $|\epsilon_a| = \mathbf{2.361 \times 10^{-5}\%} \le 2.365 \times 10^{-5}\%$ (Stops!).
+- **Iter 1 ($x_0 = 1.0$):** $f(1.0) = -0.63212056$, $f(1.01) = -0.64578102$:
+  $$x_1 = 1.0 - \frac{0.01(1.0)(-0.63212056)}{-0.64578102 - (-0.63212056)} = \mathbf{0.53726267}, \quad |\epsilon_a| = \left|\frac{0.53726267 - 1.0}{0.53726267}\right|\times 100\% = 86.13\%$$
+- **Iter 2 ($x_1 = 0.53726267$):** $f(x_1) = 0.04708295$, $f(1.01 x_1) = 0.03857927$:
+  $$x_2 = 0.53726267 - \frac{0.01(0.53726267)(0.04708295)}{0.03857927 - 0.04708295} = \mathbf{0.56700969}, \quad |\epsilon_a| = 5.246\%$$
+- **Iter 3 ($x_2 = 0.56700969$):** $f(x_2) = 0.00020938$, $f(1.01 x_2) = -0.00866780$:
+  $$x_3 = 0.56700969 - \frac{0.01(0.56700969)(0.00020938)}{-0.00866780 - 0.00020938} = \mathbf{0.56714342}, \quad |\epsilon_a| = 2.358 \times 10^{-2}\%$$
+- **Iter 4 ($x_3 = 0.56714342$):** $f(x_3) = -2.1\times 10^{-7}$, $f(1.01 x_3) = -0.00887906$:
+  $$x_4 = 0.56714342 - \frac{0.01(0.56714342)(-2.1\times 10^{-7})}{-0.00887906 - (-2.1\times 10^{-7})} = \mathbf{0.56714329}, \quad |\epsilon_a| = \mathbf{2.361 \times 10^{-5}\%} \le 2.365 \times 10^{-5}\%\text{ (Stops!)}.$$
 
 #### 27. **(p. 11, Q.2. (a) — Topic 3: Open Methods (Series 21))** Starting from the Taylor series expansion, explain with necessary mathematical derivation that the Newton-Raphson method exhibits quadratic convergence.
 
@@ -285,11 +301,11 @@ Formula: $x_{i+1} = x_i - \frac{\delta x_i f(x_i)}{f(x_i + \delta x_i) - f(x_i)}
 
 #### 29. **(p. 12, Q. 2(a) — Topic 3: Open Methods (Series 18))** An oscillating current in an electric circuit is described by $i = 9e^{-t}\sin(2\pi t)$, where $t$ is in seconds. Determine the lowest value of a Secant method using $t$ such that $i = 3.6\text{ A}$.
 
-Let $f(t) = 9e^{-t}\sin(2\pi t) - 3.6 = 0$. Start near the lowest positive root with $t_0 = 0, t_1 = 0.1$:
-- **Iter 1:** $t_2 = \mathbf{0.07521}$
-- **Iter 2:** $t_3 = \mathbf{0.07019}$
-- **Iter 3:** $t_4 = \mathbf{0.07062}$
-- **Iter 4:** $t_5 = \mathbf{0.07061\text{ s}}$.
+Let $f(t) = 9e^{-t}\sin(2\pi t) - 3.6 = 0$. Start near the lowest positive root with $t_0 = 0$ ($f(0) = -3.60000$), $t_1 = 0.1$ ($f(0.1) = +1.18665$), using $t_{i+1} = t_i - \frac{f(t_i)(t_{i-1} - t_i)}{f(t_{i-1}) - f(t_i)}$:
+- **Iter 1:** $t_2 = 0.1 - \frac{1.18665(0 - 0.1)}{-3.60000 - 1.18665} = \mathbf{0.07521}$, $f(0.07521) = +0.19966$
+- **Iter 2:** $t_3 = 0.07521 - \frac{0.19966(0.1 - 0.07521)}{1.18665 - 0.19966} = \mathbf{0.07019}$, $f(0.07019) = -0.01849$
+- **Iter 3:** $t_4 = 0.07019 - \frac{(-0.01849)(0.07521 - 0.07019)}{0.19966 - (-0.01849)} = \mathbf{0.07062}$, $f(0.07062) = +0.00023$
+- **Iter 4:** $t_5 = 0.07062 - \frac{0.00023(0.07019 - 0.07062)}{-0.01849 - 0.00023} = \mathbf{0.07061\text{ s}}$.
 
 #### 30. **(p. 28, (b) — 2022 Odd Semester (EEE 3109))** Show that fixed point iteration method is linearly convergent. From the analysis, comment on the condition of convergence and divergence using a graphical illustration.
 *(Exact duplicate also on: p. 12, (b) (Topic 3: Open Methods (Series 19)))*
@@ -326,9 +342,11 @@ $E_g = K_f I_f(s)$. Find the root of the characteristic equation of this system 
 
 - **Characteristic Equation:** Denominator of $T(s)$ set to zero:
   $$(1 + s\tau_f)(1 + s\tau_a) = (1 + 2s)(1 + 0.5s) = s^2 + 2.5s + 1 = 0$$
-- Using Secant method with $s_0 = 0, s_1 = -1$ ($f(0)=1, f(-1)=-0.5$):
-  - **Iter 1:** $s_2 = -1 - \frac{-0.5(0 - (-1))}{1 - (-0.5)} = -0.6667$ ($f = -0.2222$)
-  - **Iter 2:** $s_3 = -0.4000$; **Iter 3:** $s_4 = -0.5143$; **Iter 4:** $s_5 = \mathbf{-0.5000}$ (second root is $s = -2.0$).
+- Using Secant method $s_{i+1} = s_i - \frac{f(s_i)(s_{i-1} - s_i)}{f(s_{i-1}) - f(s_i)}$ with $s_0 = 0$ ($f(0)=1$), $s_1 = -1$ ($f(-1)=-0.5$):
+  - **Iter 1:** $s_2 = -1 - \frac{-0.5(0 - (-1))}{1 - (-0.5)} = -0.66667$, $f(s_2) = -0.22222$
+  - **Iter 2:** $s_3 = -0.66667 - \frac{-0.22222(-1 - (-0.66667))}{-0.5 - (-0.22222)} = -0.40000$, $f(s_3) = +0.16000$
+  - **Iter 3:** $s_4 = -0.40000 - \frac{0.16000(-0.66667 - (-0.40000))}{-0.22222 - 0.16000} = -0.51163$, $f(s_4) = -0.01731$
+  - **Iter 4:** $s_5 = -0.51163 - \frac{-0.01731(-0.40000 - (-0.51163))}{0.16000 - (-0.01731)} = \mathbf{-0.50073}$ (converges to $s = \mathbf{-0.5}$; second root is $s = -2.0$).
 - **Stability:** Both roots ($s = -0.5, -2.0$) lie in the **left-half $s$-plane** ($\text{Re}(s) < 0$), so the system is **stable**.
 
 #### 34. **(p. 33, (b) — 2018 Odd Semester (EEE 3109))** Write down the computational algorithm of secant method to solve a nonlinear transcendental equation.
@@ -343,8 +361,13 @@ where, $\varepsilon_0 = 8.854 \times 10^{-12}\ \text{C}^2/\text{N}\cdot\text{m}^
 
 Constant $C = \frac{qQ}{4\pi\varepsilon_0} = \frac{(2\times 10^{-5})^2}{4\pi(8.854\times 10^{-12})} = 3.59516\text{ N}\cdot\text{m}^2$.
 $$f(x) = \frac{3.59516\, x}{(x^2 + 0.81)^{3/2}} - 1 = 0, \qquad f'(x) = 3.59516 \frac{0.81 - 2x^2}{(x^2 + 0.81)^{5/2}}$$
-- **Root 1 ($x_0 = 0.2\text{ m}$):** $x_1 = 0.22094 \to x_2 = \mathbf{0.22147\text{ m}}$.
-- **Root 2 ($x_0 = 1.5\text{ m}$):** $x_1 = 1.50919 \to x_2 = \mathbf{1.50922\text{ m}}$.
+Using Newton-Raphson $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$:
+- **Root 1 ($x_0 = 0.2\text{ m}$):**
+  - **Iter 1:** $f(0.2) = -0.08247$, $f'(0.2) = 3.93998 \implies x_1 = 0.2 - \frac{-0.08247}{3.93998} = 0.22093\text{ m}$
+  - **Iter 2:** $f(0.22093) = -0.00200$, $f'(0.22093) = 3.74701 \implies x_2 = 0.22093 - \frac{-0.00200}{3.74701} = \mathbf{0.22147\text{ m}}$.
+- **Root 2 ($x_0 = 1.5\text{ m}$):**
+  - **Iter 1:** $f(1.5) = +0.007459$, $f'(1.5) = -0.80992 \implies x_1 = 1.5 - \frac{0.007459}{-0.80992} = 1.50921\text{ m}$
+  - **Iter 2:** $f(1.50921) = +2.834\times 10^{-5}$, $f'(1.50921) = -0.80376 \implies x_2 = 1.50921 - \frac{2.834\times 10^{-5}}{-0.80376} = \mathbf{1.50924\text{ m}}$.
 
 #### 36. **(p. 33, Q. 2(a) — 2018 Odd Semester (EEE 3109))** Compare the iterative methods and hence write the steps of a good practical way to solve nonlinear equation.
 *(Exact duplicate also on: p. 10, Q.2 (a) (Topic 1: Introduction & Error Analysis (Series 15)); p. 5, (31) (Theory Questions EEE 3109))*
@@ -362,11 +385,11 @@ $$f(x) = \frac{3.59516\, x}{(x^2 + 0.81)^{3/2}} - 1 = 0, \qquad f'(x) = 3.59516 
 
 From the diagram, $G(s) = \frac{1}{s^2 + 8s + 3}$, unity feedback $\implies$ characteristic equation:
 $$1 + G(s) = 0 \implies f(s) = s^2 + 8s + 4 = 0$$
-Using Secant method with $s_0 = 0, s_1 = -1$ ($f(0)=4, f(-1)=-3$):
-- **Iter 1:** $s_2 = -1 - \frac{-3(0 - (-1))}{4 - (-3)} = \mathbf{-0.57143}$
-- **Iter 2:** $s_3 = \mathbf{-0.53333}$
-- **Iter 3:** $s_4 = \mathbf{-0.53591}$
-- **Iter 4:** $s_5 = \mathbf{-0.53590}$ (Exact: $-4 + 2\sqrt{3} \approx -0.53590$).
+Using Secant method $s_{i+1} = s_i - \frac{f(s_i)(s_{i-1} - s_i)}{f(s_{i-1}) - f(s_i)}$ with $s_0 = 0$ ($f(0)=4$), $s_1 = -1$ ($f(-1)=-3$):
+- **Iter 1:** $s_2 = -1 - \frac{-3(0 - (-1))}{4 - (-3)} = \mathbf{-0.57143}$, $f(s_2) = -0.24490$
+- **Iter 2:** $s_3 = -0.57143 - \frac{-0.24490(-1 - (-0.57143))}{-3 - (-0.24490)} = \mathbf{-0.53333}$, $f(s_3) = +0.01778$
+- **Iter 3:** $s_4 = -0.53333 - \frac{0.01778(-0.57143 - (-0.53333))}{-0.24490 - 0.01778} = \mathbf{-0.53591}$, $f(s_4) = -0.00009$
+- **Iter 4:** $s_5 = -0.53591 - \frac{-0.00009(-0.53333 - (-0.53591))}{0.01778 - (-0.00009)} = \mathbf{-0.53590}$ (Exact: $-4 + 2\sqrt{3} \approx -0.53590$).
 
 #### 38. **(p. 35, Q. 3(a) — 2017 Odd Semester (EEE 3109))** Prove that, Newton-Raphson method has a quadratic convergence.
 
@@ -398,17 +421,22 @@ Using Secant method with $s_0 = 0, s_1 = -1$ ($f(0)=4, f(-1)=-3$):
 
 #### 42. **(p. 43, (b) — 2008 Semester Exam (EEE 251))** Use the Secant method to estimate the root of $f(x) = e^{-x} - x$. Start with initial estimate of $x_{-1} = 0$ and $x_0 = 1$.
 
-$f(0) = 1$, $f(1) = -0.632121$:
-- **Iter 1:** $x_1 = 1 - \frac{-0.632121(0 - 1)}{1 - (-0.632121)} = \mathbf{0.612700}$ ($f = -0.07081$)
-- **Iter 2:** $x_2 = \mathbf{0.563838}$ ($f = +0.00518$)
-- **Iter 3:** $x_3 = \mathbf{0.567170}$ ($f = -0.000042$)
-- **Iter 4:** $x_4 = \mathbf{0.567143}$ (Converged).
+$f(0) = 1$, $f(1) = -0.632121$. Using $x_{i+1} = x_i - \frac{f(x_i)(x_{i-1} - x_i)}{f(x_{i-1}) - f(x_i)}$:
+- **Iter 1:** $x_1 = 1 - \frac{-0.632121(0 - 1)}{1 - (-0.632121)} = \mathbf{0.612700}$, $f(x_1) = -0.070814$
+- **Iter 2:** $x_2 = 0.612700 - \frac{-0.070814(1 - 0.612700)}{-0.632121 - (-0.070814)} = \mathbf{0.563838}$, $f(x_2) = +0.005182$
+- **Iter 3:** $x_3 = 0.563838 - \frac{0.005182(0.612700 - 0.563838)}{-0.070814 - 0.005182} = \mathbf{0.567170}$, $f(x_3) = -0.000042$
+- **Iter 4:** $x_4 = 0.567170 - \frac{-0.000042(0.563838 - 0.567170)}{0.005182 - (-0.000042)} = \mathbf{0.567143}$ (Converged).
 
 #### 43. **(p. 43, (c) — 2008 Semester Exam (EEE 251))** An oscillating current in an electric circuit is described by $I = 9e^{-t}\sin(2\pi t)\text{ Amp}$, where $t$ is in seconds. Determine all values of $t$ such that $I = 3.5\text{ Amp}$.
 
-Let $f(t) = 9e^{-t}\sin(2\pi t) - 3.5 = 0$. Since $9e^{-t} < 3.5$ for $t > \ln(9/3.5) = 0.9445\text{ s}$, all roots lie in $t \in [0, 0.5]$ (in the first positive half-cycle of $\sin(2\pi t)$):
-- **Root 1** (near $t_0 = 0.05$): $t_1 = \mathbf{0.06835\text{ s}}$
-- **Root 2** (near $t_0 = 0.40$): $t_2 = \mathbf{0.40134\text{ s}}$.
+Let $f(t) = 9e^{-t}\sin(2\pi t) - 3.5 = 0$, $f'(t) = 9e^{-t}(2\pi\cos(2\pi t) - \sin(2\pi t))$. Since $9e^{-t} < 3.5$ for $t > \ln(9/3.5) = 0.9445\text{ s}$, all roots lie in $t \in [0, 0.5]$ (first positive half-cycle). Applying Newton-Raphson $t_{i+1} = t_i - \frac{f(t_i)}{f'(t_i)}$:
+- **Root 1 ($t_0 = 0.05\text{ s}$):**
+  - **Iter 1:** $f(0.05) = -0.85449$, $f'(0.05) = 48.5125 \implies t_1 = 0.05 - \frac{-0.85449}{48.5125} = 0.06761\text{ s}$
+  - **Iter 2:** $f(0.06761) = -0.03303$, $f'(0.06761) = 44.6866 \implies t_2 = 0.06761 - \frac{-0.03303}{44.6866} = 0.06835\text{ s}$
+  - **Iter 3:** $f(0.06835) = -6.29\times 10^{-5} \implies t_3 = \mathbf{0.06835\text{ s}}$.
+- **Root 2 ($t_0 = 0.40\text{ s}$):**
+  - **Iter 1:** $f(0.40) = +0.04604$, $f'(0.40) = -34.2124 \implies t_1 = 0.40 - \frac{0.04604}{-34.2124} = 0.40135\text{ s}$
+  - **Iter 2:** $f(0.40135) = -6.74\times 10^{-5} \implies t_2 = \mathbf{0.40134\text{ s}}$.
 
 #### 44. **(p. 45, Q. 2(a) — 2007 Regular Exam (EEE-251))** Write a computer algorithm to implement Newton-Raphson (NR) method for finding roots of an equation. Discuss some pitfalls of NR method. Upon which factors the convergence of NR method depend ?
 
@@ -451,8 +479,11 @@ Find the roots of the characteristic equation of the system by using Secant meth
 
 From the block diagram: $G(s) = \frac{s+2}{s(s^3 + 2s^2 + 3s + 2)}$ and $H(s) = 2s$.
 Characteristic equation: $1 + G(s)H(s) = 0 \implies s^3 + 2s^2 + 3s + 2 + 2(s + 2) = 0 \implies \mathbf{s^3 + 2s^2 + 5s + 6 = 0}$.
-- By inspection/Secant from $s_0 = -1, s_1 = -2$ ($f(-1)=2, f(-2)=-4$):
-  - **Iter 1:** $s_2 = -1.3333$; **Iter 2:** $s_3 = -1.2424$; **Iter 3:** $s_4 = -1.258$; converges to real root **$s \approx -1.256$** (other two roots are complex conjugates $-0.372 \pm j2.154$).
+- Using Secant method $s_{i+1} = s_i - \frac{f(s_i)(s_{i-1} - s_i)}{f(s_{i-1}) - f(s_i)}$ from $s_0 = -1$ ($f(-1)=2$), $s_1 = -2$ ($f(-2)=-4$):
+  - **Iter 1:** $s_2 = -2 - \frac{-4(-1 - (-2))}{2 - (-4)} = -1.33333$, $f(s_2) = +0.51852$
+  - **Iter 2:** $s_3 = -1.33333 - \frac{0.51852(-2 - (-1.33333))}{-4 - 0.51852} = -1.40984$, $f(s_3) = +0.12385$
+  - **Iter 3:** $s_4 = -1.40984 - \frac{0.12385(-1.33333 - (-1.40984))}{0.51852 - 0.12385} = -1.43384$, $f(s_4) = -0.00525$
+  - **Iter 4:** $s_5 = -1.43384 - \frac{-0.00525(-1.40984 - (-1.43384))}{0.12385 - (-0.00525)} = \mathbf{-1.43287}$ (converges to real root **$s \approx -1.4329$**; the other two roots are complex conjugates $-0.2836 \pm j2.0273$).
 
 #### 49. **(p. 51, Q. 1(a) — 2003 Semester Exam (EEE-251C))** Write down the advantages and disadvantages of Newton-Raphson method over other methods.
 
@@ -461,17 +492,19 @@ Characteristic equation: $1 + G(s)H(s) = 0 \implies s^3 + 2s^2 + 3s + 2 + 2(s + 
 
 #### 50. **(p. 51, Q. 2(a) — 2003 Semester Exam (EEE-251C))** Given the equation: $x - e^{-x} = 0$. Determine the initial approximations. Use these to find the roots correct to two decimal places with the Secant method.
 
-$f(0) = -1 < 0$, $f(1) = 1 - e^{-1} = +0.6321 > 0 \implies$ initial approximations $x_0 = 0, x_1 = 1$.
-- **Iter 1:** $x_2 = \mathbf{0.61270}$
-- **Iter 2:** $x_3 = \mathbf{0.56384}$
-- **Iter 3:** $x_4 = \mathbf{0.56717} \approx \mathbf{0.57}$ (correct to 2 decimal places).
+$f(0) = -1 < 0$, $f(1) = 1 - e^{-1} = +0.63212 > 0 \implies$ initial approximations $x_0 = 0, x_1 = 1$. Using $x_{i+1} = x_i - \frac{f(x_i)(x_{i-1} - x_i)}{f(x_{i-1}) - f(x_i)}$:
+- **Iter 1:** $x_2 = 1 - \frac{0.63212(0 - 1)}{-1 - 0.63212} = \mathbf{0.61270}$, $f(x_2) = +0.07081$
+- **Iter 2:** $x_3 = 0.61270 - \frac{0.07081(1 - 0.61270)}{0.63212 - 0.07081} = \mathbf{0.56384}$, $f(x_3) = -0.00518$
+- **Iter 3:** $x_4 = 0.56384 - \frac{-0.00518(0.61270 - 0.56384)}{0.07081 - (-0.00518)} = \mathbf{0.56717} \approx \mathbf{0.57}$ (correct to 2 decimal places).
 
 #### 51. **(p. 54, (b) — 2002 Semester Exam (EEE251C, 2000 Series))** **[figure Involved]** An unity feedback control system is given below, find the roots of the characteristics equation by Newton-Raphson method and comments about the state system (i, e', stable, unstable or marginally stable).
 
 ![[attachments/fig_p54_b.png]]
 
-Characteristic equation: $1 + \frac{1}{s^2 + 8s + 3} = 0 \implies f(s) = s^2 + 8s + 4 = 0$, $f'(s) = 2s + 8$.
-- Start $s_0 = 0$: $s_1 = -0.5 \to s_2 = -0.53571 \to s_3 = \mathbf{-0.53590}$.
+Characteristic equation: $1 + \frac{1}{s^2 + 8s + 3} = 0 \implies f(s) = s^2 + 8s + 4 = 0$, $f'(s) = 2s + 8$. Using $s_{i+1} = s_i - \frac{f(s_i)}{f'(s_i)}$ from $s_0 = 0$:
+- **Iter 1:** $f(0) = 4$, $f'(0) = 8 \implies s_1 = 0 - \frac{4}{8} = -0.50000$
+- **Iter 2:** $f(-0.5) = 0.25$, $f'(-0.5) = 7 \implies s_2 = -0.5 - \frac{0.25}{7} = -0.53571$
+- **Iter 3:** $f(-0.53571) = 0.001276$, $f'(-0.53571) = 6.92857 \implies s_3 = -0.53571 - \frac{0.001276}{6.92857} = \mathbf{-0.53590}$.
 - By symmetry/factoring, the second root is $s = \mathbf{-7.46410}$.
 - **Stability:** Both roots are negative real ($\text{Re}(s) < 0$), so the system is **stable**.
 
@@ -524,27 +557,27 @@ iv. Newton-Raphson.
 #### 58. **(p. 59, (b) — 2000 Regular Exam (EEE-251C, 98 Series))** Find a real root of the equation $\cos x = 3x - 1$
 Correct to $4$ decimal places using secant method
 
-Let $f(x) = \cos x - 3x + 1 = 0$. Start $x_0 = 0$ ($f=2$), $x_1 = 1$ ($f=-1.4597$):
-- **Iter 1:** $x_2 = \mathbf{0.578085}$
-- **Iter 2:** $x_3 = \mathbf{0.605959}$
-- **Iter 3:** $x_4 = \mathbf{0.607106}$
-- **Iter 4:** $x_5 = \mathbf{0.607102} \approx \mathbf{0.6071}$.
+Let $f(x) = \cos x - 3x + 1 = 0$. Start $x_0 = 0$ ($f(0)=2$), $x_1 = 1$ ($f(1)=-1.459698$), using $x_{i+1} = x_i - \frac{f(x_i)(x_{i-1} - x_i)}{f(x_{i-1}) - f(x_i)}$:
+- **Iter 1:** $x_2 = 1 - \frac{-1.459698(0 - 1)}{2 - (-1.459698)} = \mathbf{0.578085}$, $f(x_2) = +0.103255$
+- **Iter 2:** $x_3 = 0.578085 - \frac{0.103255(1 - 0.578085)}{-1.459698 - 0.103255} = \mathbf{0.605959}$, $f(x_3) = +0.004081$
+- **Iter 3:** $x_4 = 0.605959 - \frac{0.004081(0.578085 - 0.605959)}{0.103255 - 0.004081} = \mathbf{0.607106}$, $f(x_4) = -0.000014$
+- **Iter 4:** $x_5 = 0.607106 - \frac{-0.000014(0.605959 - 0.607106)}{0.004081 - (-0.000014)} = \mathbf{0.607102} \approx \mathbf{0.6071}$.
 
 #### 59. **(p. 59, Q. 2(a) — 2000 Regular Exam (EEE-251C, 98 Series))** Find the root of the following transcendental equation using Newton-Raphson method
 $$2x^2 + 3\sin x = 0$$
 
-Trivial root: $x = 0$. For the non-zero root, $f(x) = 2x^2 + 3\sin x$, $f'(x) = 4x + 3\cos x$. Start $x_0 = -1$:
-- **Iter 1:** $x_1 = -1 - \frac{2 - 2.52441}{-4 + 1.62091} = \mathbf{-1.22043}$
-- **Iter 2:** $x_2 = \mathbf{-1.17859}$
-- **Iter 3:** $x_3 = \mathbf{-1.17692}$ (Converged).
+Trivial root: $x = 0$. For the non-zero root, $f(x) = 2x^2 + 3\sin x$, $f'(x) = 4x + 3\cos x$. Using $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$ from $x_0 = -1$:
+- **Iter 1:** $f(-1) = -0.52441$, $f'(-1) = -2.37909 \implies x_1 = -1 - \frac{-0.52441}{-2.37909} = \mathbf{-1.22043}$
+- **Iter 2:** $f(-1.22043) = +0.16114$, $f'(-1.22043) = -3.85196 \implies x_2 = -1.22043 - \frac{0.16114}{-3.85196} = \mathbf{-1.17859}$
+- **Iter 3:** $f(-1.17859) = +0.00595$, $f'(-1.17859) = -3.56769 \implies x_3 = -1.17859 - \frac{0.00595}{-3.56769} = \mathbf{-1.17692}$ (Converged).
 
 #### 60. **(p. 60, (b) — 1999 Semester Exam (EEE-251C, 97 Series))** Find the root which lies between $1.4$ and $1.5$ of the following polynomial using Newton-Raphson method.
 $$x^6 - x^4 - x^3 - 1 = 0$$
 
-$f(x) = x^6 - x^4 - x^3 - 1$, $f'(x) = 6x^5 - 4x^3 - 3x^2$. Start $x_0 = 1.45$:
-- **Iter 1:** $x_1 = \mathbf{1.408661}$
-- **Iter 2:** $x_2 = \mathbf{1.403670}$
-- **Iter 3:** $x_3 = \mathbf{1.403602}$ (Converged).
+$f(x) = x^6 - x^4 - x^3 - 1$, $f'(x) = 6x^5 - 4x^3 - 3x^2$. Using $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$ from $x_0 = 1.45$:
+- **Iter 1:** $f(1.45) = 0.824983$, $f'(1.45) = 19.9564 \implies x_1 = 1.45 - \frac{0.824983}{19.9564} = \mathbf{1.408661}$
+- **Iter 2:** $f(1.408661) = 0.080584$, $f'(1.408661) = 16.1461 \implies x_2 = 1.408661 - \frac{0.080584}{16.1461} = \mathbf{1.403670}$
+- **Iter 3:** $f(1.403670) = 0.001063$, $f'(1.403670) = 15.7212 \implies x_3 = 1.403670 - \frac{0.001063}{15.7212} = \mathbf{1.403602}$ (Converged).
 
 #### 61. **(p. 60, (c) — 1999 Semester Exam (EEE-251C, 97 Series))** Write a computer program to determine the roots of the equation $x^3 - x - 4 = 0$, correct to four decimal places using secant method
 
@@ -553,11 +586,11 @@ $f(x) = x^6 - x^4 - x^3 - 1$, $f'(x) = 6x^5 - 4x^3 - 3x^2$. Start $x_0 = 1.45$:
 #### 62. **(p. 62, (c) — 1998 Semester Exam (EEE 251C, 96... Series))** Find the real root of the following transcendental equation using Newton-Raphson method, correct to four decimal places.
 $$x^2 + 4\sin x = 0$$
 
-Trivial root $x = 0$. For the non-zero root, $f(x) = x^2 + 4\sin x$, $f'(x) = 2x + 4\cos x$. Start $x_0 = -1.5$:
-- **Iter 1:** $x_1 = \mathbf{-2.140393}$
-- **Iter 2:** $x_2 = \mathbf{-1.952009}$
-- **Iter 3:** $x_3 = \mathbf{-1.933931}$
-- **Iter 4:** $x_4 = \mathbf{-1.933754} \approx \mathbf{-1.9338}$.
+Trivial root $x = 0$. For the non-zero root, $f(x) = x^2 + 4\sin x$, $f'(x) = 2x + 4\cos x$. Using $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$ from $x_0 = -1.5$:
+- **Iter 1:** $f(-1.5) = -1.73998$, $f'(-1.5) = -2.71705 \implies x_1 = -1.5 - \frac{-1.73998}{-2.71705} = \mathbf{-2.140393}$
+- **Iter 2:** $f(-2.140393) = +1.21281$, $f'(-2.140393) = -6.43795 \implies x_2 = -2.140393 - \frac{1.21281}{-6.43795} = \mathbf{-1.952009}$
+- **Iter 3:** $f(-1.952009) = +0.09748$, $f'(-1.952009) = -5.39220 \implies x_3 = -1.952009 - \frac{0.09748}{-5.39220} = \mathbf{-1.933931}$
+- **Iter 4:** $f(-1.933931) = +0.000935$, $f'(-1.933931) = -5.28868 \implies x_4 = -1.933931 - \frac{0.000935}{-5.28868} = \mathbf{-1.933754} \approx \mathbf{-1.9338}$.
 
 #### 63. **(p. 62, Q. 2(a) — 1998 Semester Exam (EEE 251C, 96... Series))** Derive Newton-Raphson formula for single equation
 
@@ -569,10 +602,10 @@ where $V =$ volume $[\text{m}^3]$, $h =$ depth of water in tank $[\text{m}]$, an
 (a) If $R = 3\text{ m}$, to what depth must the tank be filled so that it holds $30\text{ m}^3$? Use three iterations of the Newton-Raphson method to determine your answer. Determine the approximate relative error after each iteration.
 (b) Determine the approximate number of iterations if the problem above is to be sloved by bisection method, when the boundary is required to be narrowed from $5$ to $0.001$.
 
-- **(a)** $f(h) = \pi h^2(3 - h/3) - 30$, $f'(h) = \pi h(6 - h)$. Start $h_0 = 3\text{ m}$:
-  - **Iter 1:** $h_1 = \mathbf{2.06103\text{ m}}$, $|\epsilon_a| = \mathbf{45.558\%}$
-  - **Iter 2:** $h_2 = \mathbf{2.02704\text{ m}}$, $|\epsilon_a| = \mathbf{1.677\%}$
-  - **Iter 3:** $h_3 = \mathbf{2.02691\text{ m}}$, $|\epsilon_a| = \mathbf{0.0067\%}$.
+- **(a)** $f(h) = \pi h^2(3 - h/3) - 30$, $f'(h) = \pi h(6 - h)$. Using $h_{i+1} = h_i - \frac{f(h_i)}{f'(h_i)}$ from $h_0 = 3\text{ m}$:
+  - **Iter 1:** $f(3) = 26.5487$, $f'(3) = 28.2743 \implies h_1 = 3 - \frac{26.5487}{28.2743} = \mathbf{2.06103\text{ m}}$, $|\epsilon_a| = \left|\frac{2.06103 - 3}{2.06103}\right|\times 100\% = \mathbf{45.558\%}$
+  - **Iter 2:** $f(2.06103) = 0.86692$, $f'(2.06103) = 25.5045 \implies h_2 = 2.06103 - \frac{0.86692}{25.5045} = \mathbf{2.02704\text{ m}}$, $|\epsilon_a| = \left|\frac{2.02704 - 2.06103}{2.02704}\right|\times 100\% = \mathbf{1.677\%}$
+  - **Iter 3:** $f(2.02704) = 0.003449$, $f'(2.02704) = 25.3004 \implies h_3 = 2.02704 - \frac{0.003449}{25.3004} = \mathbf{2.02691\text{ m}}$, $|\epsilon_a| = \left|\frac{2.02691 - 2.02704}{2.02691}\right|\times 100\% = \mathbf{0.0067\%}$.
 - **(b)** $n \ge \frac{\ln(5 / 0.001)}{\ln 2} = \frac{\ln(5000)}{\ln 2} \approx 12.29 \implies \mathbf{13\text{ iterations}}$.
 
 #### 65. **(p. 67, 2. — Class test #1, EEE' 20 (A) (12/05/2024))** Comment under which conditions the Newton-Raphson may fail. How the Secant method is advantageous over Newton-Raphson method?
@@ -586,9 +619,11 @@ Now, solve for the diode voltage $V_D$ using two iterations of Newton-Raphson me
 Given, $I_s = 10^{-12}\text{ A},\ V_T = 25\text{ mV},\ n = 1,\ V_S = 5\text{ V},\ R = 5000\ \Omega$.
 *(Exact duplicate also on: p. 70, 2. [copy 2] (Class test #1, EEE' 21 (A) (22/04/2025) [duplicate copy on p. 70]))*
 
-$f'(V_D) = \frac{I_s}{nV_T}e^{V_D/(nV_T)} + \frac{1}{R}$. Start with $V_{D,0} = 0.6\text{ V}$:
-- **Iter 1:** $f(0.6) = 0.02561\text{ A}$, $f'(0.6) = 1.0598\text{ S} \implies V_{D,1} = 0.6 - \frac{0.02561}{1.0598} = \mathbf{0.57584\text{ V}}$
-- **Iter 2:** $f(0.57584) = 0.00919\text{ A}$, $f'(0.57584) = 0.4034\text{ S} \implies V_{D,2} = \mathbf{0.55304\text{ V}}$ (converges to $\approx 0.5153\text{ V}$).
+$f'(V_D) = \frac{I_s}{nV_T}e^{V_D/(nV_T)} + \frac{1}{R}$. Using $V_{D,i+1} = V_{D,i} - \frac{f(V_{D,i})}{f'(V_{D,i})}$ from $V_{D,0} = 0.6\text{ V}$:
+- **Iter 1:** $f(0.6) = 10^{-12}(e^{0.6/0.025}-1) - \frac{5-0.6}{5000} = 0.02561\text{ A}$, $f'(0.6) = \frac{10^{-12}}{0.025}e^{24} + \frac{1}{5000} = 1.0598\text{ S}$
+  $$\implies V_{D,1} = 0.6 - \frac{0.02561}{1.0598} = \mathbf{0.57584\text{ V}}$$
+- **Iter 2:** $f(0.57584) = 0.00919\text{ A}$, $f'(0.57584) = 0.4034\text{ S}$
+  $$\implies V_{D,2} = 0.57584 - \frac{0.00919}{0.4034} = \mathbf{0.55304\text{ V}}\quad (\text{converges to } \approx 0.5153\text{ V}).$$
 
 #### 67. **(p. 70, 2. — Class Test (Blue Sheet, EEE 3109))** Graphically illustrate the limitations of Newton Raphson method
 
@@ -629,19 +664,24 @@ At each iteration $k$, solve $\mathbf{J}\begin{bmatrix}\Delta V_D \\ \Delta I\en
 
 #### 70. **(p. 11, (c) — Topic 3: Open Methods (Series 21))** Solve the system of two equations for $I$ and $V_D$ in Q.1(b) according to the developed frame-work of Newton-Raphson method. Show two iteration with a logically small step size. The parameters are given as - $V_S = 10\text{ V}$, $R = 1\text{ k}\Omega$, $I_S = 20\text{ nA}$, $n = 1$, and $V_T = 26\text{ mV}$. Use $V_D = 0.7\text{ V}$ and $I = 9.3\text{ mA}$ as the initial guess.
 
-Using the framework from Q.69 with $V_D^{(0)} = 0.7\text{ V}$, $I^{(0)} = 9.3\text{ mA}$:
-- **Iter 1:** $V_D^{(1)} = \mathbf{0.6740\text{ V}}$, $I^{(1)} = \mathbf{9.326\text{ mA}}$
-- **Iter 2:** $V_D^{(2)} = \mathbf{0.6480\text{ V}}$, $I^{(2)} = \mathbf{9.352\text{ mA}}$ (converges to $V_D \approx 0.340\text{ V}, I \approx 9.66\text{ mA}$).
+Using the framework from Q.69 with $V_D^{(0)} = 0.7\text{ V}$, $I^{(0)} = 9.3\text{ mA}$, $R = 1000\ \Omega$, $nV_T = 0.026\text{ V}$:
+- **Iter 1:** $f_1 = -9.8531\times 10^3$, $f_2 = 0$, $\mathbf{J} = \begin{bmatrix} -3.7897\times 10^5 & 1 \\ -1 & -1000 \end{bmatrix}$. Solving $\mathbf{J}\Delta\mathbf{x} = -\mathbf{F}$ gives $\Delta V_D = -0.02600\text{ V}$, $\Delta I = +0.02600\text{ mA}$:
+  $$\implies V_D^{(1)} = 0.7 - 0.0260 = \mathbf{0.6740\text{ V}}, \qquad I^{(1)} = 9.3 + 0.0260 = \mathbf{9.326\text{ mA}}$$
+- **Iter 2:** $f_1 = -3.6248\times 10^3$, $f_2 = 0$, $\mathbf{J} = \begin{bmatrix} -1.3941\times 10^5 & 1 \\ -1 & -1000 \end{bmatrix} \implies \Delta V_D = -0.02600\text{ V}$, $\Delta I = +0.02600\text{ mA}$:
+  $$\implies V_D^{(2)} = 0.6740 - 0.0260 = \mathbf{0.6480\text{ V}}, \qquad I^{(2)} = 9.326 + 0.0260 = \mathbf{9.352\text{ mA}}\quad (\text{converges to } V_D \approx 0.340\text{ V}, I \approx 9.66\text{ mA}).$$
 
 #### 71. **(p. 12, (b) [2nd] — Topic 3: Open Methods (Series 19))** Solve the following systems of nonlinear equations using Newton-Raphson (NR) iterative method, with initial estimate $(0, 1, 1)$. Perform 3 iterations.
 $$xy - \cos x + z^2 = 3.6$$
 $$x^2 - 2y^2 + z = 2.8$$
 $$3x + y \sin z = 2.8$$
 
-$\mathbf{J}(x,y,z) = \begin{bmatrix} y+\sin x & x & 2z \\ 2x & -4y & 1 \\ 3 & \sin z & y\cos z \end{bmatrix}$. Solving $\mathbf{J}\Delta\mathbf{x} = -\mathbf{F}$ from $(0, 1, 1)$:
-- **Iter 1:** $(x, y, z) = \mathbf{(0.53596,\ 0.43300,\ 2.53202)}$
-- **Iter 2:** $(x, y, z) = \mathbf{(0.84915,\ 0.15577,\ 2.07184)}$
-- **Iter 3:** $(x, y, z) = \mathbf{(0.89591,\ 0.12429,\ 2.02844)}$.
+$\mathbf{J}(x,y,z) = \begin{bmatrix} y+\sin x & x & 2z \\ 2x & -4y & 1 \\ 3 & \sin z & y\cos z \end{bmatrix}$. Solving $\mathbf{J}\Delta\mathbf{x} = -\mathbf{F}$ and updating $\mathbf{x}_{k+1} = \mathbf{x}_k + \Delta\mathbf{x}$ from $(0, 1, 1)$:
+- **Iter 1:** $\mathbf{F} = [-3.6, -3.8, -1.95853]^T$, $\Delta\mathbf{x} = [0.53596, -0.56700, 1.53202]^T$
+  $$\implies (x, y, z)_1 = \mathbf{(0.53596,\ 0.43300,\ 2.53202)}$$
+- **Iter 2:** $\mathbf{F} = [2.18342, -0.35571, -0.94421]^T$, $\Delta\mathbf{x} = [0.31319, -0.27724, -0.46018]^T$
+  $$\implies (x, y, z)_2 = \mathbf{(0.84915,\ 0.15577,\ 2.07184)}$$
+- **Iter 3:** $\mathbf{F} = [0.16416, -0.05563, -0.11593]^T$, $\Delta\mathbf{x} = [0.04676, -0.03148, -0.04340]^T$
+  $$\implies (x, y, z)_3 = \mathbf{(0.89591,\ 0.12429,\ 2.02844)}.$$
 
 #### 72. **(p. 12, (c) [3rd] — Topic 3: Open Methods (Series 21))** Use the multiple-equation Newton-Raphson method to determine roots of the following system of nonlinear equations.
 $$u(x, y) = x^2 + xy - 10 = 0$$
@@ -681,8 +721,11 @@ $$e^{x_1} + x_2 = 1$$
 $$y = x^2 + 1$$
 $$y = 3\cos x$$
 
-Eliminating $y$: $x^2 + 1 - 3\cos x = 0$. By Newton-Raphson from $x_0 = 1$:
-- $x \approx \mathbf{\pm 0.88947}$, $y = x^2 + 1 \approx \mathbf{1.79116}$.
+Eliminating $y$: $f(x) = x^2 + 1 - 3\cos x = 0$, $f'(x) = 2x + 3\sin x$. Applying Newton-Raphson $x_{i+1} = x_i - \frac{f(x_i)}{f'(x_i)}$ from $x_0 = 1$:
+- **Iter 1:** $f(1) = 0.37909$, $f'(1) = 4.52441 \implies x_1 = 1 - \frac{0.37909}{4.52441} = 0.91621$
+- **Iter 2:** $f(0.91621) = 0.01295$, $f'(0.91621) = 4.21233 \implies x_2 = 0.91621 - \frac{0.01295}{4.21233} = 0.91314$
+- **Iter 3:** $f(0.91314) = 0.000018$, $f'(0.91314) = 4.20055 \implies x_3 = \mathbf{0.91313}$.
+- By symmetry ($f(-x) = f(x)$), the roots are $x = \mathbf{\pm 0.91313}$, $y = x^2 + 1 = \mathbf{1.83381}$.
 
 #### 77. **(p. 46, Q. 7(a) — 2007 Regular Exam (EEE-251))** Write a computer program to solve the following nonlinear set of equations using Gauss-Seidal method.
 $$2x_1 + x_1 x_2 - 1 = 0\quad\text{and}\quad 2x_2 - x_1 x_2 + 1 = 0$$
@@ -699,11 +742,12 @@ print(f"x1 = {x1:.4f}, x2 = {x2:.4f}")  # Converges to x1=1, x2=-1 (or ~0.99,-0.
 #### 78. **(p. 47, (b) — 2006 Semester Exam (EEE 251))** Solve the following equations using Gauss-Seidal method. Consider $x_0 = 1$ and $y_0 = 1$.
 $$y = \sin(x + y),\quad x = \cos(y - x).$$
 
-- **Iter 1:** $y_1 = \sin(2) = 0.90930$, $x_1 = \cos(0.90930 - 1) = 0.99589$
-- **Iter 2:** $y_2 = 0.94461$, $x_2 = 0.99869$
-- **Iter 3:** $y_3 = 0.93142$, $x_3 = 0.99774$
-- **Iter 4:** $y_4 = 0.93647$, $x_4 = 0.99812$
-- **Iter 5:** $x_5 = \mathbf{0.99798}$, $y_5 = \mathbf{0.93455}$ (converges to $(0.9980, 0.9351)$).
+Using $y_{k+1} = \sin(x_k + y_k)$ and $x_{k+1} = \cos(y_{k+1} - x_k)$ from $x_0 = 1, y_0 = 1$:
+- **Iter 1:** $y_1 = \sin(1 + 1) = 0.90930$, $x_1 = \cos(0.90930 - 1) = 0.99589$
+- **Iter 2:** $y_2 = \sin(0.99589 + 0.90930) = 0.94461$, $x_2 = \cos(0.94461 - 0.99589) = 0.99869$
+- **Iter 3:** $y_3 = \sin(0.99869 + 0.94461) = 0.93142$, $x_3 = \cos(0.93142 - 0.99869) = 0.99774$
+- **Iter 4:** $y_4 = \sin(0.99774 + 0.93142) = 0.93647$, $x_4 = \cos(0.93647 - 0.99774) = 0.99812$
+- **Iter 5:** $y_5 = \sin(0.99812 + 0.93647) = \mathbf{0.93455}$, $x_5 = \cos(0.93455 - 0.99812) = \mathbf{0.99798}$ (converges to $(0.9980, 0.9351)$).
 
 #### 79. **(p. 47, Q. 6(a) — 2006 Semester Exam (EEE 251))** Write a computer program to solve the following equations using Newton-Raphson method.
 $$x^2 + y^2 = 4,\quad xy = 1.$$
@@ -723,19 +767,20 @@ print(f"x = {x:.5f}, y = {y:.5f}")  # 1.93185, 0.51764
 $$x^2 + y^2 = 1.12$$
 $$xy = 0.23$$
 
-Using Newton-Raphson from $(1, 0.2)$:
-- $(x + y)^2 = 1.12 + 0.46 = 1.58$, $(x - y)^2 = 1.12 - 0.46 = 0.66$.
-- Converges to $(\pm 1.0347, \pm 0.2223)$ and $(\pm 0.2223, \pm 1.0347)$.
+Using Newton-Raphson with $\mathbf{F} = \begin{bmatrix} x^2+y^2-1.12 \\ xy-0.23 \end{bmatrix}$ and $\mathbf{J} = \begin{bmatrix} 2x & 2y \\ y & x \end{bmatrix}$ from $(x_0, y_0) = (1, 0.2)$:
+- **Iter 1:** $\mathbf{F} = [-0.08, -0.03]^T$, $\mathbf{J} = \begin{bmatrix} 2 & 0.4 \\ 0.2 & 1 \end{bmatrix} \implies \Delta x = 0.03542,\ \Delta y = 0.02292 \implies (x_1, y_1) = (1.03542,\ 0.22292)$
+- **Iter 2:** $\mathbf{F} = [0.00178, 0.00081]^T$, $\mathbf{J} = \begin{bmatrix} 2.07083 & 0.44583 \\ 0.22292 & 1.03542 \end{bmatrix} \implies \Delta x = -0.00072,\ \Delta y = -0.00063 \implies (x_2, y_2) = \mathbf{(1.03469,\ 0.22229)}$.
+- By symmetry, all four solutions are $(\pm 1.0347, \pm 0.2223)$ and $(\pm 0.2223, \pm 1.0347)$.
 
 #### 81. **(p. 55, (b) — 2002 Semester Exam (EEE251C, 2000 Series))** Solve the simultaneous non-linear equations
 $$x^2 + y^2 = 4$$
 $$xy = 1$$
 Using Newton-Raphson method with initial values $x_0 = 2,\ y_0 = 0$.
 
-$\mathbf{J} = \begin{bmatrix} 2x & 2y \\ y & x \end{bmatrix}$:
-- **Iter 1:** $\mathbf{J}(2,0) = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix}$, $-\mathbf{F} = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \implies \Delta x = 0, \Delta y = 0.5 \implies (x_1, y_1) = \mathbf{(2.0000,\ 0.5000)}$
-- **Iter 2:** $(x_2, y_2) = \mathbf{(1.93333,\ 0.51667)}$
-- **Iter 3:** $(x_3, y_3) = \mathbf{(1.93185,\ 0.51764)}$ (Converged).
+$\mathbf{F} = \begin{bmatrix} x^2+y^2-4 \\ xy-1 \end{bmatrix}$, $\mathbf{J} = \begin{bmatrix} 2x & 2y \\ y & x \end{bmatrix}$, solving $\mathbf{J}\Delta\mathbf{x} = -\mathbf{F}$:
+- **Iter 1:** $\mathbf{J}(2,0) = \begin{bmatrix} 4 & 0 \\ 0 & 2 \end{bmatrix}$, $-\mathbf{F} = \begin{bmatrix} 0 \\ 1 \end{bmatrix} \implies \Delta x = 0,\ \Delta y = 0.5 \implies (x_1, y_1) = \mathbf{(2.00000,\ 0.50000)}$
+- **Iter 2:** $\mathbf{J} = \begin{bmatrix} 4 & 1 \\ 0.5 & 2 \end{bmatrix}$, $-\mathbf{F} = \begin{bmatrix} -0.25 \\ 0 \end{bmatrix} \implies \Delta x = -0.06667,\ \Delta y = 0.01667 \implies (x_2, y_2) = \mathbf{(1.93333,\ 0.51667)}$
+- **Iter 3:** $\mathbf{J} = \begin{bmatrix} 3.86667 & 1.03333 \\ 0.51667 & 1.93333 \end{bmatrix}$, $-\mathbf{F} = \begin{bmatrix} -0.00472 \\ 0.00111 \end{bmatrix} \implies \Delta x = -0.00148,\ \Delta y = 0.00097 \implies (x_3, y_3) = \mathbf{(1.93185,\ 0.51764)}$ (Converged).
 
 #### 82. **(p. 56, Q. 2(a) — 2001 Regular Exam (EEE-251C))** The system of equations
 $$y\cos(xy) + 1 = 0$$
@@ -743,9 +788,10 @@ $$\sin(xy) + x - y = 0$$
 Has one solution close to $x = 1,\ y = 2$. Calculate this solution correct to $2$ decimal places.
 Use Gauss's method.
 
-Using Gauss-Seidel / Newton-Gauss from $(1, 2)$:
-- $x = y - \sin(xy)$, $y = -\frac{1}{\cos(xy)}$.
-- Solving by NR / fixed-point near $(1, 2)$ gives $x \approx \mathbf{1.09}$, $y \approx \mathbf{1.90}$ (since $1.90\cos(2.07) + 1 \approx 0.09$, $\sin(2.07)+1.09-1.90 \approx 0.07$; exact root $\approx \mathbf{(1.08,\ 1.93)}$).
+Using Newton-Raphson with $\mathbf{F} = \begin{bmatrix} y\cos(xy)+1 \\ \sin(xy)+x-y \end{bmatrix}$ and $\mathbf{J} = \begin{bmatrix} -y^2\sin(xy) & \cos(xy)-xy\sin(xy) \\ y\cos(xy)+1 & x\cos(xy)-1 \end{bmatrix}$ from $(1, 2)$:
+- **Iter 1:** $\mathbf{F} = [0.16771, -0.09070]^T$, $\Delta\mathbf{x} = [0.07966, -0.05461]^T \implies (x_1, y_1) = (1.07966,\ 1.94539)$
+- **Iter 2:** $\mathbf{F} = [0.01727, -0.00270]^T$, $\Delta\mathbf{x} = [0.00647, -0.00167]^T \implies (x_2, y_2) = \mathbf{(1.08614,\ 1.94371)}$
+- **Iter 3:** $\mathbf{F} = [0.00009, -0.00004]^T \implies (x_3, y_3) = \mathbf{(1.08619,\ 1.94369)} \approx \mathbf{(1.09,\ 1.94)}$ (to 2 decimal places).
 
 #### 83. **(p. 57, (b) — 2001 Regular Exam (EEE-251C))** Solve the simultaneous nonlinear equations:
 $$x^2 + y^2 = 4$$
@@ -759,12 +805,12 @@ $$2x_1 + x_1 x_2 - 1 = 0$$
 $$2x_2 - x_1 x_2 + 1 = 0$$
 Consider $X_1(1) = 0;\ X_2(1) = 0$
 
-Update formulas: $x_1 = \frac{1 - x_1 x_2}{2}$, $x_2 = \frac{x_1 x_2 - 1}{2}$:
-- **Iter 1:** $x_1 = 0.5000,\ x_2 = -0.5000$
-- **Iter 2:** $x_1 = 0.6250,\ x_2 = -0.6563$
-- **Iter 3:** $x_1 = 0.7051,\ x_2 = -0.7314$
-- **Iter 4:** $x_1 = 0.7578,\ x_2 = -0.7771$
-- **Iter 5:** $x_1 = \mathbf{0.7945},\ x_2 = \mathbf{-0.8087}$.
+Update formulas: $x_1^{(k+1)} = \frac{1 - x_1^{(k)} x_2^{(k)}}{2}$, $x_2^{(k+1)} = \frac{x_1^{(k+1)} x_2^{(k)} - 1}{2}$ from $(0, 0)$:
+- **Iter 1:** $x_1 = \frac{1 - 0}{2} = 0.50000$, $x_2 = \frac{0 - 1}{2} = -0.50000$
+- **Iter 2:** $x_1 = \frac{1 - (0.5)(-0.5)}{2} = 0.62500$, $x_2 = \frac{(0.625)(-0.5) - 1}{2} = -0.65625$
+- **Iter 3:** $x_1 = \frac{1 - (0.625)(-0.65625)}{2} = 0.70508$, $x_2 = \frac{(0.70508)(-0.65625) - 1}{2} = -0.73135$
+- **Iter 4:** $x_1 = \frac{1 - (0.70508)(-0.73135)}{2} = 0.75783$, $x_2 = \frac{(0.75783)(-0.73135) - 1}{2} = -0.77712$
+- **Iter 5:** $x_1 = \frac{1 - (0.75783)(-0.77712)}{2} = \mathbf{0.79446}$, $x_2 = \frac{(0.79446)(-0.77712) - 1}{2} = \mathbf{-0.80870}$.
 
 #### 85. **(p. 60, Q. 2(a) — 1999 Semester Exam (EEE-251C, 97 Series))** Solve the following equations using Gauss-Seidal method.
 $$2x_1 + x_1 x_2 - 1 = 0$$
@@ -802,10 +848,10 @@ $$x^4 + x^3 + 2x^2 + x + 1 = 0$$
 - **Recurrence for $b_i$ and $c_i$:**
   - $b_n = a_n$, $b_{n-1} = a_{n-1} + r b_n$, $b_i = a_i + r b_{i+1} + s b_{i+2}$ for $i = n-2, \dots, 0$.
   - $c_n = b_n$, $c_{n-1} = b_{n-1} + r c_n$, $c_i = b_i + r c_{i+1} + s c_{i+2}$ for $i = n-2, \dots, 1$.
-- **Extraction for $x^4 + x^3 + 2x^2 + x + 1 = 0$** (start $r = -0.5, s = -0.5$):
-  - **Iter 1:** $b_1 = 0.125, b_0 = 0.3125 \implies r = -0.6667, s = -0.9722$
-  - **Iter 2:** $r = -1.0053, s = -0.6120$
-  - **Iter 3:** $r = -0.9060, s = -0.8286$
-  - **Iter 4:** $r = -0.9927, s = -1.0110$
-  - **Iter 5:** $r = \mathbf{-0.9997} \approx -1$, $s = \mathbf{-0.9995} \approx -1$.
+- **Extraction for $x^4 + x^3 + 2x^2 + x + 1 = 0$** ($a_4=1, a_3=1, a_2=2, a_1=1, a_0=1$; start $r = -0.5, s = -0.5$, solving $c_2\Delta r + c_3\Delta s = -b_1$ and $c_1\Delta r + c_2\Delta s = -b_0$):
+  - **Iter 1:** $b = [0.3125, 0.125, 1.25, 0.5, 1]$, $c_{[1..4]} = [-0.25, 0.75, 0, 1] \implies \Delta r = -0.1667, \Delta s = -0.4722 \implies r = -0.6667, s = -0.9722$
+  - **Iter 2:** $b = [0.1242, 0.1389, 0.8056, 0.3333, 1]$, $c_{[1..4]} = [0.4259, 0.0556, -0.3333, 1] \implies \Delta r = -0.3387, \Delta s = 0.3602 \implies r = -1.0053, s = -0.6120$
+  - **Iter 3:** $b = [0.5469, -0.3975, 1.3933, -0.0053, 1]$, $c_{[1..4]} = [-1.5859, 1.7974, -1.0106, 1] \implies \Delta r = 0.0994, \Delta s = -0.2166 \implies r = -0.9059, s = -0.8286$
+  - **Iter 4:** $b = [0.1561, -0.0620, 1.0862, 0.0941, 1]$, $c_{[1..4]} = [-0.2890, 0.9931, -0.8119, 1] \implies \Delta r = -0.0867, \Delta s = -0.1824 \implies r = -0.9927, s = -1.0110$
+  - **Iter 5:** $b = [-0.0105, 0.0181, 0.9817, 0.0073, 1]$, $c_{[1..4]} = [0.0724, 0.9489, -0.9854, 1] \implies \Delta r = -0.0070, \Delta s = 0.0116 \implies r = \mathbf{-0.9997} \approx -1$, $s = \mathbf{-0.9994} \approx -1$.
 - **Quadratic Factor:** $x^2 - rx - s = \mathbf{x^2 + x + 1}$ (remaining factor is $x^2 + 1$).

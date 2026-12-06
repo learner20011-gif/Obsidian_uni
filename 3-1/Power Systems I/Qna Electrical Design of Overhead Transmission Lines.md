@@ -77,8 +77,8 @@
 
 - Let conductor $X$ have $n$ parallel strands ($a, b, \dots, n$) each carrying $I/n$, and return conductor $Y$ have $m$ parallel strands ($a', b', \dots, m'$) each carrying $-I/m$.
 - **Flux linkage of strand $a$ in $X$:**
-  $$\psi_a = 2 \times 10^{-7} I \left[ \frac{1}{n}\ln\frac{1}{(r' D_{ab}\cdots D_{an})^{1/n}} - \frac{1}{m}\ln\frac{1}{(D_{aa'}D_{ab'}\cdots D_{am'})^{1/m}} \right] = 2 \times 10^{-7} I \ln \frac{(D_{aa'}D_{ab'}\cdots D_{am'})^{1/m}}{(r' D_{ab}\cdots D_{an})^{1/n}}$$
-- **Inductance of strand $a$** is $L_a = \psi_a / (I/n) = n \psi_a / I$. Since all $n$ strands are in parallel, the average inductance of conductor $X$ is $L_X = \frac{L_a + L_b + \dots + L_n}{n^2}$:
+  $$\psi_a = 2 \times 10^{-7} \left[ \frac{I}{n}\ln\frac{1}{r' D_{ab}\cdots D_{an}} - \frac{I}{m}\ln\frac{1}{D_{aa'}D_{ab'}\cdots D_{am'}} \right] = 2 \times 10^{-7} I \ln \frac{(D_{aa'}D_{ab'}\cdots D_{am'})^{1/m}}{(r' D_{ab}\cdots D_{an})^{1/n}}$$
+- **Inductance of strand $a$** is $L_a = \frac{\psi_a}{I/n} = n \frac{\psi_a}{I}$. The average inductance per strand is $L_{\text{av}} = \frac{L_a + L_b + \dots + L_n}{n}$, and since all $n$ strands are in parallel, the total inductance of conductor $X$ is $L_X = \frac{L_{\text{av}}}{n} = \frac{L_a + L_b + \dots + L_n}{n^2}$:
   $$L_X = 2 \times 10^{-7} \ln \frac{D_m}{D_{sX}}\text{ H/m}$$
   where:
   - **GMD ($D_m$):** $D_m = \left(\prod_{i=1}^n \prod_{j=1}^m D_{ij'}\right)^{1/(mn)}$
@@ -116,8 +116,8 @@
 #### 9. (p. 6, (c) — Topic-Wise PYQ, Series 18) Prove that, the inductance per loop meter of a single-phase two wire line is $L = 4 \times 10^{-7} \ln \frac{D}{\sqrt{r_1' r_2'}}\text{ H/m}$ Where the symbols have their usual meanings.
 
 - Consider two parallel conductors of radii $r_1, r_2$ separated by distance $D$ ($D \gg r_1, r_2$), carrying $+I$ and $-I$.
-- **Inductance of Conductor 1** (internal + external flux up to $D$):
-  $$L_1 = \frac{\mu_0}{2\pi}\left(\frac{1}{4} + \ln\frac{D}{r_1}\right) = 2 \times 10^{-7} \ln\left(\frac{D}{r_1 e^{-1/4}}\right) = 2 \times 10^{-7} \ln\frac{D}{r_1'}\text{ H/m}$$
+- **Inductance of Conductor 1** (internal + external flux up to $D$, using $\frac{\mu_0}{2\pi} = 2 \times 10^{-7}\text{ H/m}$ and $\frac{1}{4} = -\ln e^{-1/4}$):
+  $$L_1 = \frac{\mu_0}{2\pi}\left(\frac{1}{4} + \ln\frac{D}{r_1}\right) = 2 \times 10^{-7}\left(\ln\frac{1}{e^{-1/4}} + \ln\frac{D}{r_1}\right) = 2 \times 10^{-7} \ln\left(\frac{D}{r_1 e^{-1/4}}\right) = 2 \times 10^{-7} \ln\frac{D}{r_1'}\text{ H/m}$$
 - **Inductance of Conductor 2:**
   $$L_2 = 2 \times 10^{-7} \ln\frac{D}{r_2'}\text{ H/m}$$
 - **Total Loop Inductance:**
@@ -258,8 +258,9 @@
 
 - The earth acts as a large conducting equipotential plane ($V = 0$) beneath the overhead conductors, distorting the electric field lines.
 - Using the **method of images**, each conductor at height $h$ carrying $+q$ has an image conductor at depth $h$ carrying $-q$.
-- Including image charges in the potential difference $V_{ab}$ yields:
-  $$C_{ab} = \frac{\pi\varepsilon_0}{\ln\left(\frac{D}{r} \cdot \frac{2h}{\sqrt{4h^2 + D^2}}\right)} = \frac{\pi\varepsilon_0}{\ln\left(\frac{D}{r\sqrt{1 + D^2/(4h^2)}}\right)}\text{ F/m}$$
+- Including image charges in the potential difference $V_{ab}$ (between $a$ at $+q$, $b$ at $-q$, image $a'$ at $-q$, image $b'$ at $+q$, where distance $D_{aa'} = D_{bb'} = 2h$ and $D_{ab'} = D_{ba'} = \sqrt{D^2 + 4h^2}$):
+  $$V_{ab} = \frac{q}{\pi\varepsilon_0}\left[\ln\left(\frac{D}{r}\right) - \ln\left(\frac{\sqrt{D^2 + 4h^2}}{2h}\right)\right] = \frac{q}{\pi\varepsilon_0}\ln\left(\frac{D}{r\sqrt{1 + D^2/(4h^2)}}\right)$$
+  $$C_{ab} = \frac{q}{V_{ab}} = \frac{\pi\varepsilon_0}{\ln\left(\frac{D}{r} \cdot \frac{2h}{\sqrt{4h^2 + D^2}}\right)} = \frac{\pi\varepsilon_0}{\ln\left(\frac{D}{r\sqrt{1 + D^2/(4h^2)}}\right)}\text{ F/m}$$
 - Because $\sqrt{1 + D^2/(4h^2)} > 1$, the denominator decreases, meaning **the presence of earth increases the line capacitance** (though the effect is small when $h \gg D$).
 
 #### 24. (p. 7, Q.3 (a) — Topic-Wise PYQ, Series 18) **[figure Involved]** Calculate the capacitance of a three phase line with unsymmetrical spacing which is shown in fig. 3a.
@@ -267,8 +268,12 @@
 ![[attachments/fig_p07_q3_a.png]]
 
 - For a transposed 3-$\phi$ line with unsymmetrical spacings $D_{12}, D_{23}, D_{31}$ and conductor radius $r$ (assuming balanced charges $q_a + q_b + q_c = 0$):
-  - Average voltage of phase $a$ to neutral over 3 transposition sections:
-    $$V_{an} = \frac{1}{2\pi\varepsilon_0}\left[q_a \ln\frac{1}{r} + (q_b + q_c)\ln\frac{1}{(D_{12}D_{23}D_{31})^{1/3}}\right] = \frac{q_a}{2\pi\varepsilon_0}\ln\frac{D_{\text{eq}}}{r}$$
+  - Potential of phase $a$ to neutral in the 3 transposition positions:
+    $$V_{an1} = \frac{1}{2\pi\varepsilon_0}\left(q_a\ln\frac{1}{r} + q_b\ln\frac{1}{D_{12}} + q_c\ln\frac{1}{D_{31}}\right)$$
+    $$V_{an2} = \frac{1}{2\pi\varepsilon_0}\left(q_a\ln\frac{1}{r} + q_b\ln\frac{1}{D_{23}} + q_c\ln\frac{1}{D_{12}}\right)$$
+    $$V_{an3} = \frac{1}{2\pi\varepsilon_0}\left(q_a\ln\frac{1}{r} + q_b\ln\frac{1}{D_{31}} + q_c\ln\frac{1}{D_{23}}\right)$$
+  - Average voltage of phase $a$ to neutral over the 3 sections (using $q_b + q_c = -q_a$ and $D_{\text{eq}} = (D_{12}D_{23}D_{31})^{1/3}$):
+    $$V_{an} = \frac{V_{an1} + V_{an2} + V_{an3}}{3} = \frac{1}{2\pi\varepsilon_0}\left[q_a \ln\frac{1}{r} + \frac{q_b + q_c}{3}\ln\frac{1}{D_{12}D_{23}D_{31}}\right] = \frac{q_a}{2\pi\varepsilon_0}\ln\frac{D_{\text{eq}}}{r}$$
   - Capacitance per phase to neutral:
     $$C_n = \frac{q_a}{V_{an}} = \frac{2\pi\varepsilon_0}{\ln\left(\frac{\sqrt[3]{D_{12}D_{23}D_{31}}}{r}\right)}\text{ F/m/phase}$$
 
@@ -279,8 +284,9 @@
   - **Medium lines ($80\text{–}240\text{ km}$):** Shunt capacitance is significant and modeled as lumped parameters (Nominal T or $\pi$).
   - **Long lines ($> 240\text{ km}$):** Shunt capacitance is distributed uniformly along the entire line length.
 - **Proof of $C_{ab}$:**
-  For two parallel conductors $a$ ($+q$) and $b$ ($-q$) of radius $r$ separated by $D$:
-  $$V_{ab} = \frac{q}{\pi\varepsilon}\ln\left(\frac{D}{r}\right) \implies C_{ab} = \frac{q}{V_{ab}} = \frac{\pi\varepsilon}{\ln(D/r)}\text{ F/m}$$
+  For two parallel conductors $a$ ($+q$) and $b$ ($-q$) of radius $r$ separated by $D$ ($D \gg r$), the electric field at distance $x$ from $a$ along the line joining them is $E(x) = \frac{q}{2\pi\varepsilon x} + \frac{q}{2\pi\varepsilon(D - x)}$. Integrating from $x = r$ to $x = D - r$:
+  $$V_{ab} = \int_r^{D-r} \frac{q}{2\pi\varepsilon}\left(\frac{1}{x} + \frac{1}{D-x}\right)dx = \frac{q}{2\pi\varepsilon}\left[\ln\frac{D-r}{r} + \ln\frac{D-r}{r}\right] \approx \frac{q}{\pi\varepsilon}\ln\left(\frac{D}{r}\right)$$
+  $$C_{ab} = \frac{q}{V_{ab}} = \frac{\pi\varepsilon}{\ln(D/r)}\text{ F/m}$$
 
 #### 26. (p. 7, (b) [2nd] — Topic-Wise PYQ, Series 15) Define image conductor. Prove that the capacitance to neutral for the two wire line is twice the line-to-line capacitance.
 

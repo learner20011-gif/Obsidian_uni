@@ -125,20 +125,22 @@
   - At $\omega = 4$: slope $\to -40\text{ dB/dec}$. At $\omega = 10$: slope $\to -60\text{ dB/dec}$.
 - **Phase:** $\phi(\omega) = -90^\circ - \tan^{-1}(\omega/4) - \tan^{-1}(\omega/10)$.
 - **Exact Crossovers & Margins:**
-  - $\omega_{pc} = \sqrt{4 \times 10} = \sqrt{40} \approx \mathbf{6.325\text{ rad/s}}$ (where $\phi = -180^\circ$).
-  - At $\omega_{pc} = 6.325$: $|G(j\omega_{pc})| = \frac{50}{6.325\sqrt{1+40/16}\sqrt{1+40/100}} = 3.571 \implies \mathbf{\text{GM} = -11.06\text{ dB}}$.
-  - $\omega_{gc} \approx \mathbf{11.20\text{ rad/s}}$, where $\phi \approx -208.6^\circ \implies \mathbf{\text{PM} = -28.6^\circ}$.
+  - **Phase crossover ($\phi = -180^\circ$):** $\tan^{-1}(\omega/4) + \tan^{-1}(\omega/10) = 90^\circ \implies \frac{\omega}{4}\cdot\frac{\omega}{10} = 1 \implies \omega^2 = 40 \implies \omega_{pc} = \sqrt{40} \approx \mathbf{6.325\text{ rad/s}}$.
+  - At $\omega_{pc} = 6.325$: $|G(j\omega_{pc})| = \frac{50}{\sqrt{40}\sqrt{1+40/16}\sqrt{1+40/100}} = \frac{50}{6.325\sqrt{3.5}\sqrt{1.4}} = 3.571 \implies \mathbf{\text{GM} = -20\log_{10}(3.571) = -11.06\text{ dB}}$.
+  - **Gain crossover ($|G(j\omega_{gc})| = 1$):** $\frac{50}{\omega\sqrt{1+(\omega/4)^2}\sqrt{1+(\omega/10)^2}} = 1 \implies \omega_{gc} \approx \mathbf{11.20\text{ rad/s}}$.
+  - Phase at $\omega_{gc}$: $\phi(11.20) = -90^\circ - \tan^{-1}(2.80) - \tan^{-1}(1.12) = -90^\circ - 70.35^\circ - 48.24^\circ \approx -208.6^\circ \implies \mathbf{\text{PM} = 180^\circ - 208.6^\circ = -28.6^\circ}$.
 - **Conclusion:** Since $\text{GM} < 0\text{ dB}$ and $\text{PM} < 0^\circ$ ($\omega_{gc} > \omega_{pc}$), the closed-loop system is **Unstable**.
 
 #### 16. **Page 32, Q.7(c) (RUET 2023 Odd Semester (SECTION-B)):** Draw the Bode diagram of the following system. Is this system stable or not? $G(s) = \frac{10(s+3)}{s(s+2)(s^2+s+2)}.$ *(Exact duplicate also on: Page 41, Q.8(a) (RUET 2018 Odd Semester (SECTION-B)); Page 27, Row 2 (c) (Question Analysis Table (Year 20)); Page 28, Row 4 (a) (Question Analysis Table (Year 15)))*
 
-- **Time-constant form:**
+- **Time-constant form:** Factor out constants $\frac{10(3)(1 + s/3)}{s(2)(1 + s/2)(2)(1 + 0.5s + 0.5s^2)} \implies K = \frac{30}{4} = 7.5$:
   $$G(j\omega) = \frac{7.5\left(1 + j\frac{\omega}{3}\right)}{j\omega\left(1 + j\frac{\omega}{2}\right)\left(1 + j0.5\frac{\omega}{\sqrt{2}} - \left(\frac{\omega}{\sqrt{2}}\right)^2\right)}$$
-- **Parameters:** $K = 7.5$ ($17.5\text{ dB}$ at $\omega=1$); quadratic pole $\omega_n = \sqrt{2} \approx 1.414\text{ rad/s}$ ($\zeta = \frac{1}{2\sqrt{2}} \approx 0.354$); simple pole $\omega_p = 2\text{ rad/s}$; zero $\omega_z = 3\text{ rad/s}$.
+- **Parameters:** $K = 7.5$ ($20\log_{10}7.5 = 17.5\text{ dB}$ at $\omega=1$); quadratic pole $\omega_n = \sqrt{2} \approx 1.414\text{ rad/s}$ ($\zeta = \frac{1}{2\sqrt{2}} \approx 0.354$); simple pole $\omega_p = 2\text{ rad/s}$; zero $\omega_z = 3\text{ rad/s}$.
 - **Asymptotic Magnitude Slopes:** $-20\text{ dB/dec}$ ($\omega < 1.414$) $\to -60\text{ dB/dec}$ ($1.414 < \omega < 2$) $\to -80\text{ dB/dec}$ ($2 < \omega < 3$) $\to -60\text{ dB/dec}$ ($\omega > 3$).
 - **Crossovers & Margins:**
-  - $\omega_{pc} \approx \mathbf{1.33\text{ rad/s}}$, $\mathbf{\text{GM} \approx -17.6\text{ dB}}$.
-  - $\omega_{gc} \approx \mathbf{2.49\text{ rad/s}}$, $\mathbf{\text{PM} \approx -70.9^\circ}$.
+  - Phase: $\phi(\omega) = -90^\circ + \tan^{-1}(\omega/3) - \tan^{-1}(\omega/2) - \tan^{-1}\!\left(\frac{\omega/2}{1 - \omega^2/2}\right)$.
+  - Solving $\phi(\omega_{pc}) = -180^\circ$ gives $\omega_{pc} \approx \mathbf{1.331\text{ rad/s}}$, where $|G(j1.331)| = 7.603 \implies \mathbf{\text{GM} = -20\log_{10}(7.603) = -17.62\text{ dB}}$.
+  - Solving $|G(j\omega_{gc})| = 1$ gives $\omega_{gc} \approx \mathbf{2.493\text{ rad/s}}$, where $\phi(2.493) = -250.9^\circ \implies \mathbf{\text{PM} = 180^\circ - 250.9^\circ = -70.9^\circ}$.
 - **Conclusion:** Since $\text{GM} < 0\text{ dB}$ and $\text{PM} < 0^\circ$, the system is **Unstable**.
 
 #### 17. **Page 35, Q.7(b) (RUET 2022 Odd Semester (Page 3 of 3)):** For control system design purpose, check the stability of the following system using Bode Plot: $G(s) = \frac{1000}{(1+0.1s)(1+0.001s)}$ *(Exact duplicate also on: Page 27, Row 4 (b) (Question Analysis Table (Year 19)))*
@@ -149,7 +151,8 @@
   - At $\omega_1 = 10\text{ rad/s}$: slope $\to -20\text{ dB/dec}$.
   - At $\omega_2 = 1000\text{ rad/s}$: slope $\to -40\text{ dB/dec}$.
 - **Phase:** $\phi(\omega) = -\tan^{-1}(\omega/10) - \tan^{-1}(\omega/1000)$. Since $\phi(\omega) > -180^\circ$ for all finite $\omega$, **$\omega_{pc}$ does not exist ($\text{GM} = +\infty\text{ dB}$)**.
-- **Gain crossover:** $\omega_{gc} \approx \mathbf{3084\text{ rad/s}}$, $\phi(\omega_{gc}) \approx -161.8^\circ \implies \mathbf{\text{PM} \approx +18.2^\circ > 0^\circ}$.
+- **Gain crossover ($|G(j\omega_{gc})| = 1$):** $\frac{1000}{\sqrt{1+(\omega/10)^2}\sqrt{1+(\omega/1000)^2}} = 1 \implies \omega_{gc} \approx \mathbf{3084\text{ rad/s}}$.
+  - $\phi(3084) = -\tan^{-1}(308.4) - \tan^{-1}(3.084) = -89.81^\circ - 72.03^\circ = -161.85^\circ \implies \mathbf{\text{PM} = 180^\circ - 161.85^\circ = +18.15^\circ > 0^\circ}$.
 - **Conclusion:** System is **Stable**.
 
 #### 18. **Page 35, Q.7(c) (RUET 2022 Odd Semester (Page 3 of 3)):** Evaluate the transfer function from the following asymptotic log-magnitude plot. **[figure Involved]** *(Exact duplicate also on: Page 27, Row 5 (Fig. 7c) (Question Analysis Table (Year 19)))*
@@ -175,16 +178,22 @@
   - Zero at $\omega_{z1} = \mathbf{2\text{ rad/s}}$ ($-40 \to -20\text{ dB/dec}$).
   - Quadratic pole at $\omega_n = \mathbf{8\text{ rad/s}}$, $\zeta = 0.2$ ($-20 \to -60\text{ dB/dec}$).
 - **Crossovers & Margins:**
-  - $\omega_{gc} \approx \mathbf{2.14\text{ rad/s}}$, $\mathbf{\text{PM} \approx +53.5^\circ > 0^\circ}$.
-  - $\omega_{pc} \approx \mathbf{7.70\text{ rad/s}}$, $\mathbf{\text{GM} \approx +5.81\text{ dB} > 0\text{ dB}}$.
+  - Phase: $\phi(\omega) = -90^\circ - \tan^{-1}(2\omega) + \tan^{-1}(\omega/2) - \tan^{-1}\!\left(\frac{0.05\omega}{1 - (\omega/8)^2}\right)$.
+  - Solving $|G(j\omega_{gc})| = 1$ gives $\omega_{gc} \approx \mathbf{2.14\text{ rad/s}}$; $\phi(2.14) = -90^\circ - 76.87^\circ + 46.93^\circ - 6.55^\circ = -126.5^\circ \implies \mathbf{\text{PM} = 180^\circ - 126.5^\circ = +53.5^\circ > 0^\circ}$.
+  - Solving $\phi(\omega_{pc}) = -180^\circ$ gives $\omega_{pc} \approx \mathbf{7.70\text{ rad/s}}$; $|G(j7.70)| = 0.5125 \implies \mathbf{\text{GM} = -20\log_{10}(0.5125) = +5.81\text{ dB} > 0\text{ dB}}$.
 - **Conclusion:** Since both $\text{GM} > 0\text{ dB}$ and $\text{PM} > 0^\circ$, the system is **Stable**.
 
 #### 20. **Page 39, Q.7(b) (RUET 2020 Odd Examination (SECTION-B)):** Draw the bode diagram for the following system and also determine (i) gain and phase cross over frequency, (ii) gain and phase margins, and (iii) stability of the system. $G(j\omega) = \frac{100(s+10)}{s(s+0.5)(4s+1)^2}; \quad H(s) = 1.$ *(Exact duplicate also on: Page 28, Row 3 (b) (Question Analysis Table (Year 17)))*
 
-- **Time-constant form:** $G(j\omega) = \frac{2000(1 + j\omega/10)}{j\omega(1 + j\omega/0.5)(1 + j\omega/0.25)^2}$.
-- **Corners:** $K = 2000$ ($66.02\text{ dB}$ at $\omega=1$); double pole at $\omega = 0.25$; simple pole at $\omega = 0.5$; zero at $\omega = 10$.
-- **(i) Crossover Frequencies:** $\mathbf{\omega_{gc} \approx 2.82\text{ rad/s}}$, $\mathbf{\omega_{pc} \approx 0.179\text{ rad/s}}$.
-- **(ii) Margins:** $\mathbf{\text{GM} \approx -76.8\text{ dB}}$, $\mathbf{\text{PM} \approx -144.1^\circ}$.
+- **Time-constant form:** Factor out constants $\frac{100(10)(1 + s/10)}{s(0.5)(1 + s/0.5)(1 + 4s)^2} \implies K = \frac{1000}{0.5} = 2000$:
+  $$G(j\omega) = \frac{2000(1 + j\omega/10)}{j\omega(1 + j\omega/0.5)(1 + j\omega/0.25)^2}$$
+- **Corners:** $K = 2000$ ($20\log_{10}2000 = 66.02\text{ dB}$ at $\omega=1$); double pole at $\omega = 0.25$; simple pole at $\omega = 0.5$; zero at $\omega = 10$.
+- **(i) Crossover Frequencies:**
+  - Solving $|G(j\omega_{gc})| = 1$ gives $\mathbf{\omega_{gc} \approx 2.82\text{ rad/s}}$.
+  - Solving $\phi(\omega) = -90^\circ + \tan^{-1}(\omega/10) - \tan^{-1}(2\omega) - 2\tan^{-1}(4\omega) = -180^\circ$ gives $\mathbf{\omega_{pc} \approx 0.179\text{ rad/s}}$.
+- **(ii) Margins:**
+  - At $\omega_{pc} = 0.179$: $|G(j0.179)| \approx 6934 \implies \mathbf{\text{GM} = -20\log_{10}(6934) \approx -76.8\text{ dB}}$.
+  - At $\omega_{gc} = 2.82$: $\phi(2.82) = -90^\circ + 15.75^\circ - 79.95^\circ - 2(84.93^\circ) = -324.1^\circ \implies \mathbf{\text{PM} = 180^\circ - 324.1^\circ \approx -144.1^\circ}$.
 - **(iii) Stability:** Since $\text{GM} < 0\text{ dB}$ and $\text{PM} < 0^\circ$ ($\omega_{gc} > \omega_{pc}$), the system is **Unstable**.
 
 #### 21. **Page 43, Q.6(a) (RUET 2017 Odd Semester (SECTION-B)):** Write a note on Bode plot. How does it help of system design?
@@ -232,10 +241,10 @@
 
 #### 27. **Page 51, Q.8(a) (RUET 2014 3rd Year 6th Semester (SECTION-B)):** Draw the bode diagram for the following system and also determine (i) gain and phase cross over frequencies, (ii) the gain margin and phase margin, (iii) the stability of the system. $G(s)H(s) = \frac{20(s+20)}{s(2s+1)(s^2+4s+2)}$ [Note: numerator/constant term partially faded in scan]
 
-- **Time-constant form:** $G(s)H(s) = \frac{200(1 + s/20)}{s(1 + s/0.5)(1 + 2s + 0.5s^2)}$.
+- **Time-constant form:** $\frac{20(20)(1+s/20)}{s(1+2s)(2)(1+2s+0.5s^2)} \implies G(s)H(s) = \frac{200(1 + s/20)}{s(1 + s/0.5)(1 + 2s + 0.5s^2)}$.
 - **Corners:** $K = 200$ ($46.02\text{ dB}$ at $\omega=1$); pole at $\omega = 0.5$; quadratic pole at $\omega_n = \sqrt{2} \approx 1.414\text{ rad/s}$ ($\zeta = \sqrt{2} = 1.414$, overdamped: poles at $-0.586, -3.414$); zero at $\omega = 20$.
-- **(i) Crossovers:** $\mathbf{\omega_{gc} \approx 3.44\text{ rad/s}}$, $\mathbf{\omega_{pc} \approx 0.482\text{ rad/s}}$.
-- **(ii) Margins:** $\mathbf{\text{GM} \approx -47.2\text{ dB}}$, $\mathbf{\text{PM} \approx -107.6^\circ}$.
+- **(i) Crossovers:** Solving $|GH(j\omega_{gc})| = 1$ gives $\mathbf{\omega_{gc} \approx 3.44\text{ rad/s}}$; solving $\phi(\omega_{pc}) = -180^\circ$ gives $\mathbf{\omega_{pc} \approx 0.482\text{ rad/s}}$.
+- **(ii) Margins:** At $\omega_{pc}$, $|GH| \approx 228.8 \implies \mathbf{\text{GM} = -20\log_{10}(228.8) \approx -47.2\text{ dB}}$; at $\omega_{gc}$, $\phi \approx -287.6^\circ \implies \mathbf{\text{PM} = 180^\circ - 287.6^\circ \approx -107.6^\circ}$.
 - **(iii) Stability:** **Unstable** ($\text{GM} < 0\text{ dB}, \text{PM} < 0^\circ$).
 
 #### 28. **Page 54, Q.8(a) (RUET 2013 3rd Year 6th Semester (Page 3)):** Draw the Bode plot for the transfer function $G(s) = \frac{50}{s(1+0.25s)(1+0.1s)}.$ From the graph determine: (i) Gain crossover frequency (ii) Phase crossover frequency (iii) Gain Margin and Phase Margin (iv) Stability of the system.
@@ -246,7 +255,9 @@
 
 - **Time-constant form:** $G(j\omega) = \frac{0.4167(1 + j\omega/2)}{j\omega(1 + j\omega/3)[1 - (\omega/4)^2]}$.
 - **Corners:** $K = \frac{20}{48} = 0.4167$ ($-7.60\text{ dB}$ at $\omega = 1$); zero at $\omega = 2$; pole at $\omega = 3$; undamped complex poles at $\omega_n = 4\text{ rad/s}$ ($\zeta = 0 \implies$ infinite resonant peak at $\omega = 4$, phase jumps by $-180^\circ$ at $\omega = 4$).
-- **Stability:** Because $G(s)$ has **undamped $j\omega$-axis open-loop poles** at $s = \pm j4$ and multiple $0\text{ dB}$ crossings around $\omega = 4$ ($\omega_{gc} \approx 0.43, 3.69, 4.26\text{ rad/s}$), standard Bode margins are insufficient; checking the characteristic equation $s^4 + 3s^3 + 16s^2 + 58s + 20 = 0$ via Routh shows $s^1$ row $= \frac{48 - 58}{3}$? Wait: $s^3(3, 58) \to s^2(\frac{48-58}{3} = -3.33) < 0 \implies$ **Unstable** (2 RHP poles).
+- **Stability:** Because $G(s)$ has **undamped $j\omega$-axis open-loop poles** at $s = \pm j4$ and multiple $0\text{ dB}$ crossings around $\omega = 4$ ($\omega_{gc} \approx 0.43, 3.69, 4.26\text{ rad/s}$), standard Bode margins are insufficient; checking the characteristic equation $s(s+3)(s^2+16) + 10(s+2) = s^4 + 3s^3 + 16s^2 + 58s + 20 = 0$ via Routh:
+  - $s^4(1, 16, 20)$, $s^3(3, 58)$, $s^2(\frac{3(16) - 58}{3} = -\frac{10}{3}, \; 20)$, $s^1(\frac{(-10/3)(58) - 3(20)}{-10/3} = 76)$, $s^0(20)$.
+  - 2 sign changes ($+3 \to -10/3 \to +76$) $\implies$ **Unstable** (2 RHP poles).
 
 #### 30. **Page 64, Q.2 (CT#04 on EEE 3105 (Section: A)):** Using Bode plots, explain how to determine whether a dynamic system is stable, unstable, or marginally stable based on gain and phase margins.
 
@@ -270,9 +281,9 @@
 
 #### 32. **Page 67, Q.2 (CT-02/20-Series/B-Section (20 B CT 4)):** Consider the system $\frac{10(j\omega+2)}{j\omega(j\omega+0.5)[(j\omega)^2+16]}$ Draw the complete bode diagram and find out the stability of this system.
 
-- **Time-constant form:** $G(j\omega) = \frac{2.5(1 + j\omega/2)}{j\omega(1 + j\omega/0.5)[1 - (\omega/4)^2]}$.
-- **Corners:** $K = 2.5$ ($7.96\text{ dB}$ at $\omega = 1$); pole at $\omega = 0.5$; zero at $\omega = 2$; undamped complex poles at $\omega_n = 4$ ($\zeta = 0$, resonant spike at $\omega = 4$).
-- **Stability:** At $\omega_{pc} = 4\text{ rad/s}$, $\text{GM} \approx -66.9\text{ dB} < 0\text{ dB}$, and at third $\omega_{gc} \approx 4.31\text{ rad/s}$, $\text{PM} \approx -108.3^\circ < 0^\circ$ $\implies$ **Unstable**.
+- **Time-constant form:** $\frac{10(2)(1+s/2)}{s(0.5)(1+s/0.5)(16)(1+s^2/16)} \implies G(j\omega) = \frac{2.5(1 + j\omega/2)}{j\omega(1 + j\omega/0.5)[1 - (\omega/4)^2]}$.
+- **Corners:** $K = \frac{20}{8} = 2.5$ ($7.96\text{ dB}$ at $\omega = 1$); pole at $\omega = 0.5$; zero at $\omega = 2$; undamped complex poles at $\omega_n = 4$ ($\zeta = 0$, resonant spike at $\omega = 4$).
+- **Stability:** At $\omega_{pc} \approx 4\text{ rad/s}$, $|G| \approx 259 \implies \text{GM} \approx -48.3\text{ dB} < 0\text{ dB}$, and at third $\omega_{gc} \approx 4.31\text{ rad/s}$, $\phi \approx -288.3^\circ \implies \text{PM} \approx -108.3^\circ < 0^\circ$ $\implies$ **Unstable** (confirmed by Routh on $s^4 + 0.5s^3 + 16s^2 + 18s + 20 = 0$: $s^2 = \frac{0.5(16)-18}{0.5} = -20 < 0$).
 
 #### 33. **Page 67, Q.3 (CT-02/20-Series/B-Section (20 B CT 4)):** Find out the transfer function from the bode plot. **[figure Involved]**
 
@@ -289,8 +300,9 @@
 - **Time-constant form:** $G(j\omega) = \frac{1.667(1 + j\omega/2)}{j\omega(1 + j\omega)(1 + j\omega/3)(1 + j\omega/4)}$.
 - **Corners:** $K = \frac{20}{12} = 1.667$ ($4.44\text{ dB}$ at $\omega=1$); pole at $\omega=1$; zero at $\omega=2$; poles at $\omega=3, 4$.
 - **Crossovers & Margins:**
-  - $\omega_{gc} \approx \mathbf{1.14\text{ rad/s}}$, $\mathbf{\text{PM} \approx +34.3^\circ > 0^\circ}$.
-  - $\omega_{pc} \approx \mathbf{2.57\text{ rad/s}}$, $\mathbf{\text{GM} \approx +12.25\text{ dB} > 0\text{ dB}}$.
+  - Phase: $\phi(\omega) = -90^\circ + \tan^{-1}(\omega/2) - \tan^{-1}(\omega) - \tan^{-1}(\omega/3) - \tan^{-1}(\omega/4)$.
+  - Solving $|G(j\omega_{gc})| = 1$ gives $\omega_{gc} \approx \mathbf{1.14\text{ rad/s}}$; $\phi(1.14) = -90^\circ + 29.6^\circ - 48.7^\circ - 20.8^\circ - 15.9^\circ = -145.7^\circ \implies \mathbf{\text{PM} = 180^\circ - 145.7^\circ = +34.3^\circ > 0^\circ}$.
+  - Solving $\phi(\omega_{pc}) = -180^\circ$ gives $\omega_{pc} \approx \mathbf{2.57\text{ rad/s}}$; $|G(j2.57)| = 0.2441 \implies \mathbf{\text{GM} = -20\log_{10}(0.2441) = +12.25\text{ dB} > 0\text{ dB}}$.
 - **Conclusion:** System is **Stable**.
 
 #### 36. **Page 68, Q.3 (CT-4/EEE/19-A):** Find out the transfer function by using following curves **[figure Involved]**
@@ -319,19 +331,21 @@
 - **(i) $G(s) = \frac{K}{(1+sT_1)(1+sT_2)}$:**
   - $\omega = 0$: $G(j0) = K\angle 0^\circ$ (starts on $+$-real axis at $K$).
   - $\omega \to \infty$: $|G| \to 0$, $\angle G \to -180^\circ$ (approaches origin tangent to $-$-real axis).
-  - Imaginary-axis crossing: $\angle G = -90^\circ$ at $\omega = \frac{1}{\sqrt{T_1 T_2}}$.
+  - Imaginary-axis crossing ($\angle G = -90^\circ$): $-\tan^{-1}(\omega T_1) - \tan^{-1}(\omega T_2) = -90^\circ \implies \omega T_1 \cdot \omega T_2 = 1 \implies \omega = \frac{1}{\sqrt{T_1 T_2}}$.
   - **Shape:** Smooth curve in Quadrants IV and III from $(K, 0)$ to $(0, 0)$ tangent to $-180^\circ$.
 - **(ii) $G(s)H(s) = \frac{K}{s(s+1)(s+5)}$:**
-  - $\omega \to 0^+$: $|GH| \to \infty$, $\angle GH \to -90^\circ$ (vertical asymptote at $\text{Re} = -\frac{K}{5}\left(1 + \frac{1}{5}\right) = -0.24K$? Let's check: $\text{Re} = -\frac{K(1+5)}{5^2} = -0.24K$).
+  - Rationalize: $GH(j\omega) = \frac{K}{j\omega(1+j\omega)(5+j\omega)} = \frac{K}{-6\omega^2 + j\omega(5-\omega^2)} = \frac{-6K\omega^2 - jK\omega(5-\omega^2)}{36\omega^4 + \omega^2(5-\omega^2)^2}$.
+  - $\omega \to 0^+$: $|GH| \to \infty$, $\angle GH \to -90^\circ$; vertical asymptote at $\text{Re}[GH] = \lim_{\omega \to 0^+} \frac{-6K}{36\omega^2 + (5 - \omega^2)^2} = -\frac{6K}{25} = -0.24K$.
   - $\omega \to \infty$: $|GH| \to 0$, $\angle GH \to -270^\circ$ ($+90^\circ$, approaches origin from $+$-imaginary axis).
   - Real-axis crossing ($\text{Im} = 0$): $5 - \omega^2 = 0 \implies \omega = \sqrt{5}$, $GH(j\sqrt{5}) = -\frac{K}{6(5)} = \mathbf{-\frac{K}{30}}$.
 
 #### 38. **Page 35, Q.7(a) (RUET 2022 Odd Semester (Page 3 of 3)):** Sketch the Polar Plot for $G(s) = \frac{K}{s^2(1+sT)}$ *(Exact duplicate also on: Page 28, Row 8 (a) (Question Analysis Table (Year 19)))*
 
-- $\omega \to 0^+$: $|G| \to \infty$, $\angle G = -180^\circ - \tan^{-1}(\omega T) \to -180^\circ$ (starts in Quadrant II/III just below $-180^\circ$, i.e., $-$-real axis at $-\infty$).
+- Rationalize: $G(j\omega) = \frac{K}{-\omega^2(1+j\omega T)} = -\frac{K}{\omega^2(1+\omega^2 T^2)} + j\frac{KT}{\omega(1+\omega^2 T^2)}$.
+- $\omega \to 0^+$: $|G| \to \infty$, $\angle G = -180^\circ - \tan^{-1}(\omega T) \to -180^\circ$ ($\text{Re} \to -\infty, \text{Im} \to +\infty$).
 - $\omega \to \infty$: $|G| \to 0$, $\angle G \to -270^\circ$ ($+90^\circ$, approaches origin along $+j$ axis).
-- **No real-axis crossing** for $0 < \omega < \infty$ (phase stays strictly between $-180^\circ$ and $-270^\circ$).
-- **Shape:** Lies entirely in **Quadrant II**, sweeping from $(-\infty, +j\cdot 0$? Wait: $-180^\circ - \epsilon$ is Quadrant II! Yes, $-180^\circ - 45^\circ = -225^\circ = +135^\circ$, Quadrant II!) into the origin along $+90^\circ$.
+- **No real-axis crossing** for $0 < \omega < \infty$ ($\text{Im}[G] > 0$ strictly; phase stays between $-180^\circ$ and $-270^\circ$).
+- **Shape:** Lies entirely in **Quadrant II**, sweeping from $(-\infty, +j\infty)$ into the origin along $+90^\circ$.
 
 #### 39. **Page 37, Q.8(d) (RUET 2021 Odd Semester (SECTION-B)):** Sketch polar plot for $G(s) = \frac{K}{(1+sT_1)(1+sT_2)}$. *(Exact duplicate also on: Page 29, Row 2 (d) (Question Analysis Table (Year 18)))*
 
@@ -344,30 +358,31 @@
 #### 41. **Page 44, Q.7(c) (RUET 2017 Odd Semester (Page 3)):** Sketch the poles plot of the followings:- (i) $G(s) = \frac{10(s+1)}{s+10}$; (ii) $G(s) = \frac{20s}{(s+1)(s+10)}$
 
 - **(i) $G(s) = \frac{10(s+1)}{s+10}$ (Lead network):**
-  - $\omega = 0$: $G(0) = 1\angle 0^\circ$.
-  - $\omega \to \infty$: $G(j\infty) = 10\angle 0^\circ$.
-  - Phase $\angle G = \tan^{-1}(\omega) - \tan^{-1}(\omega/10) > 0^\circ$ (lies in **Quadrant I**).
-  - **Shape:** Semicircle in the upper half-plane (Quadrant I) starting at $(1, 0)$ and ending at $(10, 0)$ with center $(5.5, 0)$ and radius $4.5$.
+  - Rationalize: $G(j\omega) = \frac{10(1+j\omega)}{10+j\omega} = \frac{10[(10+\omega^2) + j9\omega]}{100+\omega^2}$ ($\text{Im} > 0$, lies in **Quadrant I**).
+  - $\omega = 0$: $G(0) = 1\angle 0^\circ$; $\omega \to \infty$: $G(j\infty) = 10\angle 0^\circ$; max phase lead at $\omega = \sqrt{10}$.
+  - **Shape:** Semicircle in Quadrant I from $(1, 0)$ to $(10, 0)$ with center $(5.5, 0)$ and radius $4.5$.
 - **(ii) $G(s) = \frac{20s}{(s+1)(s+10)}$ (Bandpass):**
-  - $\omega = 0$: $G(0) = 0\angle +90^\circ$.
-  - $\omega = \sqrt{10}$: $\angle G = 0^\circ$, $G(j\sqrt{10}) = \frac{20}{11} \approx 1.818$ (crosses $+$-real axis).
-  - $\omega \to \infty$: $G(j\infty) = 0\angle -90^\circ$.
+  - $G(j\omega) = \frac{j20\omega}{(10-\omega^2) + j11\omega}$.
+  - $\omega = 0$: $G(0) = 0\angle +90^\circ$; $\omega \to \infty$: $G(j\infty) = 0\angle -90^\circ$.
+  - Real-axis crossing ($10 - \omega^2 = 0$): $\omega = \sqrt{10}$, $G(j\sqrt{10}) = \frac{j20\sqrt{10}}{j11\sqrt{10}} = \frac{20}{11} \approx 1.818$.
   - **Shape:** Circle passing through $(0, 0)$ and $(1.818, 0)$, starting in Quadrant I ($+90^\circ$) and returning to origin in Quadrant IV ($-90^\circ$).
 
 #### 42. **Page 49, Q.7(b) (RUET 2015/Old Semester (Section-B cont.)):** Sketch the polar plot of (i) $G(s) = \frac{10}{s(s+1)}$ (ii) $G(s) = \frac{20}{s(s+1)(s+2)}$
 
 - **(i) $G(s) = \frac{10}{s(s+1)}$:**
+  - $G(j\omega) = \frac{10}{-\omega^2 + j\omega} = \frac{-10}{\omega^2+1} - j\frac{10}{\omega(\omega^2+1)}$.
   - $\omega \to 0^+$: $|G| \to \infty$, $\angle G \to -90^\circ$, vertical asymptote at $\text{Re} = -10$.
   - $\omega \to \infty$: $|G| \to 0$, $\angle G \to -180^\circ$. Lies entirely in **Quadrant III**.
 - **(ii) $G(s) = \frac{20}{s(s+1)(s+2)}$:**
-  - $\omega \to 0^+$: $|G| \to \infty$, $\angle G \to -90^\circ$ (vertical asymptote at $\text{Re} = -15$).
-  - Real-axis crossing: $\omega = \sqrt{2}$, $G(j\sqrt{2}) = -\frac{20}{3(2)} = \mathbf{-3.33}$.
+  - $G(j\omega) = \frac{20}{-3\omega^2 + j\omega(2-\omega^2)}$.
+  - $\omega \to 0^+$: $|G| \to \infty$, $\angle G \to -90^\circ$, vertical asymptote at $\text{Re} = \lim_{\omega\to 0^+} \frac{-60}{9\omega^2 + (2-\omega^2)^2} = -15$.
+  - Real-axis crossing ($2 - \omega^2 = 0$): $\omega = \sqrt{2}$, $G(j\sqrt{2}) = -\frac{20}{3(2)} = \mathbf{-3.33}$.
   - $\omega \to \infty$: $|G| \to 0$, $\angle G \to -270^\circ$ ($+90^\circ$).
 
 #### 43. **Page 54, Q.7(b) (RUET 2013 3rd Year 6th Semester (Page 3)):** Sketch the expected polar plot of $G_1(s) = \frac{K}{s(1+sT_1)(1+sT_2)}$ [and] $G_2(s) = \frac{K}{s^2(1+sT_1)(1+sT_2)}$
 
-- **$G_1(s)$:** Starts at $\infty \angle -90^\circ$ ($\omega \to 0^+$), crosses negative real axis at $\omega = \frac{1}{\sqrt{T_1 T_2}}$ with value $-\frac{K T_1 T_2}{T_1 + T_2}$, ends at $0 \angle -270^\circ$ ($\omega \to \infty$).
-- **$G_2(s)$:** Starts at $\infty \angle -180^\circ$ ($\omega \to 0^+$), stays in Quadrant II (no real-axis crossing for $0 < \omega < \infty$? Wait: $\angle G_2 = -180^\circ - \tan^{-1}(\omega T_1) - \tan^{-1}(\omega T_2)$ goes from $-180^\circ$ to $-360^\circ$! So it crosses the $+$-imaginary axis ($-270^\circ$) at $\omega = \frac{1}{\sqrt{T_1 T_2}}$ and ends at $0 \angle -360^\circ = 0^\circ$ along $+$-real axis).
+- **$G_1(s)$:** $G_1(j\omega) = \frac{K}{-\omega^2(T_1+T_2) + j\omega(1-\omega^2 T_1 T_2)}$. Starts at $\infty \angle -90^\circ$ ($\omega \to 0^+$), crosses negative real axis ($\text{Im}=0 \implies 1 - \omega^2 T_1 T_2 = 0$) at $\omega_{pc} = \frac{1}{\sqrt{T_1 T_2}}$ with value $-\frac{K T_1 T_2}{T_1 + T_2}$, and ends at $0 \angle -270^\circ$ ($\omega \to \infty$).
+- **$G_2(s)$:** $\angle G_2 = -180^\circ - \tan^{-1}(\omega T_1) - \tan^{-1}(\omega T_2)$. Starts at $\infty \angle -180^\circ$ ($\omega \to 0^+$), sweeps through Quadrant II to cross the $+$-imaginary axis ($-270^\circ$) at $\omega = \frac{1}{\sqrt{T_1 T_2}}$, and ends in Quadrant I at $0 \angle -360^\circ = 0^\circ$ ($\omega \to \infty$, tangent to $+$-real axis).
 
 #### 44. **Page 56, Q.3 (CT-4/EEE/21-C):** Draw the polar plot $\omega = -\infty$ to $\infty$ [for $G(s)$ in Q.2: $G(s) = \frac{10(s+2)}{s(s+3)(s^2+16)}$]
 
@@ -420,11 +435,9 @@
 #### 48. **Page 32, Q.8(a) (RUET 2023 Odd Semester (SECTION-B)):** Consider the following unity feedback system: $G(s) = \frac{K(1-s)}{(s+1)}$ Determine the stability of the system using Nyquist plot for two cases: (i) the gain $K$ is small and (ii) $K$ is large. *(Exact duplicate also on: Page 28, Row 6 Q.8(a) (Question Analysis Table (Year 20)))*
 
 - **Open-loop RHP poles:** $P = 0$ (pole at $s = -1$ is in LHP; zero at $s = +1$ is non-minimum phase).
-- **Nyquist plot:** $|G(j\omega)| = K\frac{\sqrt{1+\omega^2}}{\sqrt{1+\omega^2}} = K$ (constant circle of radius $K$ centered at origin!).
-  - $\omega = 0$: $+K\angle 0^\circ$.
-  - $\omega = 1$: $K\angle -90^\circ$.
-  - $\omega \to \infty$: $-K\angle -180^\circ$ (at $-K + j0$).
-  - Complete Nyquist plot ($\omega: -\infty \to +\infty$) is a **circle of radius $K$ centered at $(0, 0)$**, traversed **CW**? Check: $+K \to -jK \to -K \to +jK \to +K$ is **CW**!
+- **Nyquist plot:** $G(j\omega) = K\frac{1 - j\omega}{1 + j\omega} = K\frac{(1 - \omega^2) - j2\omega}{1 + \omega^2}$, so $|G(j\omega)| = K$ (constant circle of radius $K$ centered at origin) and $\angle G(j\omega) = -2\tan^{-1}(\omega)$:
+  - $\omega = 0$: $+K\angle 0^\circ$; $\omega = 1$: $K\angle -90^\circ$; $\omega \to \infty$: $K\angle -180^\circ$ (at $-K + j0$).
+  - Complete Nyquist plot ($\omega: -\infty \to +\infty$) is a **circle of radius $K$ centered at $(0, 0)$**, traversed **CW** ($+K \to -jK \to -K \to +jK \to +K$).
 - **Cases:**
   - **(i) $K$ is small ($0 < K < 1$):** The circle of radius $K < 1$ does **not** enclose $(-1, j0) \implies N = 0 \implies Z = 0 \implies$ **Stable**.
   - **(ii) $K$ is large ($K > 1$):** The circle of radius $K > 1$ encloses $(-1, j0)$ once **CW** ($N = +1$) $\implies Z = 1 + 0 = 1 \implies$ **Unstable**.
@@ -437,7 +450,7 @@
 #### 50. **Page 35, Q.8(a) (RUET 2022 Odd Semester (Page 3 of 3)):** Consider the following unity feedback system: $G(s) = \frac{K}{s(1+sT_1)(1+sT_2)}$ Determine the stability of the system using Nyquist plot for two cases: (i) the gain K is small and (ii) K is large. *(Exact duplicate also on: Page 28, Row 9 (a) (Question Analysis Table (Year 19)))*
 
 - **Open-loop RHP poles:** $P = 0$.
-- **Real-axis crossing:** $\omega_{pc} = \frac{1}{\sqrt{T_1 T_2}}$, where $G(j\omega_{pc}) = -\frac{K T_1 T_2}{T_1 + T_2}$.
+- **Real-axis crossing:** $G(j\omega) = \frac{K}{-\omega^2(T_1+T_2) + j\omega(1-\omega^2 T_1 T_2)}$. Setting $\text{Im} = 0 \implies 1 - \omega^2 T_1 T_2 = 0 \implies \omega_{pc} = \frac{1}{\sqrt{T_1 T_2}}$, where $G(j\omega_{pc}) = \frac{K}{-(T_1+T_2)/(T_1 T_2)} = -\frac{K T_1 T_2}{T_1 + T_2}$.
 - **Cases:**
   - **(i) $K$ is small ($\frac{K T_1 T_2}{T_1 + T_2} < 1$, i.e., $K < \frac{T_1 + T_2}{T_1 T_2}$):** Crossing lies to the **right** of $-1 + j0 \implies N = 0 \implies Z = 0 \implies$ **Stable**.
   - **(ii) $K$ is large ($K > \frac{T_1 + T_2}{T_1 T_2}$):** Crossing lies to the **left** of $-1 + j0$; $(-1, j0)$ is encircled **twice CW** ($N = +2$) $\implies Z = 2 \implies$ **Unstable**.
@@ -458,13 +471,13 @@
 
 - **Open-loop RHP poles:** $P = 0$.
 - **Frequency response:** $G(j\omega) = \frac{1 + j4\omega}{-\omega^2(1 + j\omega)(1 + j2\omega)}$.
-  - $\omega \to 0^+$: $|G| \to \infty$, $\angle G \to -180^\circ$ (detour around $s^2=0$ maps to $360^\circ$ CCW arc at $\infty$).
-  - Phase: $\angle G = -180^\circ + \tan^{-1}(4\omega) - \tan^{-1}(\omega) - \tan^{-1}(2\omega)$.
-  - At low $\omega$, $4\omega > \omega + 2\omega = 3\omega$, so $\angle G > -180^\circ$ (lies in **Quadrant III**, to the right of $-1+j0$).
-  - Real-axis crossing ($\angle G = -180^\circ$): $\tan^{-1}(4\omega) = \tan^{-1}(\omega) + \tan^{-1}(2\omega) \implies \frac{4\omega}{1} = \frac{3\omega}{1 - 2\omega^2} \implies 1 - 2\omega^2 = \frac{3}{4} \implies \omega^2 = \frac{1}{8} \implies \omega = \frac{1}{\sqrt{8}} \approx 0.354$.
-  - At $\omega^2 = 1/8$: $G(j\omega) = \frac{\sqrt{1 + 2}}{-(1/8)\sqrt{1 + 1/8}\sqrt{1 + 1/2}} = -\frac{8\sqrt{3}}{\sqrt{9/8}\sqrt{3/2}} = -\frac{32}{3} \approx -10.67$ (Wait: for $\omega < 0.354$, $\angle G > -180^\circ$; for $\omega > 0.354$, $\angle G < -180^\circ$, crossing $-180^\circ$ at $-10.67$ to the left of $-1$!).
-  - Wait: let's check encirclement direction! Starting at $\omega=0^+$ in Quadrant III ($\text{Im} < 0$? No, $-180^\circ + \epsilon$ is Quadrant III!), as $\omega$ increases past $0.354$, it crosses the real axis at $-10.67$ (left of $-1$) into Quadrant II, then goes to $0\angle -270^\circ$ ($+90^\circ$). Together with the $\omega < 0$ mirror and $\infty$-detour, $(-1, j0)$ is encircled **0 times**? Wait: let's check Routh on $2s^4 + 3s^3 + s^2 + 4s + 1 = 0$: $s^4(2, 1, 1)$, $s^3(3, 4)$, $s^2(-5/3, 1)$, $s^1(+5.8) \implies$ **2 sign changes** ($+3 \to -5/3 \to +5.8$) $\implies$ **2 RHP poles ($Z = 2$)**!
-  - Why $N = +2$? Because as $\omega$ goes $0^+ \to \infty$ from Quadrant III across $-10.67$ (to the left of $-1$) into Quadrant II, it sweeps **CW** around $(-1, j0)$! Thus $N = +2$, $Z = N + P = 2 \implies$ **Unstable** (2 RHP closed-loop poles).
+  - **Detour around $s=0$:** $s = \epsilon e^{j\theta}$ ($\theta: -90^\circ \to +90^\circ$) gives $G(s) \approx \frac{1}{\epsilon^2 e^{j2\theta}} = \infty e^{-j2\theta}$, mapping to a $360^\circ$ **CW** infinite arc from $+180^\circ$ ($\omega = 0^-$) through $0^\circ$ to $-180^\circ$ ($\omega = 0^+$).
+  - **Phase ($\omega > 0$):** $\angle G = -180^\circ + \tan^{-1}(4\omega) - \tan^{-1}(\omega) - \tan^{-1}(2\omega)$.
+  - For small $\omega$, $4\omega > \omega + 2\omega = 3\omega$, so $\angle G > -180^\circ$ (lies in **Quadrant III**, below the negative real axis).
+  - **Real-axis crossing ($\angle G = -180^\circ$):** $\tan^{-1}(4\omega) = \tan^{-1}(\omega) + \tan^{-1}(2\omega) \implies 4\omega = \frac{3\omega}{1 - 2\omega^2} \implies 1 - 2\omega^2 = \frac{3}{4} \implies \omega^2 = \frac{1}{8} \implies \omega_{pc} = \frac{1}{\sqrt{8}} \approx 0.354\text{ rad/s}$.
+  - **Crossing value:** $G(j\omega_{pc}) = -\frac{\sqrt{1 + 16(1/8)}}{(1/8)\sqrt{1 + 1/8}\sqrt{1 + 4/8}} = -\frac{8\sqrt{3}}{\sqrt{9/8}\sqrt{3/2}} = -\frac{32}{3} \approx -10.67$ (lies to the **left** of $-1 + j0$).
+  - **Encirclements:** As $\omega$ increases from $0^+$ to $\infty$, the locus moves from Quadrant III across $-10.67$ (left of $-1$) into Quadrant II and approaches $0\angle -270^\circ$. Combined with the $\omega < 0$ mirror image and the $360^\circ$ CW infinite detour arc, $(-1, j0)$ is encircled **twice CW** ($N = +2$).
+  - **Conclusion:** $Z = N + P = 2 + 0 = 2 \implies$ **Unstable** (2 RHP closed-loop poles).
 
 #### 55. **Page 41, Q.6(b) (RUET 2018 Odd Semester (SECTION-B)):** For the following unity feedback system determine the stability using Nyquist stability criterion. $G(s)H(s) = \frac{K}{s(T_1 s + 1)(T_2 s + 1)}; \text{ where K is large.}$ *(Exact duplicate also on: Page 29, Row 6 (b) (Question Analysis Table (Year 15)))*
 
@@ -478,8 +491,8 @@
 - **Nyquist Plot:**
   - $\omega = 0$: $G(0) = \frac{K}{48}\angle 0^\circ$.
   - $\omega \to \infty$: $0\angle -270^\circ$.
-  - Real-axis crossing ($\text{Im} = 0$): $(s+2)(s+4)(s+6) = s^3 + 12s^2 + 44s + 48 \implies 44 - \omega^2 = 0 \implies \omega_{pc} = \sqrt{44} \approx 6.633\text{ rad/s}$.
-  - At $\omega_{pc}$: $G(j\sqrt{44}) = -\frac{K}{12(44) - 48} = -\frac{K}{480}$.
+  - Real-axis crossing ($\text{Im} = 0$): $(s+2)(s+4)(s+6) = s^3 + 12s^2 + 44s + 48 \implies G(j\omega) = \frac{K}{(48 - 12\omega^2) + j\omega(44 - \omega^2)}$. Setting $44 - \omega^2 = 0 \implies \omega_{pc} = \sqrt{44} \approx 6.633\text{ rad/s}$.
+  - At $\omega_{pc}$: $G(j\sqrt{44}) = \frac{K}{48 - 12(44)} = \frac{K}{48 - 528} = -\frac{K}{480}$.
 - **Stability:**
   - **Stable** ($N = 0, Z = 0$) if $-\frac{K}{480} > -1 \implies \mathbf{0 < K < 480}$.
   - **Marginally stable** if $\mathbf{K = 480}$.
@@ -543,9 +556,9 @@
   - $\angle G(j\omega) = -90^\circ - \tan^{-1}(\omega/3) - \tan^{-1}(\omega/4)$
 - **Key Points for Nichols Plot:**
   - $\omega = 0.5$: $+4.0\text{ dB}, \; -106.6^\circ$
-  - $\omega_{gc} \approx \mathbf{0.791}$: $\mathbf{0\text{ dB}}, \; -115.9^\circ \implies \mathbf{\text{PM} \approx +64.1^\circ}$
+  - $\omega_{gc} \approx \mathbf{0.791}$ ($|G| = 1$): $\phi(0.791) = -90^\circ - \tan^{-1}(0.791/3) - \tan^{-1}(0.791/4) = -115.9^\circ \implies \mathbf{\text{PM} = 180^\circ - 115.9^\circ = +64.1^\circ}$
   - $\omega = 2.0$: $-13.3\text{ dB}, \; -150.3^\circ$
-  - $\omega_{pc} = \sqrt{12} \approx \mathbf{3.464}$: $\mathbf{-18.48\text{ dB}}, \; -180^\circ \implies \mathbf{\text{GM} \approx +18.48\text{ dB}}$
+  - $\omega_{pc}$ ($\phi = -180^\circ \implies \frac{\omega}{3}\cdot\frac{\omega}{4} = 1$): $\omega_{pc} = \sqrt{12} \approx \mathbf{3.464}$, $|G| = \frac{10}{\sqrt{12}\sqrt{21}\sqrt{28}} = \frac{10}{84} \approx \mathbf{-18.48\text{ dB}} \implies \mathbf{\text{GM} = +18.48\text{ dB}}$
 - **Conclusion:** Since the Nichols curve passes well below and to the right of $(-180^\circ, 0\text{ dB})$ ($\text{GM} = +18.48\text{ dB} > 0$, $\text{PM} = +64.1^\circ > 0^\circ$), the system is **Stable**.
 
 #### 64. **Page 41, Q.5(c) (RUET 2018 Odd Semester (SECTION-B)):** Check the stability of the following unity feedback system by using Nichol's plot. $G(s) = \frac{5}{s(s+2)(s+3)}.$ *(Exact duplicate also on: Page 29, Row 5 (c) (Question Analysis Table (Year 15)))*
@@ -555,7 +568,7 @@
   - $\angle G(j\omega) = -90^\circ - \tan^{-1}(\omega/2) - \tan^{-1}(\omega/3)$
 - **Key Points for Nichols Plot:**
   - $\omega = 0.5$: $+4.1\text{ dB}, \; -113.5^\circ$
-  - $\omega_{gc} \approx \mathbf{0.756}$: $\mathbf{0\text{ dB}}, \; -124.8^\circ \implies \mathbf{\text{PM} \approx +55.2^\circ}$
+  - $\omega_{gc} \approx \mathbf{0.756}$ ($|G| = 1$): $\phi(0.756) = -90^\circ - \tan^{-1}(0.756/2) - \tan^{-1}(0.756/3) = -124.8^\circ \implies \mathbf{\text{PM} = 180^\circ - 124.8^\circ = +55.2^\circ}$
   - $\omega = 1.5$: $-9.5\text{ dB}, \; -153.4^\circ$
-  - $\omega_{pc} = \sqrt{6} \approx \mathbf{2.449}$: $\mathbf{-15.56\text{ dB}}, \; -180^\circ \implies \mathbf{\text{GM} \approx +15.56\text{ dB}}$
+  - $\omega_{pc}$ ($\phi = -180^\circ \implies \frac{\omega}{2}\cdot\frac{\omega}{3} = 1$): $\omega_{pc} = \sqrt{6} \approx \mathbf{2.449}$, $|G| = \frac{5}{\sqrt{6}\sqrt{10}\sqrt{15}} = \frac{5}{30} = \frac{1}{6} \approx \mathbf{-15.56\text{ dB}} \implies \mathbf{\text{GM} = +15.56\text{ dB}}$
 - **Conclusion:** Since the Nichols curve passes below and to the right of $(-180^\circ, 0\text{ dB})$ ($\text{GM} = +15.56\text{ dB} > 0$, $\text{PM} = +55.2^\circ > 0^\circ$), the system is **Stable**.

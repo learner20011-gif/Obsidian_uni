@@ -67,10 +67,10 @@ Determine the input voltage and time constant of this circuit.
 
 ![[attachments/fig_p16_c.png]]
 
-Model: $V_R(t) = V_i e^{-t/\tau} \implies \ln V_R = \ln V_i - \frac{1}{\tau} t$.
-Applying linear least squares to $(t, \ln V_R)$:
-- Slope $b_1 = -\frac{1}{\tau} = -2.2454 \implies \tau = \mathbf{0.4454\text{ s}}$
-- Intercept $b_0 = \ln V_i = 2.9632 \implies V_i = e^{2.9632} = \mathbf{19.36\text{ V}}$.
+Model: $V_R(t) = V_i e^{-t/\tau} \implies \ln V_R = \ln V_i - \frac{1}{\tau} t$. Let $x_i = t_i$ and $Y_i = \ln V_R(t_i)$ ($n = 7$):
+- $\sum x_i = 6.3$, $\sum Y_i = 6.59636$, $\sum x_i^2 = 8.19$, $\sum x_i Y_i = 0.278374$.
+- Slope: $b_1 = -\frac{1}{\tau} = \frac{n\sum x_i Y_i - \sum x_i \sum Y_i}{n\sum x_i^2 - (\sum x_i)^2} = \frac{7(0.278374) - (6.3)(6.59636)}{7(8.19) - 6.3^2} = -2.2454 \implies \tau = \frac{1}{2.2454} = \mathbf{0.4454\text{ s}}$
+- Intercept: $b_0 = \ln V_i = \frac{\sum Y_i - b_1\sum x_i}{n} = \frac{6.59636 - (-2.2454)(6.3)}{7} = 2.9632 \implies V_i = e^{2.9632} = \mathbf{19.36\text{ V}}$.
 
 #### 7. **(p. 16, Q. 5(a) — Topic 5: Curve Fitting (Series 18))** The resonant wavelength in a fibre optic sensing system for the change in the sample refractive index is given below. Fit a second order (quadratic) polynomial to the data points.
 
@@ -78,8 +78,12 @@ Applying linear least squares to $(t, \ln V_R)$:
 | --- | --- | --- | --- | --- | --- | --- |
 | Resonant wavelength (nm) | 600 | 610 | 630 | 650 | 730 | 780 |
 
-Solving the $3 \times 3$ normal equations for $\lambda = a_0 + a_1 n + a_2 n^2$ gives:
-$$\lambda(n) = \mathbf{139947.43 - 209271.43\,n + 78571.43\,n^2}$$
+For $\lambda = a_0 + a_1 n + a_2 n^2$ ($N = 6$):
+- Summations: $\sum n_i = 8.13$, $\sum n_i^2 = 11.0179$, $\sum n_i^3 = 14.9340$, $\sum n_i^4 = 20.2452$, $\sum \lambda_i = 4000$, $\sum n_i\lambda_i = 5426.4$, $\sum n_i^2\lambda_i = 7362.64$.
+- Normal equations:
+  $$\begin{bmatrix} 6 & 8.13 & 11.0179 \\ 8.13 & 11.0179 & 14.9340 \\ 11.0179 & 14.9340 & 20.2452 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 4000 \\ 5426.4 \\ 7362.64 \end{bmatrix}$$
+- Solving via Gauss elimination gives:
+  $$\lambda(n) = \mathbf{139947.43 - 209271.43\,n + 78571.43\,n^2}$$
 
 #### 8. **(p. 17, Q.6 (clipped fragment) — Topic 5: Curve Fitting (Series 15))** *[Partially clipped right-hand fragment in Topic-Wise scan:]* ...points? Briefly [04] / ...technique. [04] / [table tail:] `6 | 299.5` *(Full 2018 Odd Semester questions appear on p. 33.)*
 
@@ -94,8 +98,12 @@ $$\lambda(n) = \mathbf{139947.43 - 209271.43\,n + 78571.43\,n^2}$$
 Develop a second order polynomial regression model to fit the given data and determine the coefficients of the polynomial that best describes the load demand-generation cost relationship.
 *(Exact duplicate also on: p. 16, (b) (Topic 5: Curve Fitting (Series 20)))*
 
-Solving the $3 \times 3$ normal equations for $C(P) = a_0 + a_1 P + a_2 P^2$:
-$$C(P) = \mathbf{820 + 0.1143\,P + 0.1543\,P^2}$$
+For $C(P) = a_0 + a_1 P + a_2 P^2$ ($n = 5$):
+- Summations: $\sum P_i = 750$, $\sum P_i^2 = 137500$, $\sum P_i^3 = 2.8125\times 10^7$, $\sum P_i^4 = 6.11875\times 10^9$, $\sum C_i = 25400$, $\sum P_i C_i = 4.97\times 10^6$, $\sum P_i^2 C_i = 1.06\times 10^9$.
+- Normal equations:
+  $$\begin{bmatrix} 5 & 750 & 137500 \\ 750 & 137500 & 2.8125\times 10^7 \\ 137500 & 2.8125\times 10^7 & 6.11875\times 10^9 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 25400 \\ 4.97\times 10^6 \\ 1.06\times 10^9 \end{bmatrix}$$
+- Solving gives $a_0 = 820$, $a_1 = 0.1143$, $a_2 = 0.1543$:
+  $$C(P) = \mathbf{820 + 0.1143\,P + 0.1543\,P^2}$$
 
 #### 10. **(p. 27, (b) — 2023 Odd Semester (EEE 3109))** Write down a computational algorithm of polynomial regression to fit a quadratic curve.
 
@@ -108,8 +116,11 @@ $$C(P) = \mathbf{820 + 0.1143\,P + 0.1543\,P^2}$$
 | $I$ (A) | 5.2 | 7.8 | 10.7 | 13 | 19.3 | 2.5 |
 *(Exact duplicate also on: p. 15, (c) (Topic 5: Curve Fitting (Series 20)))*
 
-- **Linear Regression:** $I = \mathbf{9.8163 - 0.01284\,V}$.
-- **Prediction at $V = 3.5\text{ V}$:** $I(3.5) = \mathbf{9.771\text{ A}}$.
+- **Summations ($n = 6$):** $\sum V_i = 31$, $\sum I_i = 58.5$, $\sum V_i^2 = 203$, $\sum V_i I_i = 301.7$.
+- **Linear Regression:**
+  $$a_1 = \frac{6(301.7) - (31)(58.5)}{6(203) - 31^2} = \frac{-3.3}{257} = -0.01284, \qquad a_0 = \frac{58.5 - (-0.01284)(31)}{6} = 9.81634$$
+  $$\implies I = \mathbf{9.8163 - 0.01284\,V}$$
+- **Prediction at $V = 3.5\text{ V}$:** $I(3.5) = 9.8163 - 0.01284(3.5) = \mathbf{9.771\text{ A}}$.
 - **Fit Evaluation:** Very poor fit ($R^2 \approx 0$) because the point $(10, 2.5)$ is a severe outlier (compare with $(10, 27.5)$ in Q.25).
 
 #### 12. **(p. 27, Q. 5(a) — 2023 Odd Semester (EEE 3109))** Mention different non-linear approaches which are used for fitting exponential and trigonometric functions. Explain at least one approach for them. How is it fitted a curve?
@@ -125,9 +136,10 @@ $$C(P) = \mathbf{820 + 0.1143\,P + 0.1543\,P^2}$$
 Find a best-fit equation to the data trend. Try several possibilities-(i) linear, (ii) parabolic, and (iii) exponential. Also predict the amount of bacteria after $40$ days.
 *(Exact duplicate also on: p. 16, (b) (Topic 5: Curve Fitting (Series 19)))*
 
-- **(i) Linear:** $y = \mathbf{60.0 + 5.8\,t}$ ($R^2 = 0.9755$) $\implies y(40) = \mathbf{292.0 \times 10^6}$
-- **(ii) Parabolic:** $y = \mathbf{68.036 + 2.787\,t + 0.1507\,t^2}$ ($R^2 = 0.9979$) $\implies y(40) = \mathbf{420.57 \times 10^6}$
-- **(iii) Exponential:** $y = \mathbf{67.306\,e^{0.05029\,t}}$ $\implies y(40) = \mathbf{503.20 \times 10^6}$
+Here $n = 6$, $\sum t_i = 60$, $\sum t_i^2 = 880$, $\sum t_i^3 = 14400$, $\sum t_i^4 = 250624$, $\sum y_i = 708$, $\sum t_i y_i = 8704$, $\sum t_i^2 y_i = 137760$:
+- **(i) Linear ($y = a_0 + a_1 t$):** $a_1 = \frac{6(8704)-60(708)}{6(880)-60^2} = 5.8$, $a_0 = \frac{708-5.8(60)}{6} = 60.0 \implies y = \mathbf{60.0 + 5.8\,t}$ ($R^2 = 0.9755$) $\implies y(40) = 60 + 5.8(40) = \mathbf{292.0 \times 10^6}$
+- **(ii) Parabolic ($y = a_0 + a_1 t + a_2 t^2$):** Solving $\begin{bmatrix} 6 & 60 & 880 \\ 60 & 880 & 14400 \\ 880 & 14400 & 250624 \end{bmatrix}\begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 708 \\ 8704 \\ 137760 \end{bmatrix}$ gives $y = \mathbf{68.036 + 2.787\,t + 0.1507\,t^2}$ ($R^2 = 0.9979$) $\implies y(40) = 68.036 + 2.787(40) + 0.1507(1600) = \mathbf{420.57 \times 10^6}$
+- **(iii) Exponential ($y = ae^{bt} \implies \ln y = \ln a + bt$):** $\sum \ln y_i = 28.2731$, $\sum t_i \ln y_i = 296.813 \implies b = \frac{6(296.813)-60(28.2731)}{6(880)-60^2} = 0.05029$, $\ln a = 4.20925 \implies a = 67.306 \implies y = \mathbf{67.306\,e^{0.05029\,t}} \implies y(40) = \mathbf{503.20 \times 10^6}$
 - **Best fit:** Parabolic ($R^2 = 0.9979$) or Exponential (physically natural for bacterial growth).
 
 #### 14. **(p. 31, (b) — 2020 Odd Semester (EEE 3109))** From an experimental setup the data of terminal voltage versus speed of a dc motor is recorded below. From those data, $(210, 1190)$ is more reliable than others, so prescribe a weight of $10$ to this point and all other weight are taken as unity.
@@ -138,9 +150,11 @@ Find a best-fit equation to the data trend. Try several possibilities-(i) linear
 
 Estimate the speed when terminal voltage is $202\text{ V}$ using linear weighted least-square curve fitting.
 
-Using weighted normal equations ($\sum w_i = 16$, $\sum w_i x_i = 3325$, $\sum w_i y_i = 18798$, etc.):
+Weighted normal equations ($\sum w_i = 16$, $\sum w_i x_i = 3325$, $\sum w_i y_i = 18798$, $\sum w_i x_i^2 = 692825$, $\sum w_i x_i y_i = 3912270$):
+- $a_1 = \frac{(\sum w_i)(\sum w_i x_i y_i) - (\sum w_i x_i)(\sum w_i y_i)}{(\sum w_i)(\sum w_i x_i^2) - (\sum w_i x_i)^2} = \frac{16(3912270) - (3325)(18798)}{16(692825) - 3325^2} = \mathbf{3.1435}$
+- $a_0 = \frac{\sum w_i y_i - a_1\sum w_i x_i}{\sum w_i} = \frac{18798 - 3.1435(3325)}{16} = \mathbf{521.61}$
 $$N(V) = \mathbf{521.61 + 3.1435\,V}$$
-At $V = 202\text{ V}$: $N(202) = \mathbf{1156.60\text{ rpm}}$.
+At $V = 202\text{ V}$: $N(202) = 521.61 + 3.1435(202) = \mathbf{1156.60\text{ rpm}}$.
 
 #### 15. **(p. 31, (c) — 2020 Odd Semester (EEE 3109))** **[figure Involved]** Consider the RC circuit, when the switch S is ON at $t = 0$, the voltage across the resistance is determined by the experimental setup are given below:
 
@@ -170,8 +184,10 @@ Hint: Use curve fitting technique.
 
 Find the best values of '$a$' and '$b$'.
 
-Data grows exponentially ($y$ roughly triples per unit $x$). Fitting $y = a e^{bx}$ via $\ln y = \ln a + bx$:
-$$a = \mathbf{0.5411}, \qquad b = \mathbf{1.0701} \qquad (y = 0.5411\,e^{1.0701x}).$$
+Data grows exponentially ($y$ roughly triples per unit $x$). Fitting $y = a e^{bx}$ via $Y = \ln y = \ln a + bx$ ($n = 6$):
+- $\sum x_i = 21$, $\sum Y_i = 18.7860$, $\sum x_i^2 = 91$, $\sum x_i Y_i = 84.4770$.
+- $b = \frac{6(84.4770) - 21(18.7860)}{6(91) - 21^2} = \mathbf{1.0701}$, $\ \ln a = \frac{18.7860 - 1.0701(21)}{6} = -0.6142 \implies a = e^{-0.6142} = \mathbf{0.5411}$.
+$$y = \mathbf{0.5411\,e^{1.0701x}}$$
 
 #### 18. **(p. 33, Q. 6(a) — 2018 Odd Semester (EEE 3109))** What are the approaches used for fitting a curve to a given set of data points? Briefly explain at least one approaches.
 
@@ -202,8 +218,9 @@ $$a = \mathbf{0.5411}, \qquad b = \mathbf{1.0701} \qquad (y = 0.5411\,e^{1.0701x
 
 Predict the % elongation for a temperature of $400^{\circ}\text{C}$ (Use Linear Regression).
 
-Linear regression gives $E(T) = \mathbf{4.8457 + 0.02928\,T}$.
-At $T = 400^\circ\text{C}$: $E(400) = \mathbf{16.56\%}$.
+Summations ($n = 8$): $\sum T_i = 3150$, $\sum E_i = 131$, $\sum T_i^2 = 1.375\times 10^6$, $\sum T_i E_i = 55525$.
+- $a_1 = \frac{8(55525) - 3150(131)}{8(1.375\times 10^6) - 3150^2} = 0.02928$, $\ a_0 = \frac{131 - 0.02928(3150)}{8} = 4.8457 \implies E(T) = \mathbf{4.8457 + 0.02928\,T}$.
+- At $T = 400^\circ\text{C}$: $E(400) = 4.8457 + 0.02928(400) = \mathbf{16.56\%}$.
 
 #### 23. **(p. 43, (b) — 2008 Semester Exam (EEE 251))** You are working as an engineer for a utility company. Your job responsibility is to forecast the population $5$ years into the future in order to anticipate the demand for power. Employ an exponential model and linear regression to make this prediction. The population is given over a $20$ year period.
 
@@ -211,9 +228,11 @@ At $T = 400^\circ\text{C}$: $E(400) = \mathbf{16.56\%}$.
 | --- | --- | --- | --- | --- | --- |
 | $P$ | 100 | 212 | 448 | 949 | 2009 |
 
-Fitting $P = a e^{bt}$ via $\ln P = \ln a + bt$:
-- $a = \mathbf{100.045}$, $b = \mathbf{0.1500}$ $\implies P(t) = 100.045\,e^{0.1500\,t}$.
-- **Forecast $5$ years into future ($t = 25$):** $P(25) = \mathbf{4252.45}$.
+Fitting $P = a e^{bt}$ via $Y = \ln P = \ln a + bt$ ($n = 5$):
+- $\sum t_i = 50$, $\sum Y_i = 30.5274$, $\sum t_i^2 = 750$, $\sum t_i Y_i = 342.770$.
+- $b = \frac{5(342.770) - 50(30.5274)}{5(750) - 50^2} = \mathbf{0.1500}$, $\ \ln a = \frac{30.5274 - 0.1500(50)}{5} = 4.6056 \implies a = e^{4.6056} = \mathbf{100.045}$.
+- Model: $P(t) = 100.045\,e^{0.1500\,t}$.
+- **Forecast $5$ years into future ($t = 25$):** $P(25) = 100.045\,e^{0.1500(25)} = \mathbf{4252.45}$.
 
 #### 24. **(p. 43, Q. 7(a) — 2008 Semester Exam (EEE 251))** What is the criterion for a best fit for a curve? Fit a $2^{\text{nd}}$ order polynomial to the data given in the following table:
 
@@ -222,7 +241,8 @@ Fitting $P = a e^{bt}$ via $\ln P = \ln a + bt$:
 | $v = f(i)$ Volts | 2.1 | 7.7 | 13.6 | 27.2 | 40.9 | 61.1 |
 
 - **Criterion:** Minimize the sum of squared residuals $S_r = \sum (v_i - \hat{v}_i)^2$.
-- **Quadratic Fit:** $v(i) = \mathbf{2.4786 + 2.3593\,i + 1.8607\,i^2}$.
+- **Normal Equations ($n = 6$):** $\sum i = 15$, $\sum i^2 = 55$, $\sum i^3 = 225$, $\sum i^4 = 979$, $\sum v = 152.6$, $\sum iv = 585.6$, $\sum i^2 v = 2488.8$:
+  $$\begin{bmatrix} 6 & 15 & 55 \\ 15 & 55 & 225 \\ 55 & 225 & 979 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 152.6 \\ 585.6 \\ 2488.8 \end{bmatrix} \implies v(i) = \mathbf{2.4786 + 2.3593\,i + 1.8607\,i^2}.$$
 
 #### 25. **(p. 45, (b) — 2007 Regular Exam (EEE-251))** The following data was taken from an experiment that measured the current in a wire for various imposed voltages :
 
@@ -232,8 +252,9 @@ Fitting $P = a e^{bt}$ via $\ln P = \ln a + bt$:
 
 On the basis of a linear regression of this data, determine current for a voltage of $6\text{ v}$. Plot the line and the data and evaluate the fit.
 
-- **Linear Regression:** $I(V) = \mathbf{-0.5922 + 2.8082\,V}$.
-- **At $V = 6\text{ V}$:** $I(6) = \mathbf{16.26\text{ A}}$.
+- **Summations ($n = 6$):** $\sum V_i = 31$, $\sum I_i = 83.5$, $\sum V_i^2 = 203$, $\sum V_i I_i = 551.7$.
+- **Linear Regression:** $a_1 = \frac{6(551.7) - 31(83.5)}{6(203) - 31^2} = \mathbf{2.8082}$, $a_0 = \frac{83.5 - 2.8082(31)}{6} = \mathbf{-0.5922} \implies I(V) = \mathbf{-0.5922 + 2.8082\,V}$.
+- **At $V = 6\text{ V}$:** $I(6) = -0.5922 + 2.8082(6) = \mathbf{16.26\text{ A}}$.
 - **Evaluation:** Excellent linear fit ($R^2 \approx 0.9994$), confirming Ohm's law ($R \approx \frac{1}{2.808} \approx 0.356\ \Omega$).
 
 #### 26. **(p. 45, Q. 4(a) — 2007 Regular Exam (EEE-251))** (i) What are the two general approaches of curve fitting ? Distinguish them.
@@ -249,7 +270,9 @@ On the basis of a linear regression of this data, determine current for a voltag
 #### 27. **(p. 47, Q. 2(a) — 2006 Semester Exam (EEE 251))** What is the 'criteria of best fit' used in least square regression? Use the least squares method and determines the exponential fit $y = ce^{Ax}$ for five data points $(0, 1.5), (1, 2.5), (2, 3.5), (3, 5.0)$ and $(4, 7.5)$.
 
 - **Criteria:** Minimize $S_r = \sum (y_i - \hat{y}_i)^2$.
-- **Exponential Fit:** Linearizing $\ln y = \ln c + Ax$ gives $c = \mathbf{1.5799}$, $A = \mathbf{0.3912}$ $\implies y = \mathbf{1.5799\,e^{0.3912x}}$.
+- **Exponential Fit:** Linearizing $Y = \ln y = \ln c + Ax$ ($n = 5$): $\sum x_i = 10$, $\sum Y_i = 6.1989$, $\sum x_i^2 = 30$, $\sum x_i Y_i = 16.3097$.
+  $$A = \frac{5(16.3097) - 10(6.1989)}{5(30) - 10^2} = \mathbf{0.3912}, \qquad \ln c = \frac{6.1989 - 0.3912(10)}{5} = 0.4574 \implies c = e^{0.4574} = \mathbf{1.5799}$$
+  $$\implies y = \mathbf{1.5799\,e^{0.3912x}}$$
 
 #### 28. **(p. 48, (c) — 2005 Regular Exam (EEE-251C))** Fit a curve of the type $ae^{bx}$ for the data given in the following table.
 
@@ -257,7 +280,10 @@ On the basis of a linear regression of this data, determine current for a voltag
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $y$ | 3.1 | 1.7 | 1.0 | 0.68 | 0.42 | 0.26 | 0.14 | 0.09 |
 
-Linearizing $\ln y = \ln a + bx$ gives $a = \mathbf{4.8274}$, $b = \mathbf{-1.9896}$ $\implies y = \mathbf{4.8274\,e^{-1.9896x}}$.
+Linearizing $Y = \ln y = \ln a + bx$ ($n = 8$):
+- $\sum x_i = 9$, $\sum Y_i = -5.3123$, $\sum x_i^2 = 12.75$, $\sum x_i Y_i = -11.1991$.
+- $b = \frac{8(-11.1991) - 9(-5.3123)}{8(12.75) - 9^2} = \mathbf{-1.9896}$, $\ \ln a = \frac{-5.3123 - (-1.9896)(9)}{8} = 1.5743 \implies a = e^{1.5743} = \mathbf{4.8274}$.
+$$\implies y = \mathbf{4.8274\,e^{-1.9896x}}$$
 
 #### 29. **(p. 48, Q. 1(a) — 2005 Regular Exam (EEE-251C))** What do you mean by curve fitting? What is meant by best fitting? How is curve fitting useful to engineers?
 
@@ -294,8 +320,9 @@ print(f"V(t) = {np.exp(ln_a):.4f} * exp({b:.4f} * t)")
 | --- | --- | --- | --- | --- | --- |
 | $f(x)$ | 15 | 1 | 1 | 3 | 19 |
 
-Solving the $3 \times 3$ normal equations gives:
-$$f(x) = \mathbf{-1.0571 + 1.0000\,x + 4.4286\,x^2}$$
+Summations ($n = 5$): $\sum x_i = 0$, $\sum x_i^2 = 10$, $\sum x_i^3 = 0$, $\sum x_i^4 = 34$, $\sum f_i = 39$, $\sum x_i f_i = 10$, $\sum x_i^2 f_i = 140$.
+- Normal equations: $\begin{bmatrix} 5 & 0 & 10 \\ 0 & 10 & 0 \\ 10 & 0 & 34 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 39 \\ 10 \\ 140 \end{bmatrix} \implies a_1 = \frac{10}{10} = 1.0$, and solving $5a_0 + 10a_2 = 39$, $10a_0 + 34a_2 = 140$ gives $a_2 = \frac{62}{14} = 4.4286$, $a_0 = -1.0571$:
+  $$f(x) = \mathbf{-1.0571 + 1.0000\,x + 4.4286\,x^2}$$
 
 #### 33. **(p. 58, (b) — 2001 Regular Exam (EEE-251C))** Obtain the best fit equation of a second degree polynomial for the following set of data
 
@@ -303,8 +330,8 @@ $$f(x) = \mathbf{-1.0571 + 1.0000\,x + 4.4286\,x^2}$$
 | --- | --- | --- | --- | --- |
 | $Y$ | 2 | 5 | 6 | 7 |
 
-Solving the $3 \times 3$ normal equations gives:
-$$Y = \mathbf{-1.5 + 4.1\,X - 0.5\,X^2}$$
+Summations ($n = 4$): $\sum X = 10$, $\sum X^2 = 30$, $\sum X^3 = 100$, $\sum X^4 = 354$, $\sum Y = 20$, $\sum XY = 58$, $\sum X^2 Y = 188$.
+- Normal equations: $\begin{bmatrix} 4 & 10 & 30 \\ 10 & 30 & 100 \\ 30 & 100 & 354 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 20 \\ 58 \\ 188 \end{bmatrix} \implies Y = \mathbf{-1.5 + 4.1\,X - 0.5\,X^2}$.
 
 #### 34. **(p. 58, Q. 7(a) — 2001 Regular Exam (EEE-251C))** Write a suitable computer program for the least square quadratic fits for discrete data
 $$(x_i, f_i),\quad i = 0, 1, 2, \dots, N.$$
@@ -353,8 +380,9 @@ Fit $y(t) = A_0 + A_1\cos(\omega_0 t) + B_1\sin(\omega_0 t)$ by minimizing $S_r 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $y$ | 7.6 | 13.2 | 27.4 | 43.0 | 62.5 | 86.4 | 115.1 | 147.0 | 182.2 |
 
-The plot is parabolic (second differences $\Delta^2 y$ are nearly constant). Fitting a quadratic $y = a_0 + a_1 x + a_2 x^2$:
-$$y = \mathbf{4.2867 + 1.9981\,x + 0.4995\,x^2}$$
+The plot is parabolic (second differences $\Delta^2 y$ are nearly constant). Fitting $y = a_0 + a_1 x + a_2 x^2$ ($n = 9$):
+- Summations: $\sum x = 81$, $\sum x^2 = 969$, $\sum x^3 = 13041$, $\sum x^4 = 187017$, $\sum y = 684.4$, $\sum xy = 8796.8$, $\sum x^2 y = 123618$.
+- Normal equations: $\begin{bmatrix} 9 & 81 & 969 \\ 81 & 969 & 13041 \\ 969 & 13041 & 187017 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 684.4 \\ 8796.8 \\ 123618 \end{bmatrix} \implies y = \mathbf{4.2867 + 1.9981\,x + 0.4995\,x^2}$.
 
 #### 40. **(p. 63, Q. 4(a) — 1998 Semester Exam (EEE 251C, 96... Series))** What is curve fitting? How is it useful to engineers?
 
@@ -366,9 +394,11 @@ $$y = \mathbf{4.2867 + 1.9981\,x + 0.4995\,x^2}$$
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $y$ | 13 | 11 | 8.5 | 8.2 | 7.2 | 6.2 | 5.2 | 4.8 | 4.6 | 4.3 |
 
-Linearize $\ln y = \ln a + b\ln x$:
-- $a = \mathbf{21.2290}$, $b = \mathbf{-0.5408}$ $\implies y = \mathbf{21.2290\,x^{-0.5408}}$.
-- **At $x = 9$:** $y(9) = \mathbf{6.4693}$.
+Linearize $Y = \ln y = \ln a + b X$ where $X = \ln x$ ($n = 10$):
+- $\sum X_i = 20.9795$, $\sum Y_i = 19.2076$, $\sum X_i^2 = 48.4509$, $\sum X_i Y_i = 37.8969$.
+- $b = \frac{10(37.8969) - (20.9795)(19.2076)}{10(48.4509) - 20.9795^2} = \mathbf{-0.5408}$, $\ \ln a = \frac{19.2076 - (-0.5408)(20.9795)}{10} = 3.0554 \implies a = e^{3.0554} = \mathbf{21.2290}$.
+- Model: $y = \mathbf{21.2290\,x^{-0.5408}}$.
+- **At $x = 9$:** $y(9) = 21.2290(9)^{-0.5408} = \mathbf{6.4693}$.
 
 #### 42. **(p. 67, 4. — Class test #2, EEE' 20 (A) (02/09/2024))** Use multiple linear regression to fit
 
@@ -377,8 +407,8 @@ Linearize $\ln y = \ln a + b\ln x$:
 | $x_2$ | 0 | 2 | 2 | 4 | 4 | 6 | 6 | 2 | 1 |
 | $y$ | 14 | 21 | 11 | 12 | 23 | 23 | 14 | 6 | 11 |
 
-Solving $\begin{bmatrix} n & \sum x_1 & \sum x_2 \\ \sum x_1 & \sum x_1^2 & \sum x_1 x_2 \\ \sum x_2 & \sum x_1 x_2 & \sum x_2^2 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} \sum y \\ \sum x_1 y \\ \sum x_2 y \end{bmatrix}$:
-$$y = \mathbf{14.6667 - 6.6667\,x_1 + 2.3333\,x_2}$$
+Normal equations ($n = 9$, $\sum x_1 = 9$, $\sum x_2 = 27$, $\sum x_1^2 = 15$, $\sum x_1 x_2 = 33$, $\sum x_2^2 = 117$, $\sum y = 135$, $\sum x_1 y = 109$, $\sum x_2 y = 449$):
+$$\begin{bmatrix} 9 & 9 & 27 \\ 9 & 15 & 33 \\ 27 & 33 & 117 \end{bmatrix} \begin{bmatrix} a_0 \\ a_1 \\ a_2 \end{bmatrix} = \begin{bmatrix} 135 \\ 109 \\ 449 \end{bmatrix} \implies y = \mathbf{14.6667 - 6.6667\,x_1 + 2.3333\,x_2}$$
 
 #### 43. **(p. 69, 1, 2 & 3 — Class test #3, EEE' 20 (B) (03/08/2024))** In a power system, the relationship between the load demand (in MW) and the generation cost (in \$/h) is nonlinear. The following data represents the load demand and the corresponding generation cost:
 
@@ -390,9 +420,13 @@ $$y = \mathbf{14.6667 - 6.6667\,x_1 + 2.3333\,x_2}$$
 2. Use linear regression to solve the above problem.
 3. Compare the effectiveness of third order polynomial regression model and linear regression model based on the sum of squared error at the given data points.
 
-- **1. Cubic Regression:** $C(P) = \mathbf{680 + 4.0476\,P + 0.1243\,P^2 + 6.667\times 10^{-5}\,P^3}$ ($\text{SSE} \approx \mathbf{0.00}$)
-- **2. Linear Regression:** $C(P) = \mathbf{-1880 + 46.4\,P}$ ($\text{SSE} = \mathbf{2,084,000}$)
-- **3. Comparison:** The cubic model captures the nonlinear curvature with virtually zero SSE, whereas linear regression has a massive SSE ($2.084 \times 10^6$).
+- **1. Cubic Regression:** Solving $(X^T X)\mathbf{a} = X^T \mathbf{C}$ for $C(P) = a_0 + a_1 P + a_2 P^2 + a_3 P^3$:
+  $$C(P) = \mathbf{680 + 4.0476\,P + 0.1243\,P^2 + 6.667\times 10^{-5}\,P^3}$$
+  Predicted values $[1198.1, 2407.6, 4288.6, 7007.6, 10498.1]$ give $\text{SSE} = \sum (C_i - \hat{C}_i)^2 = \mathbf{142.86}$.
+- **2. Linear Regression ($n=5$, $\sum P = 750$, $\sum P^2 = 137500$, $\sum C = 25400$, $\sum PC = 4.97\times 10^6$):**
+  $a_1 = \frac{5(4.97\times 10^6) - 750(25400)}{5(137500) - 750^2} = 46.4$, $a_0 = \frac{25400 - 46.4(750)}{5} = -1880 \implies C(P) = \mathbf{-1880 + 46.4\,P}$.
+  Predicted values $[440, 2760, 5080, 7400, 9720]$ give $\text{SSE} = (1200-440)^2 + \dots + (10500-9720)^2 = \mathbf{2,084,000}$.
+- **3. Comparison:** The cubic model captures the nonlinear curvature with $\text{SSE} = 142.86$, whereas linear regression has a massive $\text{SSE} = 2.084 \times 10^6$ ($> 14,500\times$ larger).
 
 #### 44. **(p. 76, 1. — Class test #3, EEE' 21 (C) (13/05/2025))** Outline the steps to perform multiple linear regression with mathematical explanations.
 
@@ -478,8 +512,11 @@ $$R(50) = 120\frac{(50-40)(50-60)}{(20-40)(20-60)} + 100\frac{(50-20)(50-60)}{(4
 
 Use it to estimate $\cos(1.15)$
 
-At $x = 1.15$: $L_0 = -0.125$, $L_1 = 0.75$, $L_2 = 0.375$:
-$$\cos(1.15) \approx 0.5403(-0.125) + 0.4536(0.75) + 0.3624(0.375) = \mathbf{0.40856}$$
+At $x = 1.15$:
+- $L_0(1.15) = \frac{(1.15-1.1)(1.15-1.2)}{(1.0-1.1)(1.0-1.2)} = \frac{(0.05)(-0.05)}{(-0.1)(-0.2)} = -0.125$
+- $L_1(1.15) = \frac{(1.15-1.0)(1.15-1.2)}{(1.1-1.0)(1.1-1.2)} = \frac{(0.15)(-0.05)}{(0.1)(-0.1)} = 0.75$
+- $L_2(1.15) = \frac{(1.15-1.0)(1.15-1.1)}{(1.2-1.0)(1.2-1.1)} = \frac{(0.15)(0.05)}{(0.2)(0.1)} = 0.375$
+$$\cos(1.15) \approx 0.5403(-0.125) + 0.4536(0.75) + 0.3624(0.375) = -0.06754 + 0.34020 + 0.13590 = \mathbf{0.40856}$$
 
 #### 53. **(p. 18, (b) — Topic 6: Interpolation (Series 18))** Estimate the value of $\ln(3.5)$ using Newton-Gregory forward difference formula from the following data.
 
@@ -487,8 +524,15 @@ $$\cos(1.15) \approx 0.5403(-0.125) + 0.4536(0.75) + 0.3624(0.375) = \mathbf{0.4
 | --- | --- | --- | --- | --- |
 | $\ln(x)$ | 0.0 | 0.6931 | 1.0986 | 1.3863 |
 
-$h = 1$, $u = \frac{3.5 - 1}{1} = 2.5$. Forward differences from $x_0 = 1$: $\Delta y_0 = 0.6931$, $\Delta^2 y_0 = -0.2876$, $\Delta^3 y_0 = 0.1698$:
-$$\ln(3.5) \approx 0 + 2.5(0.6931) + \frac{2.5(1.5)}{2}(-0.2876) + \frac{2.5(1.5)(0.5)}{6}(0.1698) = \mathbf{1.24656}$$
+$h = 1$, $u = \frac{3.5 - 1}{1} = 2.5$. Forward difference table:
+| $x$ | $y$ | $\Delta y$ | $\Delta^2 y$ | $\Delta^3 y$ |
+| --- | --- | --- | --- | --- |
+| 1 | 0.0000 | **0.6931** | **-0.2876** | **0.1698** |
+| 2 | 0.6931 | 0.4055 | -0.1178 | |
+| 3 | 1.0986 | 0.2877 | | |
+| 4 | 1.3863 | | | |
+
+$$\ln(3.5) \approx 0 + 2.5(0.6931) + \frac{2.5(1.5)}{2}(-0.2876) + \frac{2.5(1.5)(0.5)}{6}(0.1698) = 1.73275 - 0.53925 + 0.05306 = \mathbf{1.24656}$$
 
 #### 54. **(p. 18, (c) — Topic 6: Interpolation (Series 18))** Deduce the expression of Newton-Gregory forward interpolation formula. Why is it better than Lagrange formula?
 *(Exact duplicate also on: p. 2, (5) (Theory Questions EEE 3109))*
@@ -505,10 +549,20 @@ $$\ln(3.5) \approx 0 + 2.5(0.6931) + \frac{2.5(1.5)}{2}(-0.2876) + \frac{2.5(1.5
 ![[attachments/fig_p18_c.png]]
 
 Using Newton's Backward Difference on the last 4 points ($t_n = 1.80, h = 0.30, v = \frac{1.75 - 1.80}{0.30} = -\frac{1}{6}$):
-$$v_L(1.75) = \mathbf{0.4012\text{ V}} \quad (\text{or } 0.3888\text{ V using all } 7 \text{ points}).$$
+- Backward differences at $t_n = 1.80$: $\nabla y_n = 0.375 - 0.625 = -0.25$, $\nabla^2 y_n = -0.25 - (-0.625) = 0.375$, $\nabla^3 y_n = 0.375 - 0.625 = -0.25$.
+$$v_L(1.75) = 0.375 + \left(-\frac{1}{6}\right)(-0.25) + \frac{(-\frac{1}{6})(\frac{5}{6})}{2}(0.375) + \frac{(-\frac{1}{6})(\frac{5}{6})(\frac{11}{6})}{6}(-0.25) = \mathbf{0.4012\text{ V}}$$
+*(or $0.3888\text{ V}$ using all $7$ points).*
 
 #### 56. **(p. 27, (c) — 2023 Odd Semester (EEE 3109))** For the same relationship between the load demand and the generation cost as mentioned in the data table of Question 6(b), develop the Newton's divided-difference interpolating polynomial. Also, compare the effectiveness of the second-order polynomial regression model and the fourth order Newton's divided difference interpolating polynomial model based on the sum of squared error at the given data points. *(Refers to the Load demand vs. Generation Cost table in Q.6(b), p. 27.)*
 
+- **Divided-Difference Table:**
+  | $P_i$ | $C(P_i)$ | $1^{\text{st}}$ DD | $2^{\text{nd}}$ DD | $3^{\text{rd}}$ DD | $4^{\text{th}}$ DD |
+  | --- | --- | --- | --- | --- | --- |
+  | 50 | **1200** | **24** | **0.14** | **$1.333\times 10^{-4}$** | **$-6.667\times 10^{-7}$** |
+  | 100 | 2400 | 38 | 0.16 | 0 | |
+  | 150 | 4300 | 54 | 0.16 | | |
+  | 200 | 7000 | 70 | | | |
+  | 250 | 10500 | | | | |
 - **Newton's Divided-Difference Polynomial ($4^{\text{th}}$ order):**
   $$P_4(P) = 1200 + 24(P-50) + 0.14(P-50)(P-100) + 1.333\times 10^{-4}(P-50)(P-100)(P-150) - 6.667\times 10^{-7}(P-50)(P-100)(P-150)(P-200)$$
 - **Comparison:** $P_4(P)$ passes through all 5 points ($\text{SSE} = \mathbf{0}$), whereas the $2^{\text{nd}}$-order regression model has $\text{SSE} = \mathbf{1142.86}$ (though regression is smoother and better if data has noise).
@@ -516,7 +570,12 @@ $$v_L(1.75) = \mathbf{0.4012\text{ V}} \quad (\text{or } 0.3888\text{ V using al
 #### 57. **(p. 28, (b) — 2022 Odd Semester (EEE 3109))** If $y(1) = 3, y(3) = 9, y(4) = 30$ and $y(6) = 32$, find the four point Lagrange interpolation polynomial that takes the same values as the function of $y$ at those given points.
 *(Exact duplicate also on: p. 17, (b) (Topic 6: Interpolation (Series 19)))*
 
-Constructing $L_3(x) = \sum_{i=0}^3 y_i l_i(x)$ and simplifying:
+Constructing $L_3(x) = \sum_{i=0}^3 y_i l_i(x)$ for $(1,3), (3,9), (4,30), (6,32)$:
+- $l_0(x) = \frac{(x-3)(x-4)(x-6)}{(1-3)(1-4)(1-6)} = -\frac{1}{30}(x^3 - 13x^2 + 54x - 72)$
+- $l_1(x) = \frac{(x-1)(x-4)(x-6)}{(3-1)(3-4)(3-6)} = \frac{1}{6}(x^3 - 11x^2 + 34x - 24)$
+- $l_2(x) = \frac{(x-1)(x-3)(x-6)}{(4-1)(4-3)(4-6)} = -\frac{1}{6}(x^3 - 10x^2 + 27x - 18)$
+- $l_3(x) = \frac{(x-1)(x-3)(x-4)}{(6-1)(6-3)(6-4)} = \frac{1}{30}(x^3 - 8x^2 + 19x - 12)$
+Summing $3l_0(x) + 9l_1(x) + 30l_2(x) + 32l_3(x)$ and simplifying:
 $$L_3(x) = \mathbf{-2.5333\,x^3 + 26.2667\,x^2 - 69.1333\,x + 48.4}$$
 
 #### 58. **(p. 28, (c) — 2022 Odd Semester (EEE 3109))** The following set of data is obtained in an experiment that shows the variation of voltage at different instant of time of a R-C circuit. Estimate the voltage at $t = 1.22\text{ s}$ by an interpolation technique using Newton's backward formula.
@@ -526,8 +585,11 @@ $$L_3(x) = \mathbf{-2.5333\,x^3 + 26.2667\,x^2 - 69.1333\,x + 48.4}$$
 | $v(t)$: volt | 0.2 | 0.6 | 0.8 | 1.2 | 1.3 | 1.4 |
 *(Exact duplicate also on: p. 17, (c) (Topic 6: Interpolation (Series 19)))*
 
-$h = 0.3$, $t_n = 1.5$, $v = \frac{1.22 - 1.5}{0.3} = -0.9333$.
-Using Newton's backward formula (last 4 points: $1.3033\text{ V}$; all 6 points: $\mathbf{1.2928\text{ V}}$).
+$h = 0.3$, $t_n = 1.5$, $v = \frac{1.22 - 1.5}{0.3} = -0.93333$.
+- Backward differences on the last 4 points ($0.6, 0.9, 1.2, 1.5$): $\nabla y_n = 1.4 - 1.3 = 0.1$, $\nabla^2 y_n = 0.1 - 0.1 = 0$, $\nabla^3 y_n = 0 - (-0.3) = 0.3$.
+- Substituting into Newton's backward formula:
+  $$v(1.22) = 1.4 + (-0.93333)(0.1) + \frac{(-0.93333)(0.06667)}{2}(0) + \frac{(-0.93333)(0.06667)(1.06667)}{6}(0.3) = \mathbf{1.3033\text{ V}}$$
+  *(or $\mathbf{1.2928\text{ V}}$ using all 6 points).*
 
 #### 59. **(p. 31, (b) — 2020 Odd Semester (EEE 3109))** Prove that, Lagrange's interpolation formula for $n^{\text{th}}$ order is $L_n(x) = \sum_{i=0}^{n} \frac{\pi_{n+1}(x)}{(x - x_i)\pi'_{n+1}(x_i)} y_i$ ; where symbols have their usual meaning.
 *(Exact duplicate also on: p. 18, (b) (Topic 6: Interpolation (Series 17)))*
@@ -595,9 +657,11 @@ Vary $R$ from $0$ to $50\ \Omega$ in steps of $10\ \Omega$ (e.g., for $V_S = 10\
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | $y = x^3$ | 226.981 | 238.328 | 250.047 | 262.144 | 274.625 | 287.496 | 300.763 |
 
-Since $y = x^3$, $\Delta^3 y = 0.006$ (exact):
-- **$(6.36)^3$** (Forward from $x=6.3$, $u=0.6$): $\mathbf{257.259456}$
-- **$(6.61)^3$** (Backward from $x=6.7$, $v=-0.9$): $\mathbf{288.804781}$.
+Since $y = x^3$, $\Delta^3 y = 0.006$ (constant) and $\Delta^4 y = 0$:
+- **$(6.36)^3$** (Newton Forward from $x_0 = 6.3, h = 0.1, u = \frac{6.36 - 6.3}{0.1} = 0.6$; $\Delta y_0 = 12.097$, $\Delta^2 y_0 = 0.384$, $\Delta^3 y_0 = 0.006$):
+  $$y(6.36) = 250.047 + 0.6(12.097) + \frac{0.6(-0.4)}{2}(0.384) + \frac{0.6(-0.4)(-1.4)}{6}(0.006) = \mathbf{257.259456}$$
+- **$(6.61)^3$** (Newton Backward from $x_n = 6.7, h = 0.1, v = \frac{6.61 - 6.7}{0.1} = -0.9$; $\nabla y_n = 13.267$, $\nabla^2 y_n = 0.396$, $\nabla^3 y_n = 0.006$):
+  $$y(6.61) = 300.763 + (-0.9)(13.267) + \frac{(-0.9)(0.1)}{2}(0.396) + \frac{(-0.9)(0.1)(1.1)}{6}(0.006) = \mathbf{288.804781}.$$
 
 #### 69. **(p. 37, (b) — 2016 Odd Semester (EEE 3109))** What are the difference tables used in interpolation? Discuss the choosing criteria of using them.
 
@@ -616,7 +680,8 @@ Since $y = x^3$, $\Delta^3 y = 0.006$ (exact):
 Obtain the voltage at $\omega t = 0.24$ using a Newton-Gregory interpolation formula.
 
 Extrapolating near the end using Newton's Backward formula ($x_n = 0.23, h = 0.02, v = \frac{0.24-0.23}{0.02} = 0.5$):
-$$V(0.24) = \mathbf{0.23749\text{ V}}$$
+- Backward differences at $x_n = 0.23$: $\nabla y_n = 0.01943$, $\nabla^2 y_n = -0.00017$, $\nabla^3 y_n = -0.00009$, $\nabla^4 y_n = -0.00007$.
+$$V(0.24) = 0.22789 + 0.5(0.01943) + \frac{0.5(1.5)}{2}(-0.00017) + \frac{0.5(1.5)(2.5)}{6}(-0.00009) + \frac{0.5(1.5)(2.5)(3.5)}{24}(-0.00007) = \mathbf{0.23749\text{ V}}$$
 
 #### 72. **(p. 37, Q. 4(a) — 2016 Odd Semester (EEE 3109))** Deduce the expression of Newton-Gregory forward interpolation formula.
 
@@ -638,8 +703,12 @@ $$L_2(2.7) = 0.69315\frac{(0.2)(-0.3)}{(-0.5)(-1)} + 0.91629\frac{(0.7)(-0.3)}{(
 
 Estimate $i$ at $t = 0.22$ using Lagranges polynomial of third order. Write a computer program to solve the problem.
 
-Using the first 4 points ($t = 0, 0.125, 0.250, 0.375$):
-$$i(0.22) = \mathbf{7.8329\text{ A}}$$
+Using the first 4 points ($t = 0, 0.125, 0.250, 0.375$) at $t = 0.22$:
+- $l_0(0.22) = \frac{(0.22-0.125)(0.22-0.25)(0.22-0.375)}{(0-0.125)(0-0.25)(0-0.375)} = -0.037696$
+- $l_1(0.22) = \frac{(0.22-0)(0.22-0.25)(0.22-0.375)}{(0.125-0)(0.125-0.25)(0.125-0.375)} = 0.261888$
+- $l_2(0.22) = \frac{(0.22-0)(0.22-0.125)(0.22-0.375)}{(0.25-0)(0.25-0.125)(0.25-0.375)} = 0.829312$
+- $l_3(0.22) = \frac{(0.22-0)(0.22-0.125)(0.22-0.25)}{(0.375-0)(0.375-0.125)(0.375-0.25)} = -0.053504$
+$$i(0.22) = 0(-0.037696) + 6.2402(0.261888) + 7.7880(0.829312) + 4.8599(-0.053504) = \mathbf{7.8329\text{ A}}$$
 *(Program: apply the loop from Q.47 with `xs = [0, 0.125, 0.25, 0.375]` and `ys = [0, 6.2402, 7.7880, 4.8599]`.)*
 
 #### 75. **(p. 48, Q. 2(a) — 2005 Regular Exam (EEE-251C))** Deduce Newton's formula for forward interpolation. Express the formula in a form where the co-efficients $\Delta$'s are the binomial co-efficients.
@@ -652,8 +721,8 @@ $$i(0.22) = \mathbf{7.8329\text{ A}}$$
 | --- | --- | --- | --- | --- | --- | --- |
 | $V(t)$ | 0.2 | 0.6 | 0.8 | 1.2 | 1.3 | 1.4 |
 
-Using last 4 points ($t_n = 1.5, h = 0.3, v = \frac{1.24 - 1.5}{0.3} = -0.8667$):
-$$V(1.24) = \mathbf{1.3068\text{ V}}$$
+Using last 4 points ($t_n = 1.5, h = 0.3, v = \frac{1.24 - 1.5}{0.3} = -0.86667$; $\nabla V_n = 0.1$, $\nabla^2 V_n = 0$, $\nabla^3 V_n = 0.3$):
+$$V(1.24) = 1.4 + (-0.86667)(0.1) + \frac{(-0.86667)(0.13333)}{2}(0) + \frac{(-0.86667)(0.13333)(1.13333)}{6}(0.3) = \mathbf{1.3068\text{ V}}$$
 
 #### 77. **(p. 52, (c) — 2003 Semester Exam (EEE-251C))** For the following data, calculate the differences and obtain forward and backward difference polynomials interpolate at $x = 0.25$
 
@@ -662,7 +731,10 @@ $$V(1.24) = \mathbf{1.3068\text{ V}}$$
 | $f(x)$ | 1.4 | 1.56 | 1.76 | 2.0 | 2.28 |
 
 $\Delta y = [0.16, 0.20, 0.24, 0.28]$, $\Delta^2 y = [0.04, 0.04, 0.04]$ (exact quadratic: $f(x) = 2x^2 + x + 1.28$).
-Both forward ($u = 1.5$) and backward ($v = -2.5$) give $f(0.25) = \mathbf{1.655}$.
+- **Forward ($x_0 = 0.1, h = 0.1, u = \frac{0.25 - 0.1}{0.1} = 1.5$):**
+  $$f(0.25) = 1.4 + 1.5(0.16) + \frac{1.5(0.5)}{2}(0.04) = 1.4 + 0.24 + 0.015 = \mathbf{1.655}$$
+- **Backward ($x_n = 0.5, h = 0.1, v = \frac{0.25 - 0.5}{0.1} = -2.5$):**
+  $$f(0.25) = 2.28 + (-2.5)(0.28) + \frac{(-2.5)(-1.5)}{2}(0.04) = 2.28 - 0.70 + 0.075 = \mathbf{1.655}.$$
 
 #### 78. **(p. 55, (b) — 2002 Semester Exam (EEE251C, 2000 Series))** Derive Lagrange's interpolation formula of the $n$th order.
 
@@ -674,8 +746,8 @@ Write $L_n(x) = \sum_{i=0}^n y_i l_i(x)$ where $l_i(x)$ is an $n^{\text{th}}$-de
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $v$ | 19 | 37 | 61 | 75 | 85 | 92 | 98 | 102 | 105 |
 
-Using Newton's forward formula on the first 4 points ($t_0=10, h=10, u=0.2$):
-$$v(12) = 19 + 0.2(18) + \frac{0.2(-0.8)}{2}(6) + \frac{0.2(-0.8)(-1.8)}{6}(-16) = \mathbf{21.352\text{ V}}$$
+Using Newton's forward formula on the first 4 points ($t_0=10, h=10, u=\frac{12-10}{10}=0.2$; $\Delta v_0 = 18$, $\Delta^2 v_0 = 6$, $\Delta^3 v_0 = -16$):
+$$v(12) = 19 + 0.2(18) + \frac{0.2(-0.8)}{2}(6) + \frac{0.2(-0.8)(-1.8)}{6}(-16) = 19 + 3.6 - 0.48 - 0.768 = \mathbf{21.352\text{ V}}$$
 
 #### 80. **(p. 55, Q. 7(a) — 2002 Semester Exam (EEE251C, 2000 Series))** What is interpolation? What is extrapolation? What assumption is made during interpolation and extrapolation?
 *(Exact duplicate also on: p. 63, Q. 5(a) (1998 Semester Exam (EEE 251C, 96... Series)))*
@@ -697,6 +769,8 @@ $$v(12) = 19 + 0.2(18) + \frac{0.2(-0.8)}{2}(6) + \frac{0.2(-0.8)(-1.8)}{6}(-16)
 
 #### 83. **(p. 63, (b) — 1998 Semester Exam (EEE 251C, 96... Series))** If $y(1) = -3$, $y(3) = 9$, $y(4) = 30$ and $y(6) = 132$, find the four point Lagrange interpolation polynomial that takes the same values as the function of $y$ at the given points.
 
+Constructing $L_3(x) = -3 l_0(x) + 9 l_1(x) + 30 l_2(x) + 132 l_3(x)$ with the same $l_i(x)$ basis polynomials as Q.57:
+- $-3\left(-\frac{1}{30}(x^3 - 13x^2 + 54x - 72)\right) + 9\left(\frac{1}{6}(x^3 - 11x^2 + 34x - 24)\right) + 30\left(-\frac{1}{6}(x^3 - 10x^2 + 27x - 18)\right) + 132\left(\frac{1}{30}(x^3 - 8x^2 + 19x - 12)\right)$
 $$L_3(x) = \mathbf{x^3 - 3x^2 + 5x - 6}$$
 
 #### 84. **(p. 63, (c) — 1998 Semester Exam (EEE 251C, 96... Series))** The following set of data is obtained in an experiment which shows the variation of voltage at different instants of time. (i) Estimate the voltage at $t = 12$ second by using Newton's difference formula (ii) Can you guess at what instant of time the voltage attained at $100$ volt?
@@ -720,8 +794,12 @@ Problem: Find the no. of students those who will get 15.
 Criteria 1: Use any interpolation technique to solve the problem. (Use Table 1)
 Criteria 2: Carefully follow the each elements of the table. Prepare the table by replacing the element 8 by 9 & 16 by 17. Now, solve the problem using any interpolation technique.
 
-- **Criteria 1 (Equally spaced, e.g., Newton Backward / Lagrange on $[8, 12, 16, 20]$):** $N(15) \approx \mathbf{17.99}$ ($\approx 18$ students).
-- **Criteria 2 (Unequally spaced $[9, 12, 17, 20]$ via Lagrange/Divided-Difference):** $N(15) \approx \mathbf{18.89}$ ($\approx 19$ students).
+- **Criteria 1 (Equally spaced $[8, 12, 16, 20]$ via Lagrange):**
+  $l_0(15) = -0.03906$, $l_1(15) = 0.27344$, $l_2(15) = 0.82031$, $l_3(15) = -0.05469$:
+  $$N(15) = 7(-0.03906) + 14(0.27344) + 18(0.82031) + 6(-0.05469) = \mathbf{17.992} \approx \mathbf{18\text{ students}}.$$
+- **Criteria 2 (Unequally spaced $[9, 12, 17, 20]$ via Lagrange):**
+  $l_0(15) = -0.11364$, $l_1(15) = 0.50000$, $l_2(15) = 0.75000$, $l_3(15) = -0.13636$:
+  $$N(15) = 7(-0.11364) + 14(0.50000) + 18(0.75000) + 6(-0.13636) = \mathbf{18.886} \approx \mathbf{19\text{ students}}.$$
 
 #### 86. **(p. 69, 1. — Class test #4, EEE' 20 (B) (18/09/2024))** The power output of a solar panel is measured at different irradiance levels (solar intensity), as shown below:
 
@@ -731,7 +809,15 @@ Criteria 2: Carefully follow the each elements of the table. Prepare the table b
 
 Use Newton's divided difference method to find the interpolation polynomial that models the power output $P$ as a function of irradiance $I$.
 
-Divided-difference coefficients: $b_0 = 34$, $b_1 = 0.205$, $b_2 = -1.375 \times 10^{-4}$, $b_3 = 1.25 \times 10^{-7}$, $b_4 = -1.5625 \times 10^{-10}$:
+Divided-difference table:
+| $I_i$ | $P(I_i)$ | $1^{\text{st}}$ DD | $2^{\text{nd}}$ DD | $3^{\text{rd}}$ DD | $4^{\text{th}}$ DD |
+| --- | --- | --- | --- | --- | --- |
+| 200 | **34** | **0.205** | **$-1.375\times 10^{-4}$** | **$1.25\times 10^{-7}$** | **$-1.5625\times 10^{-10}$** |
+| 400 | 75 | 0.150 | $-6.25\times 10^{-5}$ | 0 | |
+| 600 | 105 | 0.125 | $-6.25\times 10^{-5}$ | | |
+| 800 | 130 | 0.100 | | | |
+| 1000 | 150 | | | | |
+
 $$P(I) = 34 + 0.205(I-200) - 1.375\times 10^{-4}(I-200)(I-400) + 1.25\times 10^{-7}(I-200)(I-400)(I-600) - 1.5625\times 10^{-10}(I-200)(I-400)(I-600)(I-800)$$
 
 #### 87. **(p. 69, 2. — Class test #4, EEE' 20 (B) (18/09/2024))** **[figure Involved]** The daily electrical load (in kW) of a restaurant is recorded in an hourly basis which is illustrated in the figure and table below. Select a set of suitable data points from the table considering the load curve and prepare a load forecasting model using Lagrange interpolating polynomial.
@@ -810,10 +896,12 @@ For $n$ cubic segments ($4n$ unknowns):
 | $y$ | 6 | -4 | 0 | 2 | -6 |
 
 With $h = 1$ and natural boundary conditions $M_0 = M_4 = 0$, the tridiagonal system $M_{i-1} + 4M_i + M_{i+1} = 6(y_{i+1} - 2y_i + y_{i-1})$ gives:
+- $i=1$: $6(0 - 2(-4) + 6) = 84$; $\ i=2$: $6(2 - 2(0) + (-4)) = -12$; $\ i=3$: $6(-6 - 2(2) + 0) = -60$:
 $$\begin{bmatrix} 4 & 1 & 0 \\ 1 & 4 & 1 \\ 0 & 1 & 4 \end{bmatrix} \begin{bmatrix} M_1 \\ M_2 \\ M_3 \end{bmatrix} = \begin{bmatrix} 84 \\ -12 \\ -60 \end{bmatrix} \implies M_1 = \mathbf{22.2857},\ M_2 = \mathbf{-5.1429},\ M_3 = \mathbf{-13.7143}$$
-On $[3, 4]$:
+On $[3, 4]$ ($x_2 = 3, x_3 = 4, y_2 = 0, y_3 = 2$):
+- Coefficients: $y_2 - \frac{M_2}{6} = 0 - \frac{-5.1429}{6} = 0.8571$, $\ y_3 - \frac{M_3}{6} = 2 - \frac{-13.7143}{6} = 4.2857$.
 $$S_3(x) = \frac{-5.1429}{6}(4-x)^3 + \frac{-13.7143}{6}(x-3)^3 + 0.8571(4-x) + 4.2857(x-3)$$
-At $x = 3.8$: $y(3.8) = \mathbf{2.4229}$.
+At $x = 3.8$: $S_3(3.8) = -0.8571(0.2)^3 - 2.2857(0.8)^3 + 0.8571(0.2) + 4.2857(0.8) = \mathbf{2.4229}$.
 
 #### 96. **(p. 61, Q. 6(a) — 1999 Semester Exam (EEE-251C, 97 Series))** What is spline interpolation ? Derive the necessary equations for spline interpolation. Compare spline interpolation with other interpolation methods.
 

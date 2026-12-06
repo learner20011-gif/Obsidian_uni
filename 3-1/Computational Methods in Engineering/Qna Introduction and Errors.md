@@ -333,8 +333,10 @@ $$F(x) = \tan x\text{ for } \tilde{x} = \frac{\pi}{2} + 0.1\left(\frac{\pi}{2}\r
 Give a rough plot of error versus step size and indicate the regions of dominance of the type of errors. Interpret the graph.
 
 - **Condition Number Formula:** $C = \left|\frac{\tilde{x} f'(\tilde{x})}{f(\tilde{x})}\right| = \left|\frac{\tilde{x}\sec^2\tilde{x}}{\tan\tilde{x}}\right| = \left|\frac{\tilde{x}}{\sin\tilde{x}\cos\tilde{x}}\right|$
-  - For $\tilde{x}_1 = \frac{\pi}{2}(1.1) = 1.7279\text{ rad}$: $C_1 = \mathbf{11.183}$
-  - For $\tilde{x}_2 = \frac{\pi}{2}(1.01) = 1.5865\text{ rad}$: $C_2 = \mathbf{101.017}$
+  - For $\tilde{x}_1 = \frac{\pi}{2}(1.1) = 1.727876\text{ rad}$: $f(\tilde{x}_1) = \tan(1.727876) = -6.313752$, $f'(\tilde{x}_1) = \sec^2(1.727876) = 40.863458$:
+    $$C_1 = \left|\frac{1.727876 \times 40.863458}{-6.313752}\right| = \mathbf{11.183}$$
+  - For $\tilde{x}_2 = \frac{\pi}{2}(1.01) = 1.586504\text{ rad}$: $f(\tilde{x}_2) = \tan(1.586504) = -63.656741$, $f'(\tilde{x}_2) = \sec^2(1.586504) = 4053.180695$:
+    $$C_2 = \left|\frac{1.586504 \times 4053.180695}{-63.656741}\right| = \mathbf{101.017}$$
 - **Interpretation:** Since $C \gg 1$ (and grows $10\times$ as $\tilde{x}$ gets $10\times$ closer to $\frac{\pi}{2}$), $\tan x$ is **ill-conditioned** near $\frac{\pi}{2}$—a tiny relative input error is amplified by factors of $11.2\times$ and $101\times$ in the output.
 - **Error vs. Step Size Graph & Regions:** → *See Q.50 below for the error vs. step size trade-off plot and interpretation.*
 
@@ -433,8 +435,8 @@ Using $5$-digit mantissa (chopping): $x = 0.73205$.
   - $f'''(x) = 24x + \sin x \implies f'''(0) = 0$
   - $f^{(4)}(x) = 24 + \cos x \implies f^{(4)}(0) = 25$
 - **$4^{\text{th}}$-order Taylor approximation at $h = \frac{\pi}{8} \approx 0.392699$:**
-  $$f(h) \approx 1 - \frac{h^2}{2!} + \frac{25 h^4}{4!} = 1 - \frac{h^2}{2} + \frac{25}{24}h^4$$
-  $$f\left(\frac{\pi}{8}\right)_{\text{approx}} = 1 - 0.077106 + 0.024772 = \mathbf{0.947666}$$
+  $$f(h) \approx f(0) + f'(0)h + \frac{f''(0)}{2!}h^2 + \frac{f'''(0)}{3!}h^3 + \frac{f^{(4)}(0)}{4!}h^4 = 1 - \frac{h^2}{2} + \frac{25}{24}h^4$$
+  $$f\left(\frac{\pi}{8}\right)_{\text{approx}} = 1 - \frac{(0.392699)^2}{2} + \frac{25}{24}(0.392699)^4 = 1 - 0.077106 + 0.024772 = \mathbf{0.947666}$$
 - **Exact value:** $f\left(\frac{\pi}{8}\right)_{\text{exact}} = \left(\frac{\pi}{8}\right)^4 + \cos\left(\frac{\pi}{8}\right) = \mathbf{0.947661}$
 - **Percentage Error:**
   $$|\epsilon_t|\% = \left|\frac{0.947661 - 0.947666}{0.947661}\right| \times 100\% = \mathbf{0.000536\%}$$

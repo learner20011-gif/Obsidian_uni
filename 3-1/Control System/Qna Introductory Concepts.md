@@ -292,7 +292,9 @@ $$T(s) = \frac{G(s)}{1 + G(s)H(s)}$$
 Negative feedback **reduces the time constant** of a control system, making the transient response faster.
 - Consider an open-loop first-order system: $G(s) = \frac{K}{\tau s + 1}$, which has time constant $\tau$.
 - With unity negative feedback ($H(s) = 1$):
-  $$T(s) = \frac{G(s)}{1 + G(s)} = \frac{K}{\tau s + 1 + K} = \frac{K/(1+K)}{\left(\frac{\tau}{1+K}\right)s + 1}$$
+  $$T(s) = \frac{G(s)}{1 + G(s)H(s)} = \frac{\frac{K}{\tau s + 1}}{1 + \frac{K}{\tau s + 1}} = \frac{K}{\tau s + 1 + K}$$
+  Dividing numerator and denominator by $(1 + K)$:
+  $$T(s) = \frac{K/(1+K)}{\left(\frac{\tau}{1+K}\right)s + 1}$$
 - The closed-loop time constant is **$\tau_{cl} = \frac{\tau}{1+K} < \tau$**, meaning the system responds $(1+K)$ times faster.
 
 #### 36. **Page 11, Row 1 (Question Analysis Table (Year 21)):** Show mathematically how a feedback control system attenuates disturbances compared to an open-loop system.
@@ -300,13 +302,18 @@ Negative feedback **reduces the time constant** of a control system, making the 
 Let a disturbance $D(s)$ enter after a pre-amplifier/controller $G_1(s)$ and before the plant $G_2(s)$:
 
 1. **Open-Loop System** (no feedback, forward gain $G_1 G_2$):
-   $$C_{\text{OL}}(s) = G_1(s)G_2(s)R(s) + G_2(s)D(s)$$
-   To match the same reference gain, $C_D^{\text{OL}}(s) = G_2(s)D(s)$ — the disturbance passes directly through $G_2(s)$ unattenuated.
+   $$C_{\text{OL}}(s) = G_2(s)\big[G_1(s)R(s) + D(s)\big] = G_1(s)G_2(s)R(s) + G_2(s)D(s)$$
+   For $R(s) = 0$, $C_D^{\text{OL}}(s) = G_2(s)D(s)$ — the disturbance passes directly through $G_2(s)$ unattenuated.
 
 2. **Closed-Loop System** (negative feedback $H(s)$):
-   $$C_{\text{CL}}(s) = \frac{G_1(s)G_2(s)}{1 + G_1(s)G_2(s)H(s)}R(s) + \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)}D(s)$$
-   The output due to disturbance alone ($R(s)=0$) is:
-   $$C_D^{\text{CL}}(s) = \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)}D(s)$$
+   - Error signal: $E(s) = R(s) - H(s)C_{\text{CL}}(s)$.
+   - Output equation:
+     $$C_{\text{CL}}(s) = G_2(s)\big[G_1(s)E(s) + D(s)\big] = G_2(s)\Big[G_1(s)\big(R(s) - H(s)C_{\text{CL}}(s)\big) + D(s)\Big]$$
+   - Collecting $C_{\text{CL}}(s)$ terms on the left:
+     $$C_{\text{CL}}(s)\big[1 + G_1(s)G_2(s)H(s)\big] = G_1(s)G_2(s)R(s) + G_2(s)D(s)$$
+     $$C_{\text{CL}}(s) = \frac{G_1(s)G_2(s)}{1 + G_1(s)G_2(s)H(s)}R(s) + \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)}D(s)$$
+   - The output due to disturbance alone ($R(s)=0$) is:
+     $$C_D^{\text{CL}}(s) = \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)}D(s)$$
 
 - **Comparison:** Feedback reduces the disturbance effect by a factor of **$1 + G_1(s)G_2(s)H(s)$**. If $|G_1(s)G_2(s)H(s)| \gg 1$ and $|G_1(s)H(s)| \gg 1$, then $C_D^{\text{CL}}(s) \approx \frac{1}{G_1(s)H(s)}D(s) \to 0$.
 
@@ -338,7 +345,9 @@ Let a disturbance $D(s)$ enter after a pre-amplifier/controller $G_1(s)$ and bef
 
 - **How Feedback Improves Stability:**
   - An open-loop unstable plant (e.g., pole at $s = +a$) can be stabilized using negative feedback.
-  - For example, if $G(s) = \frac{1}{s - a}$ and $H(s) = K$, the closed-loop transfer function is $T(s) = \frac{1}{s - a + K}$. Choosing $K > a$ moves the pole to $s = -(K-a) < 0$ (LHP), making the system **stable**.
+  - For example, if $G(s) = \frac{1}{s - a}$ and $H(s) = K$ (negative feedback), the closed-loop transfer function is:
+    $$T(s) = \frac{G(s)}{1 + G(s)H(s)} = \frac{\frac{1}{s-a}}{1 + \frac{K}{s-a}} = \frac{1}{s - a + K}$$
+    Setting the characteristic equation $s - a + K = 0$ gives the pole at $s = -(K - a)$. Choosing $K > a$ moves the pole to the LHP ($s < 0$), making the system **stable**.
 - **How Feedback Harms Stability:**
   - If negative feedback gain $K$ is made too large in a higher-order system, or if positive feedback/excessive phase lag occurs, the roots of $1 + G(s)H(s) = 0$ can cross into the **Right-Half Plane (RHP)**, turning a stable open-loop system into an **unstable** closed-loop system.
 
@@ -348,10 +357,12 @@ Let a disturbance $D(s)$ enter after a pre-amplifier/controller $G_1(s)$ and bef
 
 1. **Expression for $C(s)$ (using Superposition):**
    - Setting $D(s) = 0$:
+     $$C_R(s) = G_1(s)G_2(s)\big[R(s) - H(s)C_R(s)\big] \implies C_R(s)\big[1 + G_1(s)G_2(s)H(s)\big] = G_1(s)G_2(s)R(s)$$
      $$C_R(s) = \frac{G_1(s)G_2(s)}{1 + G_1(s)G_2(s)H(s)} R(s)$$
    - Setting $R(s) = 0$ (negative feedback gives $-H(s)C_D(s)$ into $G_1(s)$):
-     $$C_D(s) = G_2(s)\big[D(s) - G_1(s)H(s)C_D(s)\big] \implies C_D(s) = \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)} D(s)$$
-   - **Total Output:**
+     $$C_D(s) = G_2(s)\big[D(s) - G_1(s)H(s)C_D(s)\big] \implies C_D(s)\big[1 + G_1(s)G_2(s)H(s)\big] = G_2(s)D(s)$$
+     $$C_D(s) = \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)} D(s)$$
+   - **Total Output** ($C(s) = C_R(s) + C_D(s)$):
      $$C(s) = \frac{G_1(s)G_2(s)}{1 + G_1(s)G_2(s)H(s)} R(s) + \frac{G_2(s)}{1 + G_1(s)G_2(s)H(s)} D(s)$$
 
 2. **Effect of Disturbance when $|G_1(s)H(s)| \gg 1$ and $|G_1(s)G_2(s)H(s)| \gg 1$:**

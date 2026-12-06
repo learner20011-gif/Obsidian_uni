@@ -33,6 +33,7 @@ From the response curve: steady-state value $c(\infty) = 1$, peak value $c_{\max
      $$\zeta = \frac{-\ln(M_p)}{\sqrt{\pi^2 + \ln^2(M_p)}} = \frac{-\ln(0.30)}{\sqrt{\pi^2 + \ln^2(0.30)}} \approx 0.3579$$
    - Natural frequency from $t_p = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}} = 0.12$:
      $$\omega_d = \frac{\pi}{0.12} = 26.18\text{ rad/s}, \qquad \omega_n = \frac{26.18}{\sqrt{1 - 0.3579^2}} \approx 28.04\text{ rad/s}$$
+   - Compute coefficients: $\omega_n^2 = (28.037)^2 \approx 786.05$, $\quad 2\zeta\omega_n = 2(0.3579)(28.037) \approx 20.07$.
    - **Transfer Function:**
      $$T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} = \frac{786.05}{s^2 + 20.07s + 786.05}$$
 
@@ -48,10 +49,12 @@ From the response curve: steady-state value $c(\infty) = 1$, peak value $c_{\max
 From the curve: $c(\infty) = 1.0$, $c_{\max} = 1.2$, $t_p = 0.1\text{ s}$.
 
 1. **(i) Transfer Function:**
-   - $M_p = 0.20 \implies \zeta = \frac{-\ln(0.20)}{\sqrt{\pi^2 + \ln^2(0.20)}} \approx 0.4559$
-   - $\omega_d = \frac{\pi}{0.1} = 31.42\text{ rad/s} \implies \omega_n = \frac{31.42}{\sqrt{1 - 0.4559^2}} \approx 35.30\text{ rad/s}$
+   - Maximum overshoot: $M_p = \frac{1.2 - 1.0}{1.0} = 0.20$ ($20\%$).
+   - Damping ratio: $\zeta = \frac{-\ln(0.20)}{\sqrt{\pi^2 + \ln^2(0.20)}} \approx 0.4559$.
+   - Frequencies: $\omega_d = \frac{\pi}{0.1} = 31.42\text{ rad/s} \implies \omega_n = \frac{31.42}{\sqrt{1 - 0.4559^2}} \approx 35.30\text{ rad/s}$.
+   - Coefficients: $\omega_n^2 = (35.299)^2 \approx 1246.0$, $\quad 2\zeta\omega_n = 2(0.4559)(35.299) \approx 32.19$.
    - **Transfer Function:**
-     $$T(s) = \frac{1246.0}{s^2 + 32.19s + 1246.0}$$
+     $$T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} = \frac{1246.0}{s^2 + 32.19s + 1246.0}$$
 
 2. **(ii) Rise Time & Settling Time:**
    - $\beta = \cos^{-1}(0.4559) = 1.0974\text{ rad} \implies t_r = \frac{\pi - 1.0974}{31.42} \approx \mathbf{0.0651\text{ s}}$
@@ -67,6 +70,10 @@ From the curve: $c(\infty) = 1.0$, $c_{\max} = 1.2$, $t_p = 0.1\text{ s}$.
    $$I(s) = \frac{50}{s(R + sL)} = \frac{50/L}{s(s + R/L)}$$
 
 2. **Time-domain current and value at $t = 0.5\text{ ms}$:**
+   - Partial fraction expansion:
+     $$I(s) = \frac{50/L}{s(s + R/L)} = \frac{A}{s} + \frac{B}{s + R/L}$$
+     where $A = \left.\frac{50/L}{s + R/L}\right|_{s=0} = \frac{50}{R}$ and $B = \left.\frac{50/L}{s}\right|_{s=-R/L} = -\frac{50}{R}$, so:
+     $$I(s) = \frac{50}{R}\left(\frac{1}{s} - \frac{1}{s + R/L}\right)$$
    - Taking inverse Laplace transform:
      $$i(t) = \frac{50}{R}\left(1 - e^{-\frac{R}{L}t}\right)$$
    - Given $R = 1000\;\Omega$, $L = 25\text{ mH} = 0.025\text{ H}$, $\frac{R}{L} = \frac{1000}{0.025} = 40000\text{ s}^{-1}$:
@@ -77,8 +84,9 @@ From the curve: $c(\infty) = 1.0$, $c_{\max} = 1.2$, $t_p = 0.1\text{ s}$.
 ![[attachments/fig_p48_q_3_c.png]]
 
 From the curve: $c(\infty) = 1$, $c_{\max} = 1.25$, $t_p = 0.01\text{ s}$.
-- $M_p = 0.25 \implies \zeta = \frac{-\ln(0.25)}{\sqrt{\pi^2 + \ln^2(0.25)}} \approx 0.4037$
+- $M_p = \frac{1.25 - 1}{1} = 0.25 \implies \zeta = \frac{-\ln(0.25)}{\sqrt{\pi^2 + \ln^2(0.25)}} \approx 0.4037$
 - $\omega_d = \frac{\pi}{0.01} = 314.16\text{ rad/s} \implies \omega_n = \frac{314.16}{\sqrt{1 - 0.4037^2}} \approx 343.39\text{ rad/s}$
+- Coefficients: $\omega_n^2 = (343.386)^2 \approx 117914.2$, $\quad 2\zeta\omega_n = 2(0.4037)(343.386) \approx 277.26$.
 - **Transfer Function:**
   $$T(s) = \frac{117914.2}{s^2 + 277.26s + 117914.2}$$
 - **Rise Time:** $\beta = \cos^{-1}(0.4037) = 1.1552\text{ rad} \implies t_r = \frac{\pi - 1.1552}{314.16} \approx \mathbf{0.0063\text{ s}}$ ($6.32\text{ ms}$).
@@ -123,8 +131,13 @@ From the plot: steady-state value $= 1.0$, peak value $= 1.4$, and **peak time $
    - Poles are at $s^2 + 4 = 0 \implies s = \pm j2$ (non-repeated poles on the imaginary axis).
    - Therefore, the system is **marginally stable**.
 3. **(iii) Nature of Response with Unit Step Input:**
-   - $C(s) = \frac{s+1}{s(s^2+4)} = \frac{1/4}{s} - \frac{s/4}{s^2+4} + \frac{1}{s^2+4}$
-   - $c(t) = \frac{1}{4} - \frac{1}{4}\cos(2t) + \frac{1}{2}\sin(2t)$
+   - Apply $R(s) = \frac{1}{s}$ and use partial fractions:
+     $$C(s) = \frac{s+1}{s(s^2+4)} = \frac{A}{s} + \frac{Bs + D}{s^2+4}$$
+     Clearing denominators: $s + 1 = A(s^2 + 4) + (Bs + D)s = (A + B)s^2 + Ds + 4A$.
+     Equating coefficients: $4A = 1 \implies A = \frac{1}{4}$; $\; D = 1$; $\; A + B = 0 \implies B = -\frac{1}{4}$.
+     $$C(s) = \frac{1/4}{s} - \frac{1}{4}\frac{s}{s^2+4} + \frac{1}{2}\frac{2}{s^2+4}$$
+   - Taking inverse Laplace transform:
+     $$c(t) = \frac{1}{4} - \frac{1}{4}\cos(2t) + \frac{1}{2}\sin(2t)$$
    - The response consists of **sustained (undamped) sinusoidal oscillations** at $\omega = 2\text{ rad/s}$ around a steady average value of $0.25$.
 
 ---
@@ -147,8 +160,11 @@ $$T(s) = \frac{C(s)}{R(s)} = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n
 
 1. Set **$\zeta = 0$**:
    $$T(s) = \frac{\omega_n^2}{s^2 + \omega_n^2}$$
-2. Apply a **unit step input** $R(s) = \frac{1}{s}$:
-   $$C(s) = \frac{\omega_n^2}{s(s^2 + \omega_n^2)} = \frac{1}{s} - \frac{s}{s^2 + \omega_n^2}$$
+2. Apply a **unit step input** $R(s) = \frac{1}{s}$ and decompose by partial fractions:
+   $$C(s) = \frac{\omega_n^2}{s(s^2 + \omega_n^2)} = \frac{A}{s} + \frac{Bs + C}{s^2 + \omega_n^2}$$
+   Clearing denominators: $\omega_n^2 = A(s^2 + \omega_n^2) + (Bs + C)s = (A + B)s^2 + Cs + A\omega_n^2$.
+   Equating coefficients gives $A = 1$, $C = 0$, $B = -1$, so:
+   $$C(s) = \frac{1}{s} - \frac{s}{s^2 + \omega_n^2}$$
 3. Take the **inverse Laplace transform**:
    $$c(t) = 1 - \cos(\omega_n t), \quad t \ge 0$$
 4. **Conclusion:** Since $\cos(\omega_n t)$ has no decaying exponential factor ($e^{-\zeta\omega_n t} = 1$), $c(t)$ oscillates indefinitely between $0$ and $2$ with constant amplitude and frequency $\omega_n$. Hence, the response is **purely oscillatory**.
@@ -231,14 +247,17 @@ For complex conjugate poles at $s = -\sigma \pm j\omega_d = -\zeta\omega_n \pm j
 
 #### 20. **Page 20, Row 7 (a) (Question Analysis Table (Year 19)):** Prove that the maximum overshoot occurs at $t_m = \frac{\cos^{-1}\zeta}{\omega_n\sqrt{1-\zeta^2}}$ for the case of transient response analysis of a second order system with impulse excitation.
 
-1. For a prototype 2nd-order system $T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ subjected to a **unit impulse** ($R(s) = 1$):
-   $$C(s) = \frac{\omega_n^2}{(s + \zeta\omega_n)^2 + \omega_d^2}, \qquad \omega_d = \omega_n\sqrt{1-\zeta^2}$$
+1. For a prototype 2nd-order system $T(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ subjected to a **unit impulse** ($R(s) = 1$), complete the square in the denominator ($s^2 + 2\zeta\omega_n s + \omega_n^2 = (s + \zeta\omega_n)^2 + \omega_n^2(1 - \zeta^2) = (s + \zeta\omega_n)^2 + \omega_d^2$, where $\omega_d = \omega_n\sqrt{1-\zeta^2}$):
+   $$C(s) = \frac{\omega_n^2}{(s + \zeta\omega_n)^2 + \omega_d^2} = \frac{\omega_n}{\sqrt{1-\zeta^2}}\cdot\frac{\omega_d}{(s + \zeta\omega_n)^2 + \omega_d^2}$$
 2. Taking the inverse Laplace transform gives the impulse response:
    $$c(t) = \frac{\omega_n}{\sqrt{1-\zeta^2}} e^{-\zeta\omega_n t}\sin(\omega_d t)$$
-3. Differentiate $c(t)$ with respect to $t$ and set $\frac{dc(t)}{dt} = 0$ to find the peak:
-   $$\frac{dc}{dt} = \frac{\omega_n}{\sqrt{1-\zeta^2}} e^{-\zeta\omega_n t}\big[-\zeta\omega_n \sin(\omega_d t) + \omega_d \cos(\omega_d t)\big] = 0$$
-4. Thus:
-   $$\tan(\omega_d t_m) = \frac{\omega_d}{\zeta\omega_n} = \frac{\sqrt{1-\zeta^2}}{\zeta} \implies \cos(\omega_d t_m) = \zeta \implies \omega_d t_m = \cos^{-1}\zeta$$
+3. Differentiate $c(t)$ using the product rule and set $\frac{dc(t)}{dt} = 0$ to find the peak at $t = t_m$:
+   $$\frac{dc}{dt} = \frac{\omega_n}{\sqrt{1-\zeta^2}}\Big[-\zeta\omega_n e^{-\zeta\omega_n t}\sin(\omega_d t) + \omega_d e^{-\zeta\omega_n t}\cos(\omega_d t)\Big] = 0$$
+   $$\implies \zeta\omega_n \sin(\omega_d t_m) = \omega_d \cos(\omega_d t_m)$$
+4. Dividing by $\cos(\omega_d t_m)$ and substituting $\omega_d = \omega_n\sqrt{1-\zeta^2}$:
+   $$\tan(\omega_d t_m) = \frac{\omega_d}{\zeta\omega_n} = \frac{\sqrt{1-\zeta^2}}{\zeta}$$
+   From the right triangle with opposite $\sqrt{1-\zeta^2}$, adjacent $\zeta$, and hypotenuse $\sqrt{\zeta^2 + (1-\zeta^2)} = 1$:
+   $$\cos(\omega_d t_m) = \zeta \implies \omega_d t_m = \cos^{-1}\zeta$$
 5. Therefore, the maximum overshoot occurs at:
    $$t_m = \frac{\cos^{-1}\zeta}{\omega_n\sqrt{1-\zeta^2}}$$
 
@@ -302,8 +321,8 @@ For $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0$, the roots are $s_{1,2} = -\zeta\o
 
 ![[attachments/fig_p39_q_5_b.png]]
 
-1. **Closed-Loop Transfer Function:**
-   $$T(s) = \frac{G(s)}{1 + G(s)} = \frac{K/T}{s^2 + \frac{1}{T}s + \frac{K}{T}}$$
+1. **Closed-Loop Transfer Function** (from $G(s) = \frac{K}{s(Ts+1)}$ with unity negative feedback):
+   $$T(s) = \frac{G(s)}{1 + G(s)} = \frac{\frac{K}{s(Ts+1)}}{1 + \frac{K}{s(Ts+1)}} = \frac{K}{Ts^2 + s + K} = \frac{K/T}{s^2 + \frac{1}{T}s + \frac{K}{T}}$$
    Comparing with $\frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$: $\quad \omega_n^2 = \frac{K}{T}$, $\quad 2\zeta\omega_n = \frac{1}{T}$.
 2. **Find $\zeta$ and $\omega_n$:**
    - $M_p = 0.254 \implies \zeta = \frac{-\ln(0.254)}{\sqrt{\pi^2 + \ln^2(0.254)}} \approx \mathbf{0.3998 \approx 0.4}$
@@ -334,9 +353,9 @@ For $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0$, the roots are $s_{1,2} = -\zeta\o
 
 ![[attachments/fig_p41_q_4_c.png]]
 
-1. **Closed-Loop Transfer Function:**
-   $$T(s) = \frac{K_1 / s^2}{1 + \frac{K_1(1 + K_2 s)}{s^2}} = \frac{K_1}{s^2 + K_1 K_2 s + K_1}$$
-   Thus $\omega_n^2 = K_1$ and $2\zeta\omega_n = K_1 K_2$.
+1. **Closed-Loop Transfer Function** (forward path $G(s) = \frac{K_1}{s^2}$, feedback $H(s) = 1 + K_2 s$):
+   $$T(s) = \frac{G(s)}{1 + G(s)H(s)} = \frac{\frac{K_1}{s^2}}{1 + \frac{K_1(1 + K_2 s)}{s^2}} = \frac{K_1}{s^2 + K_1 K_2 s + K_1}$$
+   Comparing with $\frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$ gives $\omega_n^2 = K_1$ and $2\zeta\omega_n = K_1 K_2$.
 2. **Find $\zeta$ and $\omega_n$:**
    - $M_p = 0.25 \implies \zeta = \frac{-\ln(0.25)}{\sqrt{\pi^2 + \ln^2(0.25)}} \approx 0.4037$
    - $T_p = 4\text{ s} \implies \omega_d = \frac{\pi}{4} = 0.7854\text{ rad/s} \implies \omega_n = \frac{0.7854}{\sqrt{1 - 0.4037^2}} \approx 0.8585\text{ rad/s}$
@@ -350,10 +369,10 @@ For $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0$, the roots are $s_{1,2} = -\zeta\o
 
 1. **(i) Equivalent Transfer Function:**
    - Inner loop: forward $\frac{20}{s(s+1)}$, negative feedback $0.2s$:
-     $$G_{\text{inner}}(s) = \frac{\frac{20}{s(s+1)}}{1 + \frac{20(0.2s)}{s(s+1)}} = \frac{20}{s(s + 5)}$$
-   - Parallel blocks at input: $10 + 10 = 20 \implies$ total forward path $G(s) = \frac{400}{s(s+5)}$.
+     $$G_{\text{inner}}(s) = \frac{\frac{20}{s(s+1)}}{1 + \frac{20(0.2s)}{s(s+1)}} = \frac{\frac{20}{s(s+1)}}{1 + \frac{4}{s+1}} = \frac{20}{s(s + 1 + 4)} = \frac{20}{s(s + 5)}$$
+   - Parallel blocks at input: $10 + 10 = 20 \implies$ total forward path $G(s) = 20 \cdot \frac{20}{s(s+5)} = \frac{400}{s(s+5)}$.
    - Outer unity negative feedback:
-     $$T(s) = \frac{C(s)}{R(s)} = \frac{400}{s^2 + 5s + 400}$$
+     $$T(s) = \frac{C(s)}{R(s)} = \frac{\frac{400}{s(s+5)}}{1 + \frac{400}{s(s+5)}} = \frac{400}{s^2 + 5s + 400}$$
 2. **(ii) Time-Domain Parameters:**
    - **Natural frequency:** $\omega_n = \sqrt{400} = \mathbf{20\text{ rad/s}}$
    - **Damping ratio:** $\zeta = \frac{5}{2(20)} = \mathbf{0.125}$
@@ -377,8 +396,8 @@ For $s^2 + 2\zeta\omega_n s + \omega_n^2 = 0$, the roots are $s_{1,2} = -\zeta\o
 
 ![[attachments/fig_p46_q_4_c.png]]
 
-1. **Closed-Loop Transfer Function:**
-   $$T(s) = \frac{K}{s^2 + 5s + K} \implies \omega_n^2 = K,\quad 2\zeta\omega_n = 5$$
+1. **Closed-Loop Transfer Function** (from $G(s) = \frac{K}{s(s+5)}$ with unity negative feedback):
+   $$T(s) = \frac{G(s)}{1 + G(s)} = \frac{\frac{K}{s(s+5)}}{1 + \frac{K}{s(s+5)}} = \frac{K}{s^2 + 5s + K} \implies \omega_n^2 = K,\quad 2\zeta\omega_n = 5$$
 2. **Find $\zeta$ for $M_p = 0.10$:**
    $$\zeta = \frac{-\ln(0.10)}{\sqrt{\pi^2 + \ln^2(0.10)}} \approx 0.5912$$
 3. **Solve for $\omega_n$ and $K$:**
@@ -411,8 +430,8 @@ Same topology as Q.35: $T(s) = \frac{K_1}{s^2 + K_1 K_2 s + K_1}$, so $\omega_n^
 - **Rise Time ($t_r$):** Time required for the step response to rise from $0\%$ to $100\%$ of its final value (for underdamped systems) or $10\%$ to $90\%$ (for overdamped systems).
 - **Peak Time ($t_p$):** Time required for the step response to reach its first (maximum) peak.
 - **Derivation of $\%M_p$:**
-  1. Unit step response: $c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t + \beta)$, where $\tan\beta = \frac{\sqrt{1-\zeta^2}}{\zeta}$.
-  2. At peak time $t = t_p = \frac{\pi}{\omega_d}$, $\sin(\pi + \beta) = -\sin\beta = -\sqrt{1-\zeta^2}$:
+  1. Unit step response: $c(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\sin(\omega_d t + \beta)$, where $\tan\beta = \frac{\sqrt{1-\zeta^2}}{\zeta}$, so $\sin\beta = \sqrt{1-\zeta^2}$ and $\cos\beta = \zeta$.
+  2. At peak time $t = t_p = \frac{\pi}{\omega_d}$, we have $\omega_d t_p = \pi$, and using $\sin(\pi + \beta) = -\sin\beta = -\sqrt{1-\zeta^2}$:
      $$c(t_p) = 1 - \frac{e^{-\zeta\omega_n (\pi/\omega_d)}}{\sqrt{1-\zeta^2}}(-\sqrt{1-\zeta^2}) = 1 + e^{-\frac{\pi\zeta}{\sqrt{1-\zeta^2}}}$$
   3. Maximum percent overshoot ($c(\infty) = 1$):
      $$\%M_p = \frac{c(t_p) - c(\infty)}{c(\infty)} \times 100 = e^{-\frac{\pi\zeta}{\sqrt{1-\zeta^2}}} \times 100$$
@@ -421,8 +440,12 @@ Same topology as Q.35: $T(s) = \frac{K_1}{s^2 + K_1 K_2 s + K_1}$, so $\omega_n^
 
 ![[attachments/fig_p50_q_3_c.png]]
 
-1. **Closed-Loop Transfer Function** (inner feedback $k$, forward $\frac{K}{s+2}$, then $\frac{1}{s}$, outer unity negative feedback):
-   $$T(s) = \frac{K}{s^2 + (2 + kK)s + K}$$
+1. **Closed-Loop Transfer Function:**
+   - Inner negative feedback loop (forward $\frac{K}{s+2}$, feedback $k$):
+     $$G_{\text{inner}}(s) = \frac{\frac{K}{s+2}}{1 + \frac{kK}{s+2}} = \frac{K}{s + 2 + kK}$$
+   - Cascade with $\frac{1}{s}$: $G(s) = \frac{K}{s(s + 2 + kK)}$.
+   - Outer unity negative feedback:
+     $$T(s) = \frac{G(s)}{1 + G(s)} = \frac{\frac{K}{s(s+2+kK)}}{1 + \frac{K}{s(s+2+kK)}} = \frac{K}{s^2 + (2 + kK)s + K}$$
 2. **Match with $\omega_n = 4\text{ rad/s}$ and $\zeta = 0.7$:**
    - $K = \omega_n^2 = 4^2 = \mathbf{16}$
    - $2 + kK = 2\zeta\omega_n = 2(0.7)(4) = 5.6 \implies 16k = 3.6 \implies \mathbf{k = 0.225}$
@@ -461,10 +484,11 @@ Given $\zeta = 0.7$, $\omega_n = 4\text{ rad/s}$ (so $K = 16, k = 0.225$ as in Q
    - **Settling time (2%):** $t_s = \frac{4}{\zeta\omega_n} = \frac{4}{2.5} = \mathbf{1.60\text{ s}}$
 
 2. **(b) Steady-State Errors:**
-   - Assuming unity feedback, $G(s) = \frac{T(s)}{1 - T(s)} = \frac{9}{s(s+5)}$ (Type 1 system):
-     - **Unit-step ($K_p = \infty$):** $e_{ss} = \mathbf{0}$
-     - **Unit-ramp ($K_v = \lim_{s\to 0} sG(s) = \frac{9}{5} = 1.8$):** $e_{ss} = \frac{1}{K_v} = \frac{5}{9} \approx \mathbf{0.556}$
-     - **Unit-parabolic ($K_a = 0$):** $e_{ss} = \mathbf{\infty}$
+   - Assuming unity feedback, solve for open-loop $G(s)$ from $T(s) = \frac{G(s)}{1 + G(s)}$:
+     $$G(s) = \frac{T(s)}{1 - T(s)} = \frac{\frac{9}{s^2+5s+9}}{1 - \frac{9}{s^2+5s+9}} = \frac{9}{(s^2+5s+9) - 9} = \frac{9}{s(s+5)} \quad (\text{Type 1 system})$$
+     - **Unit-step:** $K_p = \lim_{s\to 0} \frac{9}{s(s+5)} = \infty \implies e_{ss} = \frac{1}{1 + K_p} = \mathbf{0}$
+     - **Unit-ramp:** $K_v = \lim_{s\to 0} s\frac{9}{s(s+5)} = \frac{9}{5} = 1.8 \implies e_{ss} = \frac{1}{K_v} = \frac{5}{9} \approx \mathbf{0.556}$
+     - **Unit-parabolic:** $K_a = \lim_{s\to 0} s^2\frac{9}{s(s+5)} = 0 \implies e_{ss} = \frac{1}{K_a} = \mathbf{\infty}$
 
 #### 50. **Page 57, Q2 (CT#02 on EEE 3105 (Section: B)):** Write short notes on maximum overshoot and settling time with suitable figures.
 
@@ -535,16 +559,18 @@ $$e_{ss} = \lim_{t\to\infty} [r(t) - c(t)] = \lim_{s\to 0} s E(s)$$
 
 #### 60. **Page 21, Row 6 (c) (Question Analysis Table (Year 17)):** Evaluate the dynamic error co-efficients whose $G(s) = \frac{10}{0.1s^2 + 10s}$ and $H(s) = 1$ Input $r(t) = A_0 + A_1 t + \frac{A_2}{2}t^2$.
 
-1. **Error Transfer Function:**
-   $$\frac{E(s)}{R(s)} = \frac{1}{1 + G(s)H(s)} = \frac{0.1s^2 + 10s}{0.1s^2 + 10s + 10} = \frac{s(0.01s + 1)}{0.01s^2 + s + 1}$$
-2. **Power Series Expansion** (dividing numerator by denominator in ascending powers of $s$):
+1. **Error Transfer Function** (dividing numerator and denominator by $10$):
+   $$\frac{E(s)}{R(s)} = \frac{1}{1 + G(s)H(s)} = \frac{1}{1 + \frac{10}{0.1s^2 + 10s}} = \frac{0.1s^2 + 10s}{0.1s^2 + 10s + 10} = \frac{s + 0.01s^2}{1 + s + 0.01s^2}$$
+2. **Power Series Expansion** (long division in ascending powers of $s$):
+   - First term: $\frac{s}{1} = s$; subtract $s(1 + s + 0.01s^2) = s + s^2 + 0.01s^3$ from $(s + 0.01s^2)$ $\to$ remainder $-0.99s^2 - 0.01s^3$.
+   - Second term: $\frac{-0.99s^2}{1} = -0.99s^2$; subtract $-0.99s^2(1 + s + 0.01s^2)$ $\to$ remainder $+0.98s^3 + \dots$
    $$\frac{s + 0.01s^2}{1 + s + 0.01s^2} = 0 + s - 0.99s^2 + 0.98s^3 - \dots$$
-3. **Dynamic Error Coefficients** (using $E(s)/R(s) = C_0 + C_1 s + \frac{C_2}{2!}s^2 + \dots$):
+3. **Dynamic Error Coefficients** (matching $E(s)/R(s) = C_0 + C_1 s + \frac{C_2}{2!}s^2 + \dots$):
    - **$C_0 = 0$**
    - **$C_1 = 1$**
    - **$\frac{C_2}{2!} = -0.99 \implies C_2 = -1.98$**
-4. **Dynamic Error Series:**
-   $$e_{ss}(t) = C_0 r(t) + C_1 \dot{r}(t) + \frac{C_2}{2}\ddot{r}(t) = 0 + (1)(A_1 + A_2 t) - 0.99 A_2 = A_1 + A_2 t - 0.99 A_2$$
+4. **Dynamic Error Series** (for $r(t) = A_0 + A_1 t + \frac{A_2}{2}t^2$, we have $\dot{r}(t) = A_1 + A_2 t$ and $\ddot{r}(t) = A_2$):
+   $$e_{ss}(t) = C_0 r(t) + C_1 \dot{r}(t) + \frac{C_2}{2!}\ddot{r}(t) = 0 + (1)(A_1 + A_2 t) - 0.99 A_2 = A_1 + A_2 t - 0.99 A_2$$
 
 #### 61. **Page 23, Row 5 (Question Analysis Table (Year 21)):** In steady state curve, find the following system's steady state error value for different input types. **[figure Involved]**
 
@@ -571,9 +597,9 @@ Unity feedback with $G(s) = \frac{k}{s(s+2)}$ (Type 1 system):
 
 Non-unity feedback with $G(s) = \frac{100}{s(s+10)}$ and $H(s) = \frac{1}{s+5}$:
 1. **Closed-loop transfer function:**
-   $$T(s) = \frac{G(s)}{1 + G(s)H(s)} = \frac{100(s+5)}{s(s+10)(s+5) + 100}$$
+   $$T(s) = \frac{G(s)}{1 + G(s)H(s)} = \frac{\frac{100}{s(s+10)}}{1 + \frac{100}{s(s+10)(s+5)}} = \frac{100(s+5)}{s(s+10)(s+5) + 100}$$
 2. **Error for unit step input** ($R(s) = 1/s$, $E(s) = R(s) - C(s) = [1 - T(s)]R(s)$):
-   $$e_{ss} = \lim_{s\to 0} s[1 - T(s)]\frac{1}{s} = 1 - T(0) = 1 - \frac{100(5)}{0 + 100} = 1 - 5 = \mathbf{-4}$$
+   $$e_{ss} = \lim_{s\to 0} s[1 - T(s)]\frac{1}{s} = 1 - T(0) = 1 - \frac{100(0 + 5)}{0 + 100} = 1 - 5 = \mathbf{-4}$$
    *(Note: Since $H(0) = 1/5 \neq 1$, the system tracks $R(s)/H(0) = 5$ instead of $1$, yielding $e_{ss} = 1 - 5 = -4$.)*
 
 #### 64. **Page 34, Q.4(a) (RUET 2022 Odd Semester (Page 2 of 3)):** Consider the system whose $G(s) = \frac{10}{0.1s^2 + 10s}$, $H(s) = 1$ and $r(t) = A_0 + A_1 t + \frac{A_2}{2}t^2$. Evaluate the dynamic error co-efficient when the system is subjected to $r(t)$. *(Exact duplicate also on: Page 20, Row 8 (Question Analysis Table (Year 19)))*
@@ -594,7 +620,7 @@ Non-unity feedback with $G(s) = \frac{100}{s(s+10)}$ and $H(s) = \frac{1}{s+5}$:
 
 1. **Open-Loop Transfer Function:**
    Since $T(s) = \frac{G(s)}{1 + G(s)}$, solving for $G(s)$ gives:
-   $$G(s) = \frac{T(s)}{1 - T(s)} = \frac{Ks + b}{(s^2 + as + b) - (Ks + b)} = \frac{Ks + b}{s(s + a - K)}$$
+   $$G(s) = \frac{T(s)}{1 - T(s)} = \frac{\frac{Ks + b}{s^2 + as + b}}{1 - \frac{Ks + b}{s^2 + as + b}} = \frac{Ks + b}{(s^2 + as + b) - (Ks + b)} = \frac{Ks + b}{s(s + a - K)}$$
 2. **Steady-State Error for Unit Ramp Response:**
    - Velocity error constant: $K_v = \lim_{s\to 0} sG(s) = \frac{b}{a - K}$
    - **Steady-state error:** $e_{ss} = \frac{1}{K_v} = \mathbf{\frac{a - K}{b}}$
@@ -641,9 +667,11 @@ For a Type 0 system with unit step input, a $10\%$ steady-state error means $e_{
 
 #### 73. **Page 66, Q.3 (CT-03/20-Series/C-Section):** Find out dynamics error coefficients and dynamic series of the system the system having $G(s) = \frac{100}{s(s+10)}$ and $H(s) = 1$ for the inputs $r(t) = A + At^3$
 
-1. **Error Transfer Function:**
-   $$\frac{E(s)}{R(s)} = \frac{1}{1 + G(s)} = \frac{s(s+10)}{s^2 + 10s + 100} = \frac{0.1s + 0.01s^2}{1 + 0.1s + 0.01s^2}$$
-2. **Power Series Expansion:**
+1. **Error Transfer Function** (dividing numerator and denominator by $100$):
+   $$\frac{E(s)}{R(s)} = \frac{1}{1 + G(s)} = \frac{1}{1 + \frac{100}{s(s+10)}} = \frac{s(s+10)}{s^2 + 10s + 100} = \frac{0.1s + 0.01s^2}{1 + 0.1s + 0.01s^2}$$
+2. **Power Series Expansion** (long division in ascending powers of $s$):
+   - First term: $\frac{0.1s}{1} = 0.1s$; subtract $0.1s(1 + 0.1s + 0.01s^2) = 0.1s + 0.01s^2 + 0.001s^3$ from $(0.1s + 0.01s^2)$ $\to$ remainder $-0.001s^3$.
+   - Second non-zero term: $\frac{-0.001s^3}{1} = -0.001s^3$ (the $s^2$ term vanishes).
    $$\frac{0.1s + 0.01s^2}{1 + 0.1s + 0.01s^2} = 0 + 0.1s + 0\cdot s^2 - 0.001s^3 + \dots$$
 3. **Dynamic Error Coefficients** ($C_0 + C_1 s + \frac{C_2}{2!}s^2 + \frac{C_3}{3!}s^3 + \dots$):
    - **$C_0 = 0$**, **$C_1 = 0.1$**, **$C_2 = 0$**, **$\frac{C_3}{6} = -0.001 \implies C_3 = -0.006$**
@@ -695,12 +723,12 @@ Consider a Type 0 plant $G_p(s) = \frac{K}{\tau s + 1}$ with unity negative feed
 Consider a pure inertia load $G_p(s) = \frac{1}{Js^2}$ with unity negative feedback:
 
 1. **With P Controller ($G_c(s) = K_p$):**
-   - Closed-loop TF: $T(s) = \frac{K_p / J}{s^2 + K_p / J}$
+   - Closed-loop TF: $T(s) = \frac{G_c(s)G_p(s)}{1 + G_c(s)G_p(s)} = \frac{K_p/(Js^2)}{1 + K_p/(Js^2)} = \frac{K_p / J}{s^2 + K_p / J}$
    - Poles lie on the $j\omega$-axis ($s = \pm j\sqrt{K_p/J}$), so $\zeta = 0$ (undamped).
    - **Unit-step response:** Sustained oscillations ($c(t) = 1 - \cos(\omega_n t)$) that never settle.
 
 2. **With PD Controller ($G_c(s) = K_p + K_d s$):**
-   - Closed-loop TF: $T(s) = \frac{(K_p + K_d s)/J}{s^2 + \frac{K_d}{J}s + \frac{K_p}{J}}$
+   - Closed-loop TF: $T(s) = \frac{G_c(s)G_p(s)}{1 + G_c(s)G_p(s)} = \frac{(K_p + K_d s)/(Js^2)}{1 + (K_p + K_d s)/(Js^2)} = \frac{(K_p + K_d s)/J}{s^2 + \frac{K_d}{J}s + \frac{K_p}{J}}$
    - Adding derivative action $K_d s$ introduces the damping term $\frac{K_d}{J}s$ ($2\zeta\omega_n = \frac{K_d}{J} > 0$), moving the poles into the **LHP**.
    - **Unit-step response:** Damped, stable response that settles quickly with controlled overshoot.
 

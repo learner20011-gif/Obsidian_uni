@@ -162,7 +162,8 @@
   - **Base impedances:**
     $$Z_{B1} = \frac{V_{B1}^2}{S_{\text{base}}}, \qquad Z_{B2} = \frac{V_{B2}^2}{S_{\text{base}}} = \frac{V_{B1}^2}{a^2 S_{\text{base}}} = \frac{Z_{B1}}{a^2}$$
   - **Actual equivalent impedance referred to primary ($Z_1$) and secondary ($Z_2$):**
-    $$Z_2 = \frac{Z_1}{a^2}$$
+    Since $V_2 = V_1/a$ and $I_2 = a I_1$, we have:
+    $$Z_2 = \frac{V_2}{I_2} = \frac{V_1/a}{a I_1} = \frac{Z_1}{a^2}$$
   - **Per-unit impedance on primary and secondary sides:**
     $$Z_{\text{pu},1} = \frac{Z_1}{Z_{B1}}, \qquad Z_{\text{pu},2} = \frac{Z_2}{Z_{B2}} = \frac{Z_1 / a^2}{Z_{B1} / a^2} = \frac{Z_1}{Z_{B1}} = Z_{\text{pu},1}$$
   Hence, the per-unit impedance is identical on both sides of the transformer.
@@ -206,7 +207,8 @@
   - **$T_2$:** $X_{t2,\text{pu}} = 0.20 \times \frac{100}{80} \times \left(\frac{200}{200}\right)^2 = j0.25\text{ p.u.}$
   - **$G_2$:** $X_{g2,\text{pu}} = 0.09 \times \frac{100}{90} \times \left(\frac{18}{20}\right)^2 = j0.081\text{ p.u.}$
   - **Load (at Bus 1, $200\text{ kV}$):**
-    $$Z_{\text{load},\Omega} = \frac{V^2}{S^*} = \frac{200^2}{48 - j64} = 300 + j400\ \Omega \implies Z_{\text{load,pu}} = \frac{300 + j400}{400} = 0.75 + j1.00\text{ p.u.}$$
+    $$Z_{\text{load},\Omega} = \frac{V^2}{S^*} = \frac{200^2}{48 - j64} = \frac{40000(48 + j64)}{48^2 + 64^2} = \frac{40000(48 + j64)}{6400} = 300 + j400\ \Omega$$
+    $$Z_{\text{load,pu}} = \frac{300 + j400}{400} = 0.75 + j1.00\text{ p.u.}$$
 - **Step 3: Per-Unit Impedance Diagram:**
 
 ```text
@@ -299,8 +301,9 @@ Assume base power = $50\text{ MVA}$, and Base voltage = $138\text{ kV}$ in the $
 - **Impedance Diagram & Per-Unit Values:** → *Identical system to Q.10 above — see Q.10 for all per-unit impedances ($X_{g1}=0.10$, $X_{t1}=0.20$, $X_{\text{line}}=0.30$, $X_{t2}=0.25$, $X_{g2}=0.081$, $Z_{\text{load}}=0.75+j1.00\text{ p.u.}$) and diagram.*
 - **Power Consumption by the Load (Extra Part):**
   - At the nominal rated voltage ($V_{\text{bus A}} = 200\text{ kV} = 1.0\text{ p.u.}$):
-    $$S_{\text{load,pu}} = \frac{|V_{\text{pu}}|^2}{Z_{\text{load,pu}}^*} = \frac{1.0^2}{0.75 - j1.00} = 0.48 + j0.64\text{ p.u.}$$
+    $$S_{\text{load,pu}} = \frac{|V_{\text{pu}}|^2}{Z_{\text{load,pu}}^*} = \frac{1.0^2}{0.75 - j1.00} = \frac{0.75 + j1.00}{0.75^2 + 1.00^2} = \frac{0.75 + j1.00}{1.5625} = 0.48 + j0.64\text{ p.u.}$$
   - Converting to actual MVA ($S_{\text{base}} = 100\text{ MVA}$):
+    $$S_{\text{load}} = (0.48 + j0.64) \times 100 = 48 + j64\text{ MVA}$$
     $$P_{\text{load}} = 48\text{ MW}, \qquad Q_{\text{load}} = 64\text{ MVAR}, \qquad |S_{\text{load}}| = \sqrt{48^2 + 64^2} = 80\text{ MVA}$$
 
 #### 17. (p. 3–4, Q.1 (b) — Topic-Wise PYQ, Series 15) **[figure Involved]** The ratings of the generators, motors and transformers of the following figure are:

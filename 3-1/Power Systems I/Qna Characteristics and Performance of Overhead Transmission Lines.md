@@ -24,12 +24,17 @@
 
 - **Given:** $P_R = 30\text{ MW}$, $V_{R,L-L} = 132\text{ kV} \implies V_R = \frac{132}{\sqrt{3}} = 76.21\text{ kV}\angle 0^\circ$, $\cos\phi_R = 0.85\text{ lag}$ ($\phi_R = 31.79^\circ$), $Z = 20 + j52\ \Omega$, $Y = j315 \times 10^{-6}\text{ S}$.
 - **(i) ABCD Constants (Nominal T):**
-  - $A = D = 1 + \frac{YZ}{2} = 1 + \frac{j315 \times 10^{-6}(20 + j52)}{2} = 0.9918 + j0.00315 = \mathbf{0.9918\angle 0.18^\circ}$
-  - $B = Z\left(1 + \frac{YZ}{4}\right) = (20 + j52)(0.9959 + j0.001575) = 19.84 + j51.82 = \mathbf{55.49\angle 69.05^\circ\ \Omega}$
-  - $C = Y = \mathbf{3.15 \times 10^{-4}\angle 90^\circ\text{ S}}$
+  - $YZ = (j315 \times 10^{-6})(20 + j52) = -0.01638 + j0.00630$
+  - $A = D = 1 + \frac{YZ}{2} = 1 + (-0.00819 + j0.00315) = 0.9918 + j0.00315 = \mathbf{0.9918\angle 0.18^\circ}$
+  - $B = Z\left(1 + \frac{YZ}{4}\right) = (20 + j52)(1 - 0.004095 + j0.001575) = (20 + j52)(0.9959 + j0.001575)$
+    $$B = (19.918 - 0.0819) + j(0.0315 + 51.787) = 19.84 + j51.82 = \mathbf{55.49\angle 69.05^\circ\ \Omega}$$
+  - $C = Y = j3.15 \times 10^{-4} = \mathbf{3.15 \times 10^{-4}\angle 90^\circ\text{ S}}$
 - **(ii) Sending-End Voltage:**
-  - Receiving-end current: $I_R = \frac{30 \times 10^6}{\sqrt{3} \times 132 \times 10^3 \times 0.85} = 154.37\angle -31.79^\circ\text{ A}$
-  - $V_S = A V_R + B I_R = (0.9918\angle 0.18^\circ)(76210\angle 0^\circ) + (55.49\angle 69.05^\circ)(154.37\angle -31.79^\circ) = 82.58\angle 3.79^\circ\text{ kV/phase}$
+  - Receiving-end current ($\phi_R = \cos^{-1}(0.85) = 31.79^\circ$ lag):
+    $$|I_R| = \frac{30 \times 10^6}{\sqrt{3} \times 132 \times 10^3 \times 0.85} = 154.37\text{ A} \implies I_R = 154.37\angle -31.79^\circ\text{ A}$$
+  - $A V_R = (0.9918\angle 0.18^\circ)(76210\angle 0^\circ) = 75586.5\angle 0.18^\circ\text{ V} = 75586.1 + j240.1\text{ V}$
+  - $B I_R = (55.49\angle 69.05^\circ)(154.37\angle -31.79^\circ) = 8565.4\angle 37.26^\circ\text{ V} = 6816.7 + j5186.3\text{ V}$
+  - $V_S = A V_R + B I_R = (75586.1 + 6816.7) + j(240.1 + 5186.3) = 82402.8 + j5426.4\text{ V} = 82.58\angle 3.77^\circ\text{ kV/phase}$
   - Line-to-line sending-end voltage: $V_{S,L-L} = \sqrt{3} \times 82.58 = \mathbf{143.03\text{ kV}}$
 - **(iii) Voltage Regulation:**
   $$\%\text{Reg} = \frac{|V_S|/|A| - |V_R|}{|V_R|} \times 100\% = \frac{82.58/0.9918 - 76.21}{76.21} \times 100\% = \mathbf{9.25\%}$$
@@ -49,30 +54,43 @@
 
 #### 3. (p. 9, c) — Topic-Wise PYQ, Series 18) A $100\text{ km}$ long, three phase, $50\text{ Hz}$ transmission line has following constants: Resistance/phase/km=$0.1\ \Omega$, Reactance/phase/km=$0.5\ \Omega$, susceptance/phase/km=$10 \times 10^{-6}\text{ S}$. If the line supplies load of $20\text{ MW}$ at $0.9\text{ pf}$ lagging at $66\text{ kV}$ at the receiving end, calculate by nominal $\pi$-method: (i) Sending end power factor (ii) Regulation and (iii) Transmission efficiency.
 
-- **Given:** $l = 100\text{ km}$, $Z = 100(0.1 + j0.5) = 10 + j50\ \Omega$, $Y = j100(10 \times 10^{-6}) = j0.001\text{ S}$, $V_R = \frac{66}{\sqrt{3}} = 38.105\text{ kV}\angle 0^\circ$, $I_R = \frac{20 \times 10^6}{\sqrt{3} \times 66 \times 10^3 \times 0.9} = 194.39\angle -25.84^\circ\text{ A}$.
+- **Given:** $l = 100\text{ km}$, $Z = 100(0.1 + j0.5) = 10 + j50\ \Omega = 50.99\angle 78.69^\circ\ \Omega$, $Y = j100(10 \times 10^{-6}) = j0.001\text{ S}$, $V_R = \frac{66}{\sqrt{3}} = 38.105\text{ kV}\angle 0^\circ$, $\phi_R = \cos^{-1}(0.9) = 25.84^\circ\text{ lag}$, $I_R = \frac{20 \times 10^6}{\sqrt{3} \times 66 \times 10^3 \times 0.9} = 194.39\angle -25.84^\circ\text{ A}$.
 - **ABCD Constants (Nominal $\pi$):**
-  - $A = D = 1 + \frac{YZ}{2} = 0.975 + j0.005 = 0.9750\angle 0.29^\circ$
-  - $B = Z = 10 + j50\ \Omega$
-  - $C = Y\left(1 + \frac{YZ}{4}\right) = -2.5 \times 10^{-6} + j9.875 \times 10^{-4}\text{ S}$
+  - $YZ = j0.001(10 + j50) = -0.05 + j0.01$
+  - $A = D = 1 + \frac{YZ}{2} = 1 + (-0.025 + j0.005) = 0.975 + j0.005 = 0.9750\angle 0.29^\circ$
+  - $B = Z = 10 + j50\ \Omega = 50.99\angle 78.69^\circ\ \Omega$
+  - $C = Y\left(1 + \frac{YZ}{4}\right) = j0.001(0.9875 + j0.0025) = -2.5 \times 10^{-6} + j9.875 \times 10^{-4}\text{ S} = 9.875 \times 10^{-4}\angle 90.15^\circ\text{ S}$
 - **Sending-End Voltage & Current:**
-  - $V_S = A V_R + B I_R = 43.89\angle 10.67^\circ\text{ kV/phase}$ ($V_{S,L-L} = 76.02\text{ kV}$)
-  - $I_S = C V_R + D I_R = 176.51\angle -14.38^\circ\text{ A}$
+  - $A V_R = (0.9750\angle 0.29^\circ)(38105\angle 0^\circ) = 37153.0\angle 0.29^\circ\text{ V} = 37152.5 + j190.5\text{ V}$
+  - $B I_R = (50.99\angle 78.69^\circ)(194.39\angle -25.84^\circ) = 9912.2\angle 52.85^\circ\text{ V} = 5986.3 + j7900.4\text{ V}$
+  - $V_S = A V_R + B I_R = 43138.8 + j8090.9\text{ V} = 43.89\angle 10.62^\circ\text{ kV/phase}$ ($V_{S,L-L} = \sqrt{3} \times 43.89 = 76.02\text{ kV}$)
+  - $C V_R = (9.875 \times 10^{-4}\angle 90.15^\circ)(38105\angle 0^\circ) = 37.63\angle 90.15^\circ\text{ A} = -0.10 + j37.63\text{ A}$
+  - $D I_R = (0.9750\angle 0.29^\circ)(194.39\angle -25.84^\circ) = 189.54\angle -25.55^\circ\text{ A} = 171.00 - j81.74\text{ A}$
+  - $I_S = C V_R + D I_R = 170.91 - j44.11\text{ A} = 176.51\angle -14.47^\circ\text{ A}$
 - **Results:**
-  - **(i) Sending-End Power Factor:** $\cos(\theta_{Vs} - \theta_{Is}) = \cos(10.67^\circ - (-14.38^\circ)) = \cos(25.05^\circ) = \mathbf{0.9056\text{ lagging}}$
+  - **(i) Sending-End Power Factor:** $\cos(\theta_{Vs} - \theta_{Is}) = \cos(10.62^\circ - (-14.47^\circ)) = \cos(25.09^\circ) = \mathbf{0.9056\text{ lagging}}$
   - **(ii) Regulation:** $\%\text{Reg} = \frac{43.89/0.9750 - 38.105}{38.105} \times 100\% = \mathbf{18.14\%}$
-  - **(iii) Efficiency:** $P_S = 3 V_S I_S \cos\phi_S = 21.048\text{ MW} \implies \%\eta = \frac{20}{21.048} \times 100\% = \mathbf{95.02\%}$
+  - **(iii) Efficiency:** $P_S = 3 V_S I_S \cos\phi_S = 3(43.89\text{ kV})(176.51\text{ A})(0.9056) = 21.048\text{ MW} \implies \%\eta = \frac{20}{21.048} \times 100\% = \mathbf{95.02\%}$
 
 #### 4. (p. 9, (c) — Topic-Wise PYQ, Series 17) A short 3-$\phi$ transmission line with an impedance of $(6+j8)\ \Omega$ per phase has sending and receiving end voltages of $120\text{ kV}$ and $110\text{ kV}$ respectively for some receiving end load at a p.f. of $0.9$ lagging. Determine (i) output power, and (ii) sending end power factor.
 
 - **Given:** $R = 6\ \Omega$, $X = 8\ \Omega$, $V_S = \frac{120}{\sqrt{3}} = 69.282\text{ kV}$, $V_R = \frac{110}{\sqrt{3}} = 63.509\text{ kV}$, $\cos\phi_R = 0.9\text{ lag}$ ($\sin\phi_R = 0.4359$).
 - **Find Load Current $I_R$:**
-  Using $|V_S|^2 = (V_R + I_R(R\cos\phi_R + X\sin\phi_R))^2 + (I_R(X\cos\phi_R - R\sin\phi_R))^2$:
-  $$100\,I_R^2 + 1.1288 \times 10^6\,I_R - 7.667 \times 10^8 = 0 \implies I_R = 642.60\text{ A}$$
+  Using $|V_S|^2 = \left[V_R + I_R(R\cos\phi_R + X\sin\phi_R)\right]^2 + \left[I_R(X\cos\phi_R - R\sin\phi_R)\right]^2$:
+  - $R\cos\phi_R + X\sin\phi_R = 6(0.9) + 8(0.4359) = 5.4 + 3.4872 = 8.8871\ \Omega$
+  - $X\cos\phi_R - R\sin\phi_R = 8(0.9) - 6(0.4359) = 7.2 - 2.6153 = 4.5847\ \Omega$
+  - Substituting $V_S = 69282\text{ V}$ and $V_R = 63509\text{ V}$:
+    $$(69282)^2 = (63509 + 8.8871\,I_R)^2 + (4.5847\,I_R)^2$$
+    $$4.800 \times 10^9 = 4.0334 \times 10^9 + 1.1288 \times 10^6\,I_R + (78.981 + 21.019)I_R^2$$
+    $$100\,I_R^2 + 1.1288 \times 10^6\,I_R - 7.667 \times 10^8 = 0$$
+    $$I_R = \frac{-1.1288 \times 10^6 + \sqrt{(1.1288 \times 10^6)^2 - 4(100)(-7.667 \times 10^8)}}{2(100)} = 642.60\text{ A}$$
 - **(i) Output Power:**
   $$P_{\text{out}} = \sqrt{3}\,V_{R,L-L}\,I_R\,\cos\phi_R = \sqrt{3}(110\text{ kV})(642.60\text{ A})(0.9) = \mathbf{110.19\text{ MW}}$$
 - **(ii) Sending-End Power Factor:**
-  - $V_S = 63509\angle 0^\circ + (642.60\angle -25.84^\circ)(6 + j8) = 69.282\angle 2.45^\circ\text{ kV}$
-  - $\phi_S = 2.45^\circ - (-25.84^\circ) = 28.29^\circ \implies \cos\phi_S = \mathbf{0.8807\text{ lagging}}$
+  - $I_R = 642.60\angle -25.84^\circ\text{ A}$, $Z = 6 + j8 = 10\angle 53.13^\circ\ \Omega$
+  - $I_R Z = (642.60\angle -25.84^\circ)(10\angle 53.13^\circ) = 6426.0\angle 27.29^\circ\text{ V} = 5710.8 + j2946.1\text{ V}$
+  - $V_S = 63509 + (5710.8 + j2946.1) = 69219.8 + j2946.1\text{ V} = 69.282\angle 2.44^\circ\text{ kV}$
+  - $\phi_S = 2.44^\circ - (-25.84^\circ) = 28.28^\circ \implies \cos\phi_S = \mathbf{0.8807\text{ lagging}}$
 
 #### 5. (p. 9, Q.8 (a) — Topic-Wise PYQ, Series 16) Explain with the aid of a phasor diagram, the effect of power factor upon the voltage drop in a transmission line.
 
@@ -107,18 +125,24 @@
 
 #### 8. (p. 9, Q.8 (d) — Topic-Wise PYQ, Series 16) A three-phase, $50\text{ Hz}$, transmission line, $100\text{ Km}$ long delivers $36\text{ MW}$ at $0.8\text{ pf.}$ Lagging at $60\text{ kV}$ (phase). The line constants per conductor are $R = 2.5\ \Omega$, $L = 0.1\text{ H}$, $C = 0.25\ \mu\text{F}$. Shunt leakage may be neglected. Determine the voltage, current, power factor, active power and reactive voltamperes at the sending end. Also, determine the efficiency and regulation of the line. Use nominal $\pi$-method.
 
-- **Given:** $V_R = 60\text{ kV}\angle 0^\circ$ (phase), $I_R = \frac{36 \times 10^6}{3 \times 60 \times 10^3 \times 0.8} = 250\angle -36.87^\circ\text{ A}$.
-  - $Z = 2.5 + j2\pi(50)(0.1) = 2.5 + j31.416\ \Omega$
+- **Given:** $V_R = 60\text{ kV}\angle 0^\circ$ (phase), $\phi_R = \cos^{-1}(0.8) = 36.87^\circ\text{ lag}$, $I_R = \frac{36 \times 10^6}{3 \times 60 \times 10^3 \times 0.8} = 250\angle -36.87^\circ\text{ A}$.
+  - $Z = 2.5 + j2\pi(50)(0.1) = 2.5 + j31.416\ \Omega = 31.515\angle 85.45^\circ\ \Omega$
   - $Y = j2\pi(50)(0.25 \times 10^{-6}) = j7.854 \times 10^{-5}\text{ S}$
 - **Nominal $\pi$ Constants:**
+  - $YZ = (j7.854 \times 10^{-5})(2.5 + j31.416) = -0.002467 + j0.000196$
   - $A = D = 1 + \frac{YZ}{2} = 0.9988 + j0.0001 = 0.9988\angle 0.006^\circ$
-  - $B = 2.5 + j31.416\ \Omega$, $\quad C = -4.84 \times 10^{-8} + j7.849 \times 10^{-5}\text{ S}$
+  - $B = Z = 2.5 + j31.416\ \Omega = 31.515\angle 85.45^\circ\ \Omega$
+  - $C = Y\left(1 + \frac{YZ}{4}\right) = j7.854 \times 10^{-5}(0.99938 + j0.00005) = -3.86 \times 10^{-9} + j7.849 \times 10^{-5}\text{ S} = 7.849 \times 10^{-5}\angle 90.00^\circ\text{ S}$
 - **Sending-End Quantities:**
-  - **Voltage:** $V_S = A V_R + B I_R = \mathbf{65.41\angle 5.20^\circ\text{ kV/phase}}$ ($113.29\text{ kV}$ L-L)
-  - **Current:** $I_S = C V_R + D I_R = \mathbf{246.89\angle -35.95^\circ\text{ A}}$
-  - **Power Factor:** $\cos(5.20^\circ - (-35.95^\circ)) = \mathbf{0.7527\text{ lagging}}$
-  - **Active Power:** $P_S = 3 V_S I_S \cos\phi_S = \mathbf{36.46\text{ MW}}$
-  - **Reactive Power:** $Q_S = 3 V_S I_S \sin\phi_S = \mathbf{31.90\text{ MVAR}}$
+  - $A V_R = (0.9988\angle 0.006^\circ)(60000\angle 0^\circ) = 59926.0\angle 0.006^\circ\text{ V} = 59926.0 + j5.9\text{ V}$
+  - $B I_R = (31.515\angle 85.45^\circ)(250\angle -36.87^\circ) = 7878.8\angle 48.58^\circ\text{ V} = 5212.4 + j5908.2\text{ V}$
+  - **Voltage:** $V_S = A V_R + B I_R = 65138.4 + j5914.1\text{ V} = \mathbf{65.41\angle 5.19^\circ\text{ kV/phase}}$ ($\sqrt{3}\times 65.41 = 113.29\text{ kV}$ L-L)
+  - $C V_R = (7.849 \times 10^{-5}\angle 90.00^\circ)(60000\angle 0^\circ) = 4.71\angle 90.00^\circ\text{ A} = 0 + j4.71\text{ A}$
+  - $D I_R = (0.9988\angle 0.006^\circ)(250\angle -36.87^\circ) = 249.69\angle -36.86^\circ\text{ A} = 199.77 - j149.80\text{ A}$
+  - **Current:** $I_S = C V_R + D I_R = 199.77 - j145.09\text{ A} = \mathbf{246.89\angle -35.99^\circ\text{ A}}$
+  - **Power Factor:** $\phi_S = 5.19^\circ - (-35.99^\circ) = 41.18^\circ \implies \cos(41.18^\circ) = \mathbf{0.7527\text{ lagging}}$
+  - **Active Power:** $P_S = 3 V_S I_S \cos\phi_S = 3(65.406\text{ kV})(246.89\text{ A})(0.7527) = \mathbf{36.46\text{ MW}}$
+  - **Reactive Power:** $Q_S = 3 V_S I_S \sin\phi_S = 3(65.406\text{ kV})(246.89\text{ A})\sin(41.18^\circ) = \mathbf{31.90\text{ MVAR}}$
 - **Efficiency & Regulation:**
   - **Efficiency:** $\%\eta = \frac{36}{36.46} \times 100\% = \mathbf{98.73\%}$
   - **Regulation:** $\%\text{Reg} = \frac{65.41/0.9988 - 60}{60} \times 100\% = \mathbf{9.15\%}$
@@ -143,13 +167,21 @@
 
 - **Given:** $Z = 100(0.1 + j0.2) = 10 + j20\ \Omega$, $Y = j100(0.04 \times 10^{-4}) = j4 \times 10^{-4}\text{ S}$, $V_R = \frac{66}{\sqrt{3}} = 38.105\text{ kV}\angle 0^\circ$, $I_R = \frac{10 \times 10^6}{\sqrt{3} \times 66 \times 10^3 \times 0.8} = 109.35\angle -36.87^\circ\text{ A}$.
 - **Nominal T Constants:**
-  - $A = D = 1 + \frac{YZ}{2} = 0.996 + j0.002 = 0.9960\angle 0.115^\circ$
-  - $B = Z\left(1 + \frac{YZ}{4}\right) = 9.96 + j19.97\ \Omega$, $\quad C = j4 \times 10^{-4}\text{ S}$
+  - $YZ = (j4 \times 10^{-4})(10 + j20) = -0.008 + j0.004$
+  - $A = D = 1 + \frac{YZ}{2} = 0.996 + j0.002 = 0.9960\angle 0.12^\circ$
+  - $B = Z\left(1 + \frac{YZ}{4}\right) = (10 + j20)(0.998 + j0.001) = 9.96 + j19.97\ \Omega = 22.32\angle 63.49^\circ\ \Omega$
+  - $C = Y = j4 \times 10^{-4}\text{ S} = 4 \times 10^{-4}\angle 90^\circ\text{ S}$
 - **Results:**
-  - **(i) Sending-End Current:** $I_S = C V_R + D I_R = \mathbf{100.53\angle -29.53^\circ\text{ A}}$
-  - **(ii) Sending-End Voltage:** $V_S = A V_R + B I_R = 40.15\angle 1.92^\circ\text{ kV/phase} \implies V_{S,L-L} = \mathbf{69.54\text{ kV}}$
-  - **(iii) Sending-End Power Factor:** $\cos(1.92^\circ - (-29.53^\circ)) = \cos(31.45^\circ) = \mathbf{0.8531\text{ lagging}}$
-  - **(iv) Efficiency:** $P_S = 3 V_S I_S \cos\phi_S = 10.330\text{ MW} \implies \%\eta = \frac{10}{10.330} \times 100\% = \mathbf{96.80\%}$
+  - **(i) Sending-End Current:**
+    - $C V_R = (4 \times 10^{-4}\angle 90^\circ)(38105\angle 0^\circ) = 15.24\angle 90^\circ\text{ A} = 0 + j15.24\text{ A}$
+    - $D I_R = (0.9960\angle 0.12^\circ)(109.35\angle -36.87^\circ) = 108.91\angle -36.75^\circ\text{ A} = 87.26 - j65.17\text{ A}$
+    - $I_S = C V_R + D I_R = 87.26 - j49.93\text{ A} = \mathbf{100.53\angle -29.78^\circ\text{ A}}$
+  - **(ii) Sending-End Voltage:**
+    - $A V_R = (0.9960\angle 0.12^\circ)(38105\angle 0^\circ) = 37952.8\angle 0.12^\circ\text{ V} = 37952.7 + j76.2\text{ V}$
+    - $B I_R = (22.32\angle 63.49^\circ)(109.35\angle -36.87^\circ) = 2440.2\angle 26.62^\circ\text{ V} = 2181.5 + j1093.5\text{ V}$
+    - $V_S = A V_R + B I_R = 40134.2 + j1169.7\text{ V} = 40.15\angle 1.67^\circ\text{ kV/phase} \implies V_{S,L-L} = \sqrt{3} \times 40.15 = \mathbf{69.54\text{ kV}}$
+  - **(iii) Sending-End Power Factor:** $\cos(1.67^\circ - (-29.78^\circ)) = \cos(31.45^\circ) = \mathbf{0.8531\text{ lagging}}$
+  - **(iv) Efficiency:** $P_S = 3 V_S I_S \cos\phi_S = 3(40.151\text{ kV})(100.53\text{ A})(0.8531) = 10.331\text{ MW} \implies \%\eta = \frac{10}{10.331} \times 100\% = \mathbf{96.80\%}$
 
 #### 12. (p. 17, Q.3 (a) — Odd Semester Exam 2023 (20 Series)) Discuss the short, medium and long transmission lines. *(Exact duplicate also on: p. 8, Q.3 (a) (Topic-Wise PYQ, Series 20))*
 
@@ -165,9 +197,11 @@
   1. Concentrates the entire line capacitance at the receiving end, which is physically unrealistic and overestimates the charging current effect.
   2. Gives considerable error ($A \neq D$ and $AD - BC = 1$, asymmetric network) for lines longer than $\approx 150\text{ km}$.
 - **Calculation (Short Line):**
-  - $V_R = \frac{11000}{\sqrt{3}} = 6350.85\text{ V}$, $I_R = \frac{5000 \times 10^3}{\sqrt{3} \times 11000} = 262.43\angle -36.87^\circ\text{ A}$.
-  - $V_S = 6350.85 + (262.43\angle -36.87^\circ)(1.5 + j4) = 7320.6\angle 5.14^\circ\text{ V/phase}$
-  - **Regulation:** $\%\text{Reg} = \frac{7320.6 - 6350.85}{6350.85} \times 100\% = \mathbf{15.27\%}$
+  - $V_R = \frac{11000}{\sqrt{3}} = 6350.85\text{ V}\angle 0^\circ$, $\phi_R = \cos^{-1}(0.8) = 36.87^\circ\text{ lag}$, $I_R = \frac{5000 \times 10^3}{\sqrt{3} \times 11000} = 262.43\angle -36.87^\circ\text{ A}$.
+  - $Z = 1.5 + j4 = 4.272\angle 69.44^\circ\ \Omega$
+  - $I_R Z = (262.43\angle -36.87^\circ)(4.272\angle 69.44^\circ) = 1121.1\angle 32.57^\circ\text{ V} = 944.8 + j603.6\text{ V}$
+  - $V_S = V_R + I_R Z = (6350.85 + 944.8) + j603.6 = 7295.6 + j603.6\text{ V} = 7320.5\angle 4.73^\circ\text{ V/phase}$
+  - **Regulation:** $\%\text{Reg} = \frac{7320.5 - 6350.85}{6350.85} \times 100\% = \mathbf{15.27\%}$
   - **Efficiency:** $P_{\text{out}} = 5000 \times 0.8 = 4000\text{ kW}$, $P_{\text{loss}} = 3 I_R^2 R = 3(262.43)^2(1.5) = 309.9\text{ kW}$
     $$\%\eta = \frac{4000}{4000 + 309.9} \times 100\% = \mathbf{92.81\%}$$
 
@@ -189,9 +223,11 @@ Where symbols have their usual meanings. *(Exact duplicate also on: p. 8, (c) [Q
 
 - **Given:** $V_R = \frac{132}{\sqrt{3}} = 76.21\text{ kV}\angle 0^\circ$, $I_R = \frac{50 \times 10^6}{\sqrt{3} \times 132 \times 10^3 \times 0.8} = 273.37\angle -36.87^\circ\text{ A}$.
 - **(i) Regulation & Charging Current:**
-  - $V_S = A V_R + B I_R = (0.95\angle 1.4^\circ)(76210\angle 0^\circ) + (96\angle 78^\circ)(273.37\angle -36.87^\circ) = 94.09\angle 11.71^\circ\text{ kV/phase}$ ($162.97\text{ kV}$ L-L)
+  - $A V_R = (0.95\angle 1.4^\circ)(76210\angle 0^\circ) = 72399.7\angle 1.40^\circ\text{ V} = 72378.1 + j1768.9\text{ V}$
+  - $B I_R = (96\angle 78^\circ)(273.37\angle -36.87^\circ) = 26243.2\angle 41.13^\circ\text{ V} = 19766.8 + j17262.0\text{ V}$
+  - $V_S = A V_R + B I_R = 92145.0 + j19030.9\text{ V} = 94.09\angle 11.67^\circ\text{ kV/phase}$ ($162.97\text{ kV}$ L-L)
   - **Regulation:** $\%\text{Reg} = \frac{94.09/0.95 - 76.21}{76.21} \times 100\% = \mathbf{29.96\%}$
-  - **Charging Current:** Under no-load ($I_R = 0$), $I_C = C V_R = (0.0015\angle 90^\circ)(76210) = \mathbf{114.32\angle 90^\circ\text{ A}}$ (or under load, $|I_S - I_R| = \mathbf{127.84\text{ A}}$).
+  - **Charging Current:** Under no-load ($I_R = 0$), $I_C = C V_R = (0.0015\angle 90^\circ)(76210) = \mathbf{114.32\angle 90^\circ\text{ A}}$. Under load, $I_S = C V_R + D I_R = (0 + j114.32) + (259.70\angle -35.47^\circ) = 211.50 - j36.38\text{ A} = 214.61\angle -9.76^\circ\text{ A}$, and $|I_S - I_R| = |(211.50 - j36.38) - (218.70 - j164.02)| = |-7.20 + j127.64| = \mathbf{127.84\text{ A}}$.
 - **(ii) Comparison:** The **first line ($29.96\%$ regulation)** is better than the second line ($40\%$ regulation) because lower voltage regulation means smaller voltage variation between no-load and full-load.
 
 #### 16. (p. 33, 1. — CT 4 (B)) What is the justification in neglecting line capacitance in short transmission lines ?
@@ -254,7 +290,11 @@ Where symbols have their usual meanings. *(Exact duplicate also on: p. 8, (c) [Q
   - **Scale:** $\frac{112.01\text{ MVA}}{2.8\text{ cm}} = \mathbf{40.0\text{ MVA/cm}}$
   - Angle of $OC_r$ below negative MW axis: $\beta - \alpha = 70^\circ - 2^\circ = 68^\circ$.
   - Plot operating point $M$ at $(P_R = 48\text{ MW}, Q_R = +36\text{ MVAR}) \equiv (1.2\text{ cm}, 0.9\text{ cm})$ in the 1st quadrant; distance $C_r M$ gives the circle radius $R_r$:
-    - Calculating $V_S$: $V_S = A V_R + B I_R = 101.83\text{ kV/phase} \implies V_{S,L-L} = \mathbf{176.37\text{ kV}}$.
+    - Calculating $V_S$:
+      - $V_R = \frac{132}{\sqrt{3}} = 76.21\text{ kV}\angle 0^\circ$, $I_R = \frac{60 \times 10^6}{\sqrt{3} \times 132 \times 10^3} = 262.43\angle -36.87^\circ\text{ A}$
+      - $A V_R = (0.9\angle 2^\circ)(76210\angle 0^\circ) = 68589.2\angle 2.00^\circ\text{ V} = 68547.4 + j2393.7\text{ V}$
+      - $B I_R = (140\angle 70^\circ)(262.43\angle -36.87^\circ) = 36740.5\angle 33.13^\circ\text{ V} = 30767.6 + j20080.2\text{ V}$
+      - $V_S = A V_R + B I_R = 99315.1 + j22473.9\text{ V} = 101.83\angle 12.75^\circ\text{ kV/phase} \implies V_{S,L-L} = \sqrt{3} \times 101.83 = \mathbf{176.37\text{ kV}}$.
     - Radius: $R_r = \frac{V_S V_R}{|B|} = \frac{176.37 \times 132}{140} = \mathbf{166.29\text{ MVA}}$ ($\mathbf{4.16\text{ cm}}$).
   - Draw the circle centered at $C_r$ with radius $C_r M = 4.16\text{ cm}$.
 - **(ii) Maximum Power Delivered:**

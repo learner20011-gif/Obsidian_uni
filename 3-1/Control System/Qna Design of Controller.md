@@ -38,8 +38,8 @@
   - $\text{rank}(\mathcal{C}) = 3 = n \implies$ **Completely controllable**.
 - **Observability:**
   - $CA = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \end{bmatrix}$, $CA^2 = \begin{bmatrix} 4 & 0 & 0 \\ 0 & 4 & 0 \end{bmatrix}$.
-  - Every row of $\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \end{bmatrix}$ has $0$ in the 3rd column (since $x_3$ never feeds into $x_1, x_2$, or $y_1, y_2$).
-  - $\text{rank}(\mathcal{O}) = 2 < 3 \implies$ **Not completely observable** ($x_3$ is unobservable).
+  - $\mathcal{O} = \begin{bmatrix} C \\ CA \\ CA^2 \end{bmatrix} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 0 & 0 \\ 0 & 2 & 0 \\ 4 & 0 & 0 \\ 0 & 4 & 0 \end{bmatrix}$.
+  - Every row of $\mathcal{O}$ has $0$ in the 3rd column (only the first two columns are linearly independent), so $\text{rank}(\mathcal{O}) = 2 < 3 \implies$ **Not completely observable** ($x_3$ is unobservable).
 
 #### 3. **Page 31, Q.2(c) (RUET 2023 Odd Semester (SECTION-A)):** Consider the system defined by $\begin{bmatrix} \dot{x}_1(t) \\ \dot{x}_2(t) \\ \dot{x}_3(t) \end{bmatrix} = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ -6 & -11 & -6 \end{bmatrix} \begin{bmatrix} x_1(t) \\ x_2(t) \\ x_3(t) \end{bmatrix} + \begin{bmatrix} 0 \\ 0 \\ 1 \end{bmatrix} u(t); \quad y(t) = \begin{bmatrix} 4 & 5 & 1 \end{bmatrix} \begin{bmatrix} x_1(t) \\ x_2(t) \\ x_3(t) \end{bmatrix} + [0]u(t).$ Is the system completely observable? *(Exact duplicate also on: Page 29, Row 8 (c) (p.29-30) (Question Analysis Table (Year 20)))*
 
@@ -52,13 +52,13 @@
   $$\mathcal{O} = \begin{bmatrix} 4 & 5 & 1 \\ -6 & -7 & -1 \\ 6 & 5 & -1 \end{bmatrix}$$
 - **Determinant:**
   $$\det(\mathcal{O}) = 4(7 + 5) - 5(6 + 6) + 1(-30 + 42) = 48 - 60 + 12 = 0$$
-- Since $\det(\mathcal{O}) = 0$ ($\text{rank}(\mathcal{O}) = 2 < 3$), the system is **not completely observable** (due to pole-zero cancellation at $s = -1$ or $s = -4$? Specifically, $4+5s+s^2 = (s+1)(s+4)$ cancels $(s+1)$ in $s^3+6s^2+11s+6=(s+1)(s+2)(s+3)$).
+- Since $\det(\mathcal{O}) = 0$ ($\text{rank}(\mathcal{O}) = 2 < 3$), the system is **not completely observable** (due to pole-zero cancellation of $(s+1)$ between numerator $s^2 + 5s + 4 = (s+1)(s+4)$ and denominator $s^3 + 6s^2 + 11s + 6 = (s+1)(s+2)(s+3)$).
 
 #### 4. **Page 36, Q.3(a) (RUET 2021 Odd Semester (SECTION-A)):** A single input single output system is given as - $\dot{x}(t) = \begin{bmatrix} -1 & 0 & 0 \\ 0 & -2 & 0 \\ 0 & 0 & -3 \end{bmatrix} x(t) + \begin{bmatrix} 1 \\ 1 \\ 0 \end{bmatrix} u(t); \quad y(t) = \begin{bmatrix} 1 & 0 & 2 \end{bmatrix} x(t)$ Test for controllability and observability. *(Exact duplicate also on: Page 30, Row 3 (a) (Question Analysis Table (Year 18)))*
 
-- Since $A$ is **diagonal** with distinct eigenvalues ($-1, -2, -3$), we can check directly (or via $\mathcal{C}, \mathcal{O}$):
-  - **Controllability:** The 3rd row of $B$ is $0$ ($b_3 = 0$), so mode $x_3$ is unaffected by $u(t)$. Formally, the 3rd row of $\mathcal{C} = [B \mid AB \mid A^2B]$ is all zeros $\implies \text{rank}(\mathcal{C}) = 2 < 3$. **Not completely controllable.**
-  - **Observability:** The 2nd column of $C$ is $0$ ($c_2 = 0$), so mode $x_2$ does not appear in $y(t)$. Formally, the 2nd column of $\mathcal{O}$ is all zeros $\implies \text{rank}(\mathcal{O}) = 2 < 3$. **Not completely observable.**
+- Since $A$ is **diagonal** with distinct eigenvalues ($-1, -2, -3$), we can check via $\mathcal{C}$ and $\mathcal{O}$:
+  - **Controllability:** $AB = \begin{bmatrix} -1 \\ -2 \\ 0 \end{bmatrix}$, $A^2B = \begin{bmatrix} 1 \\ 4 \\ 0 \end{bmatrix} \implies \mathcal{C} = \begin{bmatrix} 1 & -1 & 1 \\ 1 & -2 & 4 \\ 0 & 0 & 0 \end{bmatrix}$. The 3rd row is all zeros ($b_3 = 0$, so $x_3$ is decoupled from $u$), giving $\det(\mathcal{C}) = 0$ and $\text{rank}(\mathcal{C}) = 2 < 3$. **Not completely controllable.**
+  - **Observability:** $CA = \begin{bmatrix} -1 & 0 & -6 \end{bmatrix}$, $CA^2 = \begin{bmatrix} 1 & 0 & 18 \end{bmatrix} \implies \mathcal{O} = \begin{bmatrix} 1 & 0 & 2 \\ -1 & 0 & -6 \\ 1 & 0 & 18 \end{bmatrix}$. The 2nd column is all zeros ($c_2 = 0$, so $x_2$ does not appear in $y$), giving $\det(\mathcal{O}) = 0$ and $\text{rank}(\mathcal{O}) = 2 < 3$. **Not completely observable.**
 
 #### 5. **Page 38, Q.3(a) (RUET 2020 Odd Examination (SECTION-A)):** What is actuator? Find the value of $K$ for which the following system will be uncontrollable. $\begin{bmatrix} \dot{x}_1(t) \\ \dot{x}_2(t) \end{bmatrix} = \begin{bmatrix} -1 & 0.4 \\ K & -1.2 \end{bmatrix} \begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix} + \begin{bmatrix} -1 \\ 2 \end{bmatrix} u; \quad y(t) = \begin{bmatrix} 1 & 3 \end{bmatrix} \begin{bmatrix} x_1(t) \\ x_2(t) \end{bmatrix} + [0]u$ *(Exact duplicate also on: Page 30, Row 4 Q.3(a) (Question Analysis Table (Year 17)))*
 
@@ -81,10 +81,10 @@
   $$A = \begin{bmatrix} 0 & -2 & 0 \\ 1 & 0 & -1 \\ 0 & 2 & -2 \end{bmatrix}, \quad B = \begin{bmatrix} 2 \\ 0 \\ 0 \end{bmatrix}, \quad C = \begin{bmatrix} 0 & 0 & 1 \end{bmatrix}$$
 - **Controllability:**
   - $AB = \begin{bmatrix} 0 \\ 2 \\ 0 \end{bmatrix}$, $A^2B = \begin{bmatrix} -4 \\ 0 \\ 4 \end{bmatrix}$
-  - $\mathcal{C} = \begin{bmatrix} 2 & 0 & -4 \\ 0 & 2 & 0 \\ 0 & 0 & 4 \end{bmatrix} \implies \det(\mathcal{C}) = 16 \neq 0 \implies$ **Completely controllable**.
+  - $\mathcal{C} = \begin{bmatrix} 2 & 0 & -4 \\ 0 & 2 & 0 \\ 0 & 0 & 4 \end{bmatrix} \implies \det(\mathcal{C}) = 2(2\cdot 4 - 0) = 16 \neq 0 \implies$ **Completely controllable**.
 - **Observability:**
   - $CA = \begin{bmatrix} 0 & 2 & -2 \end{bmatrix}$, $CA^2 = \begin{bmatrix} 2 & -4 & 2 \end{bmatrix}$
-  - $\mathcal{O} = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 2 & -2 \\ 2 & -4 & 2 \end{bmatrix} \implies \det(\mathcal{O}) = -4 \neq 0 \implies$ **Completely observable**.
+  - $\mathcal{O} = \begin{bmatrix} 0 & 0 & 1 \\ 0 & 2 & -2 \\ 2 & -4 & 2 \end{bmatrix} \implies \det(\mathcal{O}) = 1(0 - 2\cdot 2) = -4 \neq 0 \implies$ **Completely observable**.
 
 #### 7. **Page 48, Q.5(c) (RUET 2015 3rd Year 5th Semester (Section-B)):** What is asymptote? Consider the system shown in the following figure and investigate whether it is observable or not. **[figure Involved]**
 
@@ -177,7 +177,7 @@
   3. First stage transfer function:
      $$\frac{V_1(s)}{V_i(s)} = -\frac{Z_2(s)}{Z_1(s)} = -\frac{(1 + R_2 C_2 s)(1 + R_1 C_1 s)}{R_1 C_2 s}$$
   4. With second unity-gain inverting stage ($V_o/V_1 = -1$):
-     $$\frac{V_o(s)}{V_i(s)} = \frac{1 + (R_1 C_1 + R_2 C_2)s + R_1 R_2 C_1 C_2 s^2}{R_1 C_2 s} = \left(\frac{R_2}{R_1} + \frac{C_1}{C_2}\right) + \frac{1}{R_1 C_2 s} + R_2 C_1 s$$
+     $$\frac{V_o(s)}{V_i(s)} = \frac{1 + (R_1 C_1 + R_2 C_2)s + R_1 R_2 C_1 C_2 s^2}{R_1 C_2 s} = \frac{1}{R_1 C_2 s} + \frac{R_1 C_1 + R_2 C_2}{R_1 C_2} + R_2 C_1 s = \left(\frac{R_2}{R_1} + \frac{C_1}{C_2}\right) + \frac{1}{R_1 C_2 s} + R_2 C_1 s$$
   - Thus $K_p = \frac{R_2}{R_1} + \frac{C_1}{C_2}$, $K_i = \frac{1}{R_1 C_2}$, and $K_d = R_2 C_1$.
 
 #### 14. **Page 37, Q.7(c) (RUET 2021 Odd Semester (SECTION-B)):** Why derivative controller is never used alone? *(Exact duplicate also on: Page 25, Row 7 (c) (Question Analysis Table (Year 18)); Page 4, Q.(13) (Handwritten Theory Questions List))*
@@ -254,11 +254,12 @@
 - Consider a controllable 2nd-order SISO system:
   $$\dot{x} = Ax + Bu, \quad A = \begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix}, \quad B = \begin{bmatrix} b_1 \\ b_2 \end{bmatrix}$$
 - Apply **state feedback** $u = -Kx + r$, where $K = \begin{bmatrix} k_1 & k_2 \end{bmatrix}$:
-  $$\dot{x} = (A - BK)x + Br$$
+  $$\dot{x} = (A - BK)x + Br, \quad A - BK = \begin{bmatrix} a_{11} - b_1 k_1 & a_{12} - b_1 k_2 \\ a_{21} - b_2 k_1 & a_{22} - b_2 k_2 \end{bmatrix}$$
 - **Closed-loop characteristic polynomial:**
   $$\Delta_{\text{cl}}(s) = \det(sI - A + BK) = s^2 + c_1(k_1, k_2)s + c_0(k_1, k_2)$$
+  where $c_1(k_1, k_2) = -(a_{11} + a_{22}) + b_1 k_1 + b_2 k_2$ and $c_0(k_1, k_2) = (a_{11} - b_1 k_1)(a_{22} - b_2 k_2) - (a_{12} - b_1 k_2)(a_{21} - b_2 k_1)$.
 - **Desired characteristic polynomial** for desired poles $s = \mu_1, \mu_2$:
-  $$\alpha_d(s) = (s - \mu_1)(s - \mu_2) = s^2 + \alpha_1 s + \alpha_0$$
+  $$\alpha_d(s) = (s - \mu_1)(s - \mu_2) = s^2 - (\mu_1 + \mu_2)s + \mu_1 \mu_2 = s^2 + \alpha_1 s + \alpha_0$$
 - **Equating coefficients:**
   $$c_1(k_1, k_2) = \alpha_1, \quad c_0(k_1, k_2) = \alpha_0$$
   Solving these two linear equations yields $k_1$ and $k_2$, giving $K = \begin{bmatrix} k_1 & k_2 \end{bmatrix}$.

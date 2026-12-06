@@ -38,13 +38,16 @@
   $$N_s = \frac{120f}{P} = \frac{120 \times 60}{4} = 1800\text{ rpm}, \quad \omega_s = \frac{2\pi(1800)}{60} = 188.50\text{ rad/s}$$
   $$\omega_m = (1 - s)\omega_s = 0.95 \times 188.50 = 179.07\text{ rad/s}$$
 - **Forward & Backward Impedances:**
-  $$Z_f = \frac{j60.5 \left(\frac{2.80}{0.05} + j2.56\right)}{\frac{2.80}{0.05} + j(60.5 + 2.56)} = \frac{j60.5(56 + j2.56)}{56 + j63.06} = 28.819 + j28.048\ \Omega$$
-  $$Z_b = \frac{j60.5 \left(\frac{2.80}{1.95} + j2.56\right)}{\frac{2.80}{1.95} + j63.06} = 1.321 + j2.486\ \Omega$$
+  - Forward slip $s_f = s = 0.05 \implies \frac{R_2}{s} = \frac{2.80}{0.05} = 56\ \Omega$:
+    $$Z_f = \frac{j60.5(56 + j2.56)}{56 + j(60.5 + 2.56)} = \frac{-154.88 + j3388.00}{56 + j63.06} = \frac{3391.54\angle 92.62^\circ}{84.34\angle 48.39^\circ} = 40.21\angle 44.22^\circ = 28.819 + j28.048\ \Omega$$
+  - Backward slip $s_b = 2 - s = 1.95 \implies \frac{R_2}{2-s} = \frac{2.80}{1.95} = 1.436\ \Omega$:
+    $$Z_b = \frac{j60.5(1.436 + j2.56)}{1.436 + j63.06} = \frac{-154.88 + j86.87}{1.436 + j63.06} = \frac{177.58\angle 150.71^\circ}{63.08\angle 88.70^\circ} = 2.815\angle 62.02^\circ = 1.321 + j2.486\ \Omega$$
 - **Total Impedance & Stator Current:**
-  $$Z_{\text{eq}} = (2.00 + j2.56) + 0.5(28.819 + j28.048) + 0.5(1.321 + j2.486) = 17.070 + j17.827\ \Omega$$
-  $$|I_1| = \frac{120}{|17.070 + j17.827|} = \frac{120}{24.682} = 4.862\text{ A}$$
+  - $\frac{1}{2}Z_f = 14.410 + j14.024\ \Omega$, $\quad \frac{1}{2}Z_b = 0.661 + j1.243\ \Omega$
+  $$Z_{\text{eq}} = (2.00 + j2.56) + (14.410 + j14.024) + (0.661 + j1.243) = 17.070 + j17.827\ \Omega$$
+  $$|Z_{\text{eq}}| = \sqrt{17.070^2 + 17.827^2} = 24.682\ \Omega \implies |I_1| = \frac{120}{24.682} = 4.862\text{ A}$$
 - **Air-Gap Power:**
-  $$P_{\text{ag}} = I_1^2 \cdot \frac{1}{2}(R_f - R_b) = (4.862)^2 \times \frac{1}{2}(28.819 - 1.321) = 325.00\text{ W}$$
+  $$P_{\text{ag}} = I_1^2 \cdot \frac{1}{2}(R_f - R_b) = (4.862)^2 \times \frac{1}{2}(28.819 - 1.321) = 23.639 \times 13.749 = 325.00\text{ W}$$
 - **Results:**
   1. **(i) $P_{\text{conv}}$:** $P_{\text{conv}} = (1 - s)P_{\text{ag}} = 0.95 \times 325.00 = \mathbf{308.75\text{ W}}$
   2. **(ii) $P_{\text{out}}$:** $P_{\text{out}} = P_{\text{conv}} - P_{\text{rot}} = 308.75 - 51 = \mathbf{257.75\text{ W}}$
@@ -95,10 +98,12 @@
 - **Derivation of Forward & Backward Torques:**
   - Let $I_1$ be the stator current flowing through the series combination of $\frac{1}{2}Z_f$ and $\frac{1}{2}Z_b$, where:
     $$Z_f = R_f + jX_f = \frac{jX_m \left(\frac{R_2}{s} + jX_2\right)}{\frac{R_2}{s} + j(X_m + X_2)}, \qquad Z_b = R_b + jX_b = \frac{jX_m \left(\frac{R_2}{2-s} + jX_2\right)}{\frac{R_2}{2-s} + j(X_m + X_2)}$$
-  - **Air-gap power** delivered to the forward and backward fields:
+  - **Air-gap power** delivered to the forward and backward fields (since $j\frac{1}{2}X_m$ is purely reactive and consumes zero real power, all real power in $\frac{1}{2}Z_f$ and $\frac{1}{2}Z_b$ is dissipated in the rotor resistances):
     $$P_{\text{ag},f} = I_1^2 \left(\frac{1}{2}R_f\right) = \frac{1}{2} I_{2f}^2 \frac{R_2}{s}, \qquad P_{\text{ag},b} = I_1^2 \left(\frac{1}{2}R_b\right) = \frac{1}{2} I_{2b}^2 \frac{R_2}{2 - s}$$
-  - Since torque $T = \frac{P_{\text{ag}}}{\omega_s}$ (in $\text{N}\cdot\text{m}$):
-    $$T_f = \frac{P_{\text{ag},f}}{\omega_s} = \frac{I_1^2 R_f}{2\omega_s}, \qquad T_b = \frac{P_{\text{ag},b}}{\omega_s} = \frac{I_1^2 R_b}{2\omega_s}$$
+  - **Mechanical power & torque:** With rotor speed $\omega_m = (1 - s)\omega_s$ and $P_{\text{conv},f} = (1 - s)P_{\text{ag},f}$, the forward torque is:
+    $$T_f = \frac{P_{\text{conv},f}}{\omega_m} = \frac{(1 - s)P_{\text{ag},f}}{(1 - s)\omega_s} = \frac{P_{\text{ag},f}}{\omega_s} = \frac{I_1^2 R_f}{2\omega_s}$$
+    Similarly, for the backward field (rotating at $-\omega_s$, with $s_b = 2 - s$ so $1 - s_b = -(1 - s)$), $P_{\text{conv},b} = -(1 - s)P_{\text{ag},b}$, giving an opposing torque of magnitude:
+    $$T_b = \frac{P_{\text{ag},b}}{\omega_s} = \frac{I_1^2 R_b}{2\omega_s}$$
   - **Net developed torque:**
     $$T_{\text{net}} = T_f - T_b = \frac{I_1^2 (R_f - R_b)}{2\omega_s}\ \text{N}\cdot\text{m}$$
 
@@ -207,12 +212,16 @@
 #### 15. **(p. 70, Q.No.3 (Top Slip) — CT(1) on EEE-3107)** A $250\text{ W}$, $230\text{ V}$, $50\text{ Hz}$ capacitor start motor has the following constant for main and auxiliary windings: main winding $Z_m = (4.5+j3.7)\text{ ohm}$, auxiliary winding $Z_a = (9.5+j3.5)\text{ ohm}$. Determine the value of the starting capacitor that will place the main and auxiliary winding currents in quadrature at starting.
 
 - **Given:** $f = 50\text{ Hz}$, $Z_m = 4.5 + j3.7\ \Omega$, $Z_a = 9.5 + j3.5\ \Omega$.
-- **Quadrature Condition:** $\theta_m - \theta_a = 90^\circ$ (where $I_m$ lags $V$ by $\theta_m$ and $I_a$ leads $V$ by $|\theta_a|$):
-  $$\tan\theta_a = -\cot\theta_m = -\frac{R_m}{X_m}$$
-  $$\frac{X_a - X_C}{R_a} = -\frac{R_m}{X_m} \implies X_C = X_a + R_a \frac{R_m}{X_m}$$
+- **Quadrature Condition ($\theta_m - \theta_a = 90^\circ$):**
+  - Main winding current lags $V$ by $\theta_m$, where $\tan\theta_m = \frac{X_m}{R_m}$.
+  - With starting capacitor $C$ in series, $Z_{a,\text{tot}} = R_a + j(X_a - X_C)$, so $I_a$ has phase angle $\theta_a$ with $\tan\theta_a = \frac{X_a - X_C}{R_a}$.
+  - For $I_a$ to lead $I_m$ by $90^\circ$ ($\theta_a = \theta_m - 90^\circ$):
+    $$\tan\theta_a = \tan(\theta_m - 90^\circ) = -\cot\theta_m = -\frac{R_m}{X_m}$$
+  - Equating the two expressions for $\tan\theta_a$:
+    $$\frac{X_a - X_C}{R_a} = -\frac{R_m}{X_m} \implies X_C - X_a = R_a \frac{R_m}{X_m} \implies X_C = X_a + R_a \frac{R_m}{X_m}$$
 - **Calculation:**
   $$X_C = 3.5 + 9.5 \times \frac{4.5}{3.7} = 3.5 + 11.554 = 15.054\ \Omega$$
-  $$C = \frac{1}{2\pi f X_C} = \frac{1}{2\pi (50)(15.054)} = \mathbf{211.44\ \mu\text{F}}$$
+  $$C = \frac{1}{2\pi f X_C} = \frac{1}{2\pi (50)(15.054)} = \frac{1}{4729.37} = 2.1144 \times 10^{-4}\text{ F} = \mathbf{211.44\ \mu\text{F}}$$
 
 #### 16. **(p. 71, Q.No.2 (Block 3) — CT(2) on EEE-3107)** How the directional rotation of a capacitor start and run motor can be reversed? Show the corresponding connection diagram.
 
@@ -243,15 +252,18 @@ $r_1 = 2.10\ \Omega$, $x_1 = 3.00\ \Omega$, $r_2 = 4.00\ \Omega$, $x_2 = 3.00\ \
 - **Synchronous & Rotor Speeds:**
   $$N_s = \frac{120 \times 50}{4} = 1500\text{ rpm}, \quad \omega_s = \frac{2\pi(1500)}{60} = 157.08\text{ rad/s}, \quad \omega_m = 0.95 \times 157.08 = 149.23\text{ rad/s}$$
 - **Forward & Backward Impedances:**
-  $$Z_f = \frac{j70\left(\frac{4.00}{0.05} + j3.00\right)}{80 + j73} = 33.421 + j39.503\ \Omega$$
-  $$Z_b = \frac{j70\left(\frac{4.00}{1.95} + j3.00\right)}{2.051 + j73} = 1.885 + j2.930\ \Omega$$
+  - $\frac{r_2}{s} = \frac{4.00}{0.05} = 80\ \Omega$, $\quad \frac{r_2}{2-s} = \frac{4.00}{1.95} = 2.051\ \Omega$:
+    $$Z_f = \frac{j70(80 + j3.00)}{80 + j(70 + 3.00)} = \frac{-210 + j5600}{80 + j73} = \frac{5603.94\angle 92.15^\circ}{108.30\angle 42.38^\circ} = 51.74\angle 49.77^\circ = 33.421 + j39.503\ \Omega$$
+    $$Z_b = \frac{j70(2.051 + j3.00)}{2.051 + j73} = \frac{-210 + j143.59}{2.051 + j73} = \frac{254.40\angle 145.64^\circ}{73.03\angle 88.39^\circ} = 3.484\angle 57.25^\circ = 1.885 + j2.930\ \Omega$$
 - **Total Impedance, Stator Current & Power Factor:**
-  $$Z_{\text{eq}} = (2.10 + j3.00) + 0.5(33.421 + j39.503) + 0.5(1.885 + j2.930) = 19.753 + j24.216\ \Omega = 31.251\angle 50.80^\circ\ \Omega$$
+  - $\frac{1}{2}Z_f = 16.711 + j19.751\ \Omega$, $\quad \frac{1}{2}Z_b = 0.942 + j1.465\ \Omega$
+  $$Z_{\text{eq}} = (2.10 + j3.00) + (16.711 + j19.751) + (0.942 + j1.465) = 19.753 + j24.216\ \Omega$$
+  $$|Z_{\text{eq}}| = \sqrt{19.753^2 + 24.216^2} = 31.251\ \Omega, \quad \phi = \tan^{-1}\!\left(\frac{24.216}{19.753}\right) = 50.80^\circ \implies Z_{\text{eq}} = 31.251\angle 50.80^\circ\ \Omega$$
   - **Stator Current:** $I_1 = \frac{230}{31.251} = \mathbf{7.36\text{ A}}$
   - **Power Factor:** $\cos(50.80^\circ) = \mathbf{0.632\text{ (lagging)}}$
 - **Power, Torque & Efficiency:**
-  - **Input Power:** $P_{\text{in}} = V I_1 \cos\phi = 230 \times 7.36 \times 0.6321 = 1070.0\text{ W}$
-  - **Air-Gap Power:** $P_{\text{ag}} = (7.36)^2 \times \frac{1}{2}(33.421 - 1.885) = 854.1\text{ W}$
+  - **Input Power:** $P_{\text{in}} = V I_1 \cos\phi = 230 \times 7.360 \times 0.6321 = 1070.0\text{ W}$
+  - **Air-Gap Power:** $P_{\text{ag}} = (7.360)^2 \times \frac{1}{2}(33.421 - 1.885) = 54.166 \times 15.768 = 854.1\text{ W}$
   - **Converted Power:** $P_{\text{conv}} = (1 - 0.05) \times 854.1 = 811.4\text{ W}$
   - **Output Power:** $P_{\text{out}} = P_{\text{conv}} - P_{\text{core}} - P_{\text{fw}} = 811.4 - 48 - 20 = \mathbf{743.4\text{ W}}$
   - **Shaft Torque:** $T_{\text{sh}} = \frac{P_{\text{out}}}{\omega_m} = \frac{743.4}{149.23} = \mathbf{4.98\text{ N}\cdot\text{m}}$
@@ -273,9 +285,9 @@ $r_1 = 2.10\ \Omega$, $x_1 = 3.00\ \Omega$, $r_2 = 4.00\ \Omega$, $x_2 = 3.00\ \
 #### 20. **(p. 56, Q.5 (b) — 5th Semester Exam 2006 (EEE 321C, 03 Series))** A $250\text{ watt}$, $150\text{ V}$, $50\text{ Hz}$ capacitor start motor has main and auxiliary winding impedances are $4.5+j2.0\ \Omega$ and $6.5+j3.1\ \Omega$ respectively. Find the value of the starting capacitance that will place the main and auxiliary winding currents in quadrature at starting.
 
 - **Given:** $f = 50\text{ Hz}$, $Z_m = 4.5 + j2.0\ \Omega$, $Z_a = 6.5 + j3.1\ \Omega$.
-- **Quadrature Condition:**
-  $$X_C = X_a + R_a \frac{R_m}{X_m} = 3.1 + 6.5 \times \frac{4.5}{2.0} = 3.1 + 14.625 = 17.725\ \Omega$$
-  $$C = \frac{1}{2\pi f X_C} = \frac{1}{2\pi (50)(17.725)} = \mathbf{179.58\ \mu\text{F}}$$
+- **Quadrature Condition** *(derived in Q.15)*: $\frac{X_a - X_C}{R_a} = -\frac{R_m}{X_m} \implies X_C = X_a + R_a \frac{R_m}{X_m}$
+  $$X_C = 3.1 + 6.5 \times \frac{4.5}{2.0} = 3.1 + 14.625 = 17.725\ \Omega$$
+  $$C = \frac{1}{2\pi f X_C} = \frac{1}{2\pi (50)(17.725)} = \frac{1}{5568.47} = 1.7958 \times 10^{-4}\text{ F} = \mathbf{179.58\ \mu\text{F}}$$
 
 #### 21. **(p. 56, Q.5 (c) — 5th Semester Exam 2006 (EEE 321C, 03 Series))** Compare single phase induction motor with a polyphase induction motor having the same size and speed.
 
@@ -323,9 +335,9 @@ Main winding: $Z_m = 8 + j6.8\ \text{ohm}$, Auxiliary winding: $Z_a = 17 + j6.0\
 Find the value of the starting capacitance that will place the main and auxiliary currents in quadrature at starting.
 
 - **Given:** $f = 50\text{ Hz}$, $Z_m = 8 + j6.8\ \Omega$, $Z_a = 17 + j6.0\ \Omega$.
-- **Quadrature Condition:**
-  $$X_C = X_a + R_a \frac{R_m}{X_m} = 6.0 + 17 \times \frac{8}{6.8} = 6.0 + 20.0 = 26.0\ \Omega$$
-  $$C = \frac{1}{2\pi f X_C} = \frac{1}{2\pi (50)(26.0)} = \mathbf{122.43\ \mu\text{F}}$$
+- **Quadrature Condition** *(derived in Q.15)*: $\frac{X_a - X_C}{R_a} = -\frac{R_m}{X_m} \implies X_C = X_a + R_a \frac{R_m}{X_m}$
+  $$X_C = 6.0 + 17 \times \frac{8}{6.8} = 6.0 + 20.0 = 26.0\ \Omega$$
+  $$C = \frac{1}{2\pi f X_C} = \frac{1}{2\pi (50)(26.0)} = \frac{1}{8168.14} = 1.2243 \times 10^{-4}\text{ F} = \mathbf{122.43\ \mu\text{F}}$$
 
 #### 26. **(p. 59, Q.6 (a) — 5th Semester Exam 2004 (EEE 321C))** Explain why a single phase induction motor will not self start but will continue to run if started by an auxiliary means.
 

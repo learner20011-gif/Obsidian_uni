@@ -74,9 +74,11 @@
   - Low permittivity ($\varepsilon_r$) and low dielectric loss ($\tan\delta$).
   - Non-hygroscopic (moisture-proof), chemically inert, non-inflammable, and mechanically flexible/strong.
 - **Proof of $\frac{g_{\max}}{g_{\min}} = \frac{D}{d}$:**
-  - For a single-core cable of conductor diameter $d$ ($r = d/2$) and inner sheath diameter $D$ ($R = D/2$), the electric field (dielectric stress) at radius $x$ ($r \le x \le R$) is:
-    $$g_x = \frac{q}{2\pi \varepsilon_0 \varepsilon_r x} = \frac{V}{x \ln(D/d)}$$
-  - Since $g_x \propto \frac{1}{x}$:
+  - For a single-core cable of conductor diameter $d$ ($r = d/2$) and inner sheath diameter $D$ ($R = D/2$) carrying charge $q$ per unit length, Gauss's law gives the electric field at radius $x$ ($r \le x \le R$):
+    $$g_x = \frac{q}{2\pi \varepsilon_0 \varepsilon_r x}$$
+  - Integrating $g_x$ from $r$ to $R$ gives the potential difference $V$:
+    $$V = \int_r^R \frac{q}{2\pi \varepsilon_0 \varepsilon_r x}\,dx = \frac{q}{2\pi \varepsilon_0 \varepsilon_r}\ln\left(\frac{R}{r}\right) = \frac{q}{2\pi \varepsilon_0 \varepsilon_r}\ln\left(\frac{D}{d}\right) \implies \frac{q}{2\pi \varepsilon_0 \varepsilon_r} = \frac{V}{\ln(D/d)}$$
+  - Substituting back into $g_x$: $g_x = \frac{V}{x \ln(D/d)}$. Since $g_x \propto \frac{1}{x}$:
     - Maximum stress occurs at the **conductor surface** ($x = r = d/2$): $g_{\max} = \frac{2V}{d \ln(D/d)}$.
     - Minimum stress occurs at the **sheath inner surface** ($x = R = D/2$): $g_{\min} = \frac{2V}{D \ln(D/d)}$.
   - Dividing the two:
@@ -156,14 +158,17 @@
 - **Why Grading is Necessary:** In an ungraded cable, stress is highest at the core and lowest at the sheath ($g_{\max}/g_{\min} = D/d$). To avoid breakdown near the core, thick insulation is wasted at the outer layers. Grading equalizes stress, reducing insulation thickness and cable size.
 - **Given:** $V_{\text{ph}} = \frac{66}{\sqrt{3}} = 38.105\text{ kV}$ (rms), $d = 2\text{ cm}$, $D = 5.3\text{ cm}$, $n = 3$ layers.
 - **(i) Positions of Intersheaths:**
-  $$\alpha = \left(\frac{D}{d}\right)^{1/3} = \left(\frac{5.3}{2}\right)^{1/3} = 1.3838$$
+  - For equal $g_{\max}$ and equal $g_{\min}$ in all 3 layers, the diameter ratios must be equal: $\frac{d_1}{d} = \frac{d_2}{d_1} = \frac{D}{d_2} = \alpha$, so $\alpha^3 = \frac{D}{d}$.
+  $$\alpha = \left(\frac{D}{d}\right)^{1/3} = \left(\frac{5.3}{2}\right)^{1/3} = (2.65)^{1/3} = 1.3838$$
   $$d_1 = \alpha d = 1.3838 \times 2 = \mathbf{2.768\text{ cm}}, \qquad d_2 = \alpha d_1 = 1.3838 \times 2.768 = \mathbf{3.830\text{ cm}}$$
 - **(ii) Voltage on the Intersheaths:**
-  - Since $g_{\max}$ is equal in all 3 layers: $V_1' = \frac{V_{\text{ph}}}{1 + \alpha + \alpha^2} = \frac{38.105}{1 + 1.3838 + 1.9149} = 8.864\text{ kV}$.
+  - Let $V_1', V_2', V_3'$ be the voltages across the 3 layers. Equal $g_{\max} = \frac{V_1'}{r\ln\alpha} = \frac{V_2'}{r_1\ln\alpha} = \frac{V_3'}{r_2\ln\alpha}$ gives $V_2' = \alpha V_1'$ and $V_3' = \alpha^2 V_1'$.
+  - Since $V_{\text{ph}} = V_1' + V_2' + V_3' = V_1'(1 + \alpha + \alpha^2)$:
+    $$V_1' = \frac{38.105}{1 + 1.3838 + (1.3838)^2} = \frac{38.105}{4.2987} = 8.864\text{ kV}$$
   - $V_1 = V_{\text{ph}} - V_1' = 38.105 - 8.864 = \mathbf{29.24\text{ kV}}$ (rms) *(or $41.35\text{ kV}$ peak)*.
-  - $V_2 = V_1 - \alpha V_1' = 29.24 - 1.3838(8.864) = \mathbf{16.97\text{ kV}}$ (rms) *(or $24.01\text{ kV}$ peak)*.
+  - $V_2 = V_1 - \alpha V_1' = 29.241 - 1.3838(8.864) = 29.241 - 12.266 = \mathbf{16.97\text{ kV}}$ (rms) *(or $24.01\text{ kV}$ peak)*.
 - **(iii) Maximum & Minimum Stress:**
-  $$g_{\max} = \frac{V_1'}{r \ln\alpha} = \frac{8.864}{1 \times \ln(1.3838)} = \mathbf{27.29\text{ kV/cm}}\text{ (rms)} \quad (\text{or } 38.59\text{ kV/cm peak})$$
+  $$g_{\max} = \frac{V_1'}{r \ln\alpha} = \frac{8.864}{1 \times \ln(1.3838)} = \frac{8.864}{0.3248} = \mathbf{27.29\text{ kV/cm}}\text{ (rms)} \quad (\text{or } 38.59\text{ kV/cm peak})$$
   $$g_{\min} = \frac{g_{\max}}{\alpha} = \frac{27.29}{1.3838} = \mathbf{19.72\text{ kV/cm}}\text{ (rms)} \quad (\text{or } 27.89\text{ kV/cm peak})$$
 
 #### 14. **(p. 19, Q.6 b) — Odd Semester Exam 2021 (EEE 4141))** "The most economical conductor diameter is, $d = D/2.718$" –Show the justification of this statement and explain the ways of achieving this without excessive copper usage. *(Exact duplicate also on: p. 14, Q.6 b) (Topic-Wise PYQ, Series 17))*
@@ -179,10 +184,10 @@
 
 - **Capacitance Grading:** → *See Q.12 above.*
 - **Note on Given Data:** Using $A = 0.063\text{ m}^2$ directly gives $d = \sqrt{4A/\pi} = 0.283\text{ m} > D = 0.24\text{ m}$ (physically impossible; likely a paper typo for $A = 0.0063\text{ m}^2 = 63\text{ cm}^2$, or $0.63\text{ cm}^2$). Solving with $A = 0.0063\text{ m}^2$:
-  - $r = \sqrt{0.0063/\pi} = 0.04478\text{ m} \implies d = 0.08956\text{ m}$, $R = D/2 = 0.12\text{ m}$.
+  - $r = \sqrt{\frac{A}{\pi}} = \sqrt{\frac{0.0063}{\pi}} = 0.04478\text{ m} \implies d = 2r = 0.08956\text{ m}$, $R = \frac{D}{2} = 0.12\text{ m}$, and $\ln(D/d) = \ln(0.24/0.08956) = 0.9857$.
   - $V = 11\text{ kV}$ (or $11/\sqrt{3} = 6.351\text{ kV}$ if 3-phase; using $V = 11\text{ kV}$ single-core):
-    - **(i)** $g_{\max} = \frac{V}{r \ln(D/d)} = \frac{11}{0.04478 \times \ln(0.24/0.08956)} = \mathbf{249.1\text{ kV/m}}$ ($2.49\text{ kV/cm}$); $g_{\min} = g_{\max}\frac{d}{D} = \mathbf{93.0\text{ kV/m}}$.
-    - **(ii)** $C/l = \frac{2\pi \varepsilon_0 \varepsilon_r}{\ln(D/d)} = \frac{2\pi \times 8.854\times 10^{-12} \times 3.5}{\ln(0.24/0.08956)} = \mathbf{1.976 \times 10^{-10}\text{ F/m}}$ ($0.198\text{ nF/m}$).
+    - **(i)** $g_{\max} = \frac{V}{r \ln(D/d)} = \frac{11}{0.04478 \times 0.9857} = \mathbf{249.2\text{ kV/m}}$ ($2.49\text{ kV/cm}$); $g_{\min} = g_{\max}\frac{d}{D} = 249.2 \times \frac{0.08956}{0.24} = \mathbf{93.0\text{ kV/m}}$.
+    - **(ii)** $C/l = \frac{2\pi \varepsilon_0 \varepsilon_r}{\ln(D/d)} = \frac{2\pi \times 8.854\times 10^{-12} \times 3.5}{0.9857} = \mathbf{1.975 \times 10^{-10}\text{ F/m}}$ ($0.198\text{ nF/m}$).
 
 #### 16. **(p. 22, Q.7 (b) — Odd Semester Exam 2020 (EEE-4141))** Prove that dielectric stress is maximum at the conductor surface of the underground cable. *(Exact duplicate also on: p. 15, (b) (Topic-Wise PYQ, Series 16))*
 
@@ -200,10 +205,11 @@
 - **Given:** $V_{\text{ph}} = \frac{66}{\sqrt{3}} = 38.105\text{ kV}$ (rms), $d = 2\text{ cm}$, $d_1 = 3.1\text{ cm}$, $d_2 = 4.2\text{ cm}$, $D = 5.3\text{ cm}$.
 - **Equal Maximum Stress Condition:**
   $$g_{\max} = \frac{V_{\text{ph}} - V_1}{r \ln(d_1/d)} = \frac{V_1 - V_2}{r_1 \ln(d_2/d_1)} = \frac{V_2}{r_2 \ln(D/d_2)}$$
-  - $k_1 = 1.0 \ln(3.1/2.0) = 0.4383\text{ cm}$
-  - $k_2 = 1.55 \ln(4.2/3.1) = 0.4707\text{ cm}$
-  - $k_3 = 2.1 \ln(5.3/4.2) = 0.4885\text{ cm}$
-  - $g_{\max} = \frac{38.105}{0.4383 + 0.4707 + 0.4885} = 27.27\text{ kV/cm}$ (rms)
+  - $k_1 = r\ln(d_1/d) = 1.0 \ln(3.1/2.0) = 0.4383\text{ cm}$
+  - $k_2 = r_1\ln(d_2/d_1) = 1.55 \ln(4.2/3.1) = 0.4707\text{ cm}$
+  - $k_3 = r_2\ln(D/d_2) = 2.1 \ln(5.3/4.2) = 0.4885\text{ cm}$
+  - Summing layer voltages: $V_{\text{ph}} = (V_{\text{ph}} - V_1) + (V_1 - V_2) + V_2 = g_{\max}(k_1 + k_2 + k_3)$:
+    $$g_{\max} = \frac{38.105}{0.4383 + 0.4707 + 0.4885} = \frac{38.105}{1.3975} = 27.27\text{ kV/cm (rms)}$$
 - **Voltages on Intersheaths:**
   - $V_2 = g_{\max} k_3 = 27.27 \times 0.4885 = \mathbf{13.32\text{ kV}}$ (rms) *(or $18.84\text{ kV}$ peak)*
   - $V_1 = g_{\max} (k_2 + k_3) = 27.27 \times (0.4707 + 0.4885) = \mathbf{26.16\text{ kV}}$ (rms) *(or $36.99\text{ kV}$ peak)*
@@ -215,11 +221,12 @@
 #### 20. **(p. 25, Q.3 (c) — Odd Semester Exam 2018 (EEE 4141))** A single core lead sheathed cable is graded by using three dielectrics of relative permittivity 5, 4, and 3 respectively. The conductor diameter is $2\text{ cm}$ and overall diameter is $8\text{ cm}$. If the three dielectrics are worked at the same maximum stress of $40\text{ KV/cm}$, find the safe working voltage of the cable.
 
 - **Given:** $\varepsilon_1 = 5$, $\varepsilon_2 = 4$, $\varepsilon_3 = 3$, $r = 1\text{ cm}$, $R = 4\text{ cm}$, $g_{\max} = 40\text{ kV/cm}$ (peak).
-- **Radii of Layers (for equal $g_{\max}$):** $\varepsilon_1 r = \varepsilon_2 r_1 = \varepsilon_3 r_2$
+- **Radii of Layers (for equal $g_{\max}$):** Since $g_{\max} = \frac{q}{2\pi\varepsilon_0 \varepsilon_1 r} = \frac{q}{2\pi\varepsilon_0 \varepsilon_2 r_1} = \frac{q}{2\pi\varepsilon_0 \varepsilon_3 r_2}$, we have $\varepsilon_1 r = \varepsilon_2 r_1 = \varepsilon_3 r_2$:
   $$r_1 = \frac{5 \times 1}{4} = 1.25\text{ cm}, \qquad r_2 = \frac{5 \times 1}{3} = 1.667\text{ cm}$$
 - **Safe Working Voltage:**
   $$V_{\text{peak}} = g_{\max}\left[r\ln\left(\frac{r_1}{r}\right) + r_1\ln\left(\frac{r_2}{r_1}\right) + r_2\ln\left(\frac{R}{r_2}\right)\right]$$
-  $$V_{\text{peak}} = 40\left[1\ln(1.25) + 1.25\ln\left(\frac{1.667}{1.25}\right) + 1.667\ln\left(\frac{4}{1.667}\right)\right] = 40(0.2231 + 0.3596 + 1.4591) = \mathbf{81.67\text{ kV}}\text{ (peak)}$$
+  $$V_{\text{peak}} = 40\left[1\ln(1.25) + 1.25\ln\left(\frac{1.667}{1.25}\right) + 1.667\ln\left(\frac{4}{1.667}\right)\right] = 40\left[0.2231 + 1.25(0.2877) + 1.667(0.8755)\right]$$
+  $$V_{\text{peak}} = 40(0.2231 + 0.3596 + 1.4591) = 40(2.0418) = \mathbf{81.67\text{ kV}}\text{ (peak)}$$
   $$V_{\text{rms}} = \frac{81.67}{\sqrt{2}} = \mathbf{57.75\text{ kV}}\text{ (rms)}$$
 
 #### 21. **(p. 29, Q.3 (a) — 7th Semester Exam 2016 (EEE 4141))** What do you mean by grading of underground cable? What are the demerits of ungraded cable? How it can be overcome?
@@ -237,14 +244,14 @@
 #### 23. **(p. 29, Q.3 (c) — 7th Semester Exam 2016 (EEE 4141))** A single core lead sheathed cable has a conductor diameter of $3\text{ cm}$, the diameter of cable being $9\text{ cm}$. The cable is graded by using dielectrics of relative permittivity 5 and 4, respectively with corresponding safe working stresses of $30\text{ kV/cm}$ and $20\text{ kV/cm}$. Calculate the radial thickness of each insulation and the safe working voltage of the cable.
 
 - **Given:** $r = 1.5\text{ cm}$, $R = 4.5\text{ cm}$, $\varepsilon_1 = 5$, $g_{1\max} = 30\text{ kV/cm}$, $\varepsilon_2 = 4$, $g_{2\max} = 20\text{ kV/cm}$.
-- **Interface Radius $r_1$:** Since $\varepsilon_1 r g_{1\max} = \varepsilon_2 r_1 g_{2\max}$:
+- **Interface Radius $r_1$:** Since the same core charge $q = 2\pi\varepsilon_0 \varepsilon_1 r g_{1\max} = 2\pi\varepsilon_0 \varepsilon_2 r_1 g_{2\max}$ passes through both layers, $\varepsilon_1 r g_{1\max} = \varepsilon_2 r_1 g_{2\max}$:
   $$5 \times 1.5 \times 30 = 4 \times r_1 \times 20 \implies r_1 = \frac{225}{80} = 2.8125\text{ cm}$$
 - **Radial Thicknesses:**
   - Inner dielectric: $t_1 = r_1 - r = 2.8125 - 1.5 = \mathbf{1.3125\text{ cm}}$
   - Outer dielectric: $t_2 = R - r_1 = 4.5 - 2.8125 = \mathbf{1.6875\text{ cm}}$
 - **Safe Working Voltage:**
   $$V_{\text{peak}} = g_{1\max} r \ln\left(\frac{r_1}{r}\right) + g_{2\max} r_1 \ln\left(\frac{R}{r_1}\right) = 30(1.5)\ln\left(\frac{2.8125}{1.5}\right) + 20(2.8125)\ln\left(\frac{4.5}{2.8125}\right)$$
-  $$V_{\text{peak}} = 28.288 + 26.438 = \mathbf{54.73\text{ kV}}\text{ (peak)} \implies V_{\text{rms}} = \frac{54.73}{\sqrt{2}} = \mathbf{38.70\text{ kV}}\text{ (rms)}$$
+  $$V_{\text{peak}} = 45(0.6286) + 56.25(0.4700) = 28.288 + 26.438 = \mathbf{54.73\text{ kV}}\text{ (peak)} \implies V_{\text{rms}} = \frac{54.73}{\sqrt{2}} = \mathbf{38.70\text{ kV}}\text{ (rms)}$$
 
 #### 24. **(p. 29, Q.4 (d) — 7th Semester Exam 2016 (EEE 4141))** Show that the insulation resistance of a cable is inversely proportional to its length.
 
@@ -259,8 +266,9 @@
 - **Given:** $V_{\text{ph}} = \frac{66}{\sqrt{3}} = 38.105\text{ kV}$ (rms), $d = 2\text{ cm}$, $D = 5\text{ cm}$, $n = 3$.
 - **(i) Positions:** $\alpha = (5/2)^{1/3} = 1.3572$.
   $$d_1 = 2 \times 1.3572 = \mathbf{2.714\text{ cm}}, \qquad d_2 = 2 \times (1.3572)^2 = \mathbf{3.684\text{ cm}}$$
-- **(ii) Stresses:** $V_1' = \frac{38.105}{1 + 1.3572 + 1.3572^2} = 9.074\text{ kV}$.
-  $$g_{\max} = \frac{9.074}{1 \times \ln(1.3572)} = \mathbf{29.71\text{ kV/cm}}\text{ (rms)}, \qquad g_{\min} = \frac{29.71}{1.3572} = \mathbf{21.89\text{ kV/cm}}\text{ (rms)}$$
+- **(ii) Stresses:**
+  $$V_1' = \frac{38.105}{1 + 1.3572 + (1.3572)^2} = \frac{38.105}{1 + 1.3572 + 1.8420} = \frac{38.105}{4.1992} = 9.074\text{ kV}$$
+  $$g_{\max} = \frac{V_1'}{r \ln\alpha} = \frac{9.074}{1 \times \ln(1.3572)} = \frac{9.074}{0.3054} = \mathbf{29.71\text{ kV/cm}}\text{ (rms)}, \qquad g_{\min} = \frac{g_{\max}}{\alpha} = \frac{29.71}{1.3572} = \mathbf{21.89\text{ kV/cm}}\text{ (rms)}$$
 
 #### 26. **(p. 32, Q.1 (part 2) — Class Test: 02, EEE 3111 (Bsec))** Show that, the most economical conductor diameter for an underground cable is, $d=D/2.718$, where the symbols have their usual meanings.
 
@@ -269,8 +277,9 @@
 #### 27. **(p. 32, Q.2 — Class Test: 02, EEE 3111 (Bsec))** A $66\text{ KV}$ single-core lead sheathed cable is graded by using two dielectrics of relative permittivity 5 and 3 respectively, thickness of each being $1\text{ cm}$. The core diameter is $2\text{ cm}$. Determine the maximum stress in the two dielectrics.
 
 - **Given:** $r = 1\text{ cm}$, $r_1 = 1 + 1 = 2\text{ cm}$, $R = 2 + 1 = 3\text{ cm}$, $\varepsilon_1 = 5$, $\varepsilon_2 = 3$.
-- **Formula:** $V = g_{1\max} r \left[\ln\left(\frac{r_1}{r}\right) + \frac{\varepsilon_1}{\varepsilon_2}\ln\left(\frac{R}{r_1}\right)\right]$ and $g_{2\max} = \frac{\varepsilon_1 r}{\varepsilon_2 r_1} g_{1\max}$.
-  - Denominator: $1 \times \left[\ln(2) + \frac{5}{3}\ln(1.5)\right] = 0.6931 + 0.6758 = 1.3689\text{ cm}$.
+- **Formula:** Since $\varepsilon_1 r g_{1\max} = \varepsilon_2 r_1 g_{2\max} \implies g_{2\max} = \frac{\varepsilon_1 r}{\varepsilon_2 r_1} g_{1\max}$. Substituting into $V = g_{1\max} r \ln(r_1/r) + g_{2\max} r_1 \ln(R/r_1)$:
+  $$V = g_{1\max} r \left[\ln\left(\frac{r_1}{r}\right) + \frac{\varepsilon_1}{\varepsilon_2}\ln\left(\frac{R}{r_1}\right)\right]$$
+  - Bracket term: $1 \times \left[\ln(2) + \frac{5}{3}\ln(1.5)\right] = 0.6931 + 1.6667(0.4055) = 0.6931 + 0.6758 = 1.3689\text{ cm}$.
 - **If $V = 66\text{ kV}$ (rms) applied to cable:**
   $$g_{1\max} = \frac{66}{1.3689} = \mathbf{48.21\text{ kV/cm}}, \qquad g_{2\max} = \frac{5 \times 1}{3 \times 2} \times 48.21 = \mathbf{40.18\text{ kV/cm}}$$
   *(Note: If $66\text{ kV}$ is 3-phase line voltage, $V_{\text{ph}} = 38.11\text{ kV}$, giving $g_{1\max} = 27.84\text{ kV/cm}$ and $g_{2\max} = 23.20\text{ kV/cm}$.)*
@@ -285,7 +294,7 @@
 >   - Effective star capacitance per phase: $\mathbf{C_N = C_e + 3C_c}$.
 >   - 3 cores bunched to sheath: $C_a = 3C_e \implies C_e = C_a/3$.
 >   - 1 core vs. other 2 + sheath: $C_b = C_e + 2C_c$.
->   - 2 cores joined vs. 3rd core (sheath free): $C_2 = \frac{3}{2}(C_e + 3C_c)$? No: $\frac{C_e}{2} + 2C_c$? Actually $2C_c + \frac{2C_e \cdot C_e}{3C_e} = 2C_c + \frac{2}{3}C_e = \frac{2}{3}C_N$.
+>   - 2 cores joined vs. 3rd core (sheath free): $C_2 = 2C_c + \frac{2}{3}C_e = \frac{2}{3}C_N$.
 >   - 2 cores (sheath & 3rd core free): $C_1 = \frac{1}{2}C_N = \frac{1}{2}(C_e + 3C_c)$.
 > - **Charging Current:** $I_C = 2\pi f C_N V_{\text{ph}}$.
 > - **Dielectric Loss:** $P_d = \omega C V^2 \tan\delta$ (proportional to $V^2$).
@@ -333,12 +342,12 @@
 #### 31. **(p. 18, Q.6 (c) — Odd Semester Exam 2023 (20 Series))** Find the core-core capacitance and core-earth capacitance for the given conditions, (i) The capacitance between two cores or lines is measured with the third core free-on connected to the sheath. (ii) Two conductor cores are joined and capacitance measured between them & remaining conductor. *(Exact duplicate also on: p. 14, Q.6 (c) (Topic-Wise PYQ, Series 20))*
 
 - **(i) Between two cores (1 & 2) with 3rd core and sheath free (or 3rd connected to sheath):**
-  - **If 3rd core and sheath are both free:** By symmetry, the delta of $C_c$ and star of $C_e$ give:
-    $$C_1 = \frac{1}{2}(C_e + 3C_c) = \frac{C_N}{2}$$
+  - **If 3rd core and sheath are both free:** Between 1 and 2, there is direct $C_c$, plus two $C_c$'s in series via core 3 ($\frac{C_c}{2}$), plus two $C_e$'s in series via sheath ($\frac{C_e}{2}$):
+    $$C_1 = C_c + \frac{C_c}{2} + \frac{C_e}{2} = \frac{1}{2}(C_e + 3C_c) = \frac{C_N}{2}$$
   - **If 3rd core is connected to sheath:** Between 1 and 2, $C_c$ is in parallel with $(C_c+C_e)$ in series with $(C_c+C_e)$, giving $C_1 = C_c + \frac{C_c + C_e}{2} = \frac{3C_c + C_e}{2} = \frac{C_N}{2}$. *(Same result!)*
 - **(ii) Two cores (1 & 2) joined together, measured against 3rd core (3) with sheath free:**
-  - Between $(1,2)$ and $3$: two $C_c$'s are in parallel ($2C_c$), and $2C_e$ is in series with $C_e$ ($\frac{2C_e \cdot C_e}{2C_e + C_e} = \frac{2}{3}C_e$).
-    $$C_2 = 2C_c + \frac{2}{3}C_e = \frac{2}{3}(C_e + 3C_c)$$
+  - Between $(1,2)$ and $3$: two $C_c$'s are in parallel ($2C_c$), and $2C_e$ (from cores 1 & 2 to sheath) is in series with $C_e$ (from sheath to core 3), giving $\frac{2C_e \cdot C_e}{2C_e + C_e} = \frac{2}{3}C_e$.
+    $$C_2 = 2C_c + \frac{2}{3}C_e = \frac{2}{3}(3C_c + C_e) = \frac{2}{3}C_N$$
 - *(Note: Since both $C_1 = \frac{1}{2}(C_e + 3C_c)$ and $C_2 = \frac{2}{3}(C_e + 3C_c)$ depend only on $C_N = C_e + 3C_c$, they determine $C_N$ directly, whereas separating $C_e$ and $C_c$ requires an earth/sheath test like $C_a = 3C_e$.)*
 
 #### 32. **(p. 23, Q.3 (b) — Odd Semester Exam 2019 (EEE 4141))** Prove that capacitance of a single-core cable of $l$ meter is $C = \frac{\varepsilon_r l}{41.4 \log_{10} D/d} \times 10^{-9}\text{ F}$ where the symbols have their usual meanings. *(Exact duplicate also on: p. 15, (b) [Q.3] (Topic-Wise PYQ, Series 15))*
@@ -382,4 +391,6 @@
   $$C_b = C_e + 2C_c$$
 - **(ii) Two cores joined, measured against 3rd core (sheath free):**
   $$C_2 = 2C_c + \frac{2}{3}C_e = \frac{2}{3}(C_e + 3C_c) = \frac{2}{3}C_N$$
-- From $C_b$ and $C_2$: $C_e = 3(C_b - C_2)$? Let's check: $C_b - C_2 = C_e - \frac{2}{3}C_e = \frac{1}{3}C_e \implies \mathbf{C_e = 3(C_b - C_2)}$, and $\mathbf{C_c = \frac{C_b - C_e}{2}}$.
+- Subtracting $C_2$ from $C_b$ to eliminate $C_c$:
+  $$C_b - C_2 = (C_e + 2C_c) - \left(2C_c + \frac{2}{3}C_e\right) = \frac{1}{3}C_e \implies \mathbf{C_e = 3(C_b - C_2)}$$
+  Substituting $C_e$ back into $C_b = C_e + 2C_c$ gives $\mathbf{C_c = \frac{C_b - C_e}{2}}$.

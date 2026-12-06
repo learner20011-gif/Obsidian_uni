@@ -157,11 +157,13 @@ def sim_two_stage(vf=10, Rf=2, Lf=1, Kf=50, Ra=0.5, La=0.2, RL=10, LL=0.5, h=0.0
 
 #### 9. **(p. 57, (b) — 2001 Regular Exam (EEE-251C))** A $220$-V, separately excited dc motor has the following data: $r_a = 0.2\ \Omega$, $L_a = 0.009\text{ H}$, $r_f = 110\ \Omega$. Motor constant $K_m = M_d I_f = 2\text{ N.m/armature amp}$. Friction and windage constant $= 0$. Load torque $T_L = 0$ and the motor is at rest. With constant field current the armature voltage is suddenly applied to the armature. Using numerical techniques, find $\omega_r(t)$ and hence find the steady state value $(\omega)_{ss}$.
 
-- **State Equations** (assuming a standard rotor inertia $J$, e.g., $J = 0.05\text{ kg}\cdot\text{m}^2$, since $J$ is not stated):
-  $$\frac{di_a}{dt} = \frac{220 - 0.2i_a - 2\omega_r}{0.009}, \qquad \frac{d\omega_r}{dt} = \frac{2i_a}{J}$$
+- **State Equations** (assuming a standard rotor inertia $J = 0.05\text{ kg}\cdot\text{m}^2$, since $J$ is not stated):
+  $$\frac{di_a}{dt} = \frac{220 - 0.2i_a - 2\omega_r}{0.009}, \qquad \frac{d\omega_r}{dt} = \frac{2i_a}{J} = 40i_a$$
   with $i_a(0) = 0$, $\omega_r(0) = 0$.
-- **Steady-State Speed ($\frac{d\omega_r}{dt} = 0 \implies i_a = 0$ since $T_L = 0, D = 0$):**
-  $$V_a = K_m \omega_{\text{ss}} \implies \omega_{\text{ss}} = \frac{220}{2} = \mathbf{110\text{ rad/s}} \quad (\approx \mathbf{1050.4\text{ RPM}})$$
+- **Numerical Step (Euler / RK4 with $h = 0.001\text{ s}$):**
+  - At $t = 0$: $\frac{di_a}{dt}\big|_0 = \frac{220}{0.009} = 24,444.4\text{ A/s}$, $\frac{d\omega_r}{dt}\big|_0 = 0 \implies i_a(0.001) \approx 24.44\text{ A}$, $\omega_r(0.001) \approx 0$; at $t = 0.002\text{ s}$: $\omega_r(0.002) \approx 0 + 0.001(40 \times 24.44) = 0.978\text{ rad/s}$, iterating until $\frac{d\omega_r}{dt} \to 0$.
+- **Steady-State Speed ($\frac{d\omega_r}{dt} = 0 \implies i_a = 0$ since $T_L = 0, D = 0$, and $\frac{di_a}{dt} = 0$):**
+  $$V_a = i_a r_a + K_m \omega_{\text{ss}} \implies 220 = 0 + 2\omega_{\text{ss}} \implies \omega_{\text{ss}} = \frac{220}{2} = \mathbf{110\text{ rad/s}} \quad (\approx \mathbf{1050.4\text{ RPM}})$$
 
 #### 10. **(p. 57, Q. 6(a) — 2001 Regular Exam (EEE-251C))** What do you mean by mechanical time constant of motor?
 
@@ -186,11 +188,12 @@ e_g = (a * i_f) / (b + i_f) + 2.0  # +2V residual EMF
 
 #### 12. **(p. 59, Q. 6 — 2000 Regular Exam (EEE-251C, 98 Series))** A $230\text{ V}$ separately excited dc motor is driving a constant load torque with the following data: $r_a = 0.4\ \Omega,\ L_a = 0.01\text{ H},\ r_f = 115\ \Omega$. Motor torque constant $K_m = M_d I_f = 2\text{ N-m/armature ampere}$, Friction and windage constant $D = 0$. The armature current is $50\text{ A}$, with rated voltage across the armature and field. Determine: (i) the magnitude of constant load torque. (ii) If the load torque is suddenly increased by $10\%$, write a computer program to simulate the above change & hence plot speed of the motor with respect to time.
 
-- **(i) Constant Load Torque (steady state):**
+- **(i) Constant Load Torque (steady state, $\frac{d\omega}{dt} = 0 \implies T_e = T_L$):**
   $$T_L = T_e = K_m I_a = 2 \times 50 = \mathbf{100\text{ N}\cdot\text{m}}$$
-  Initial steady-state speed: $\omega_0 = \frac{V_a - I_a r_a}{K_m} = \frac{230 - 50(0.4)}{2} = \mathbf{105\text{ rad/s}}$.
-- **(ii) $10\%$ Load Torque Increase ($T_L' = 110\text{ N}\cdot\text{m}$):**
-  - New steady state: $I_{a,\text{ss}} = 110/2 = 55\text{ A}$, $\omega_{\text{ss}} = \frac{230 - 55(0.4)}{2} = \mathbf{104\text{ rad/s}}$.
+  Initial steady-state speed (from $V_a = I_a r_a + K_m \omega_0$):
+  $$\omega_0 = \frac{V_a - I_a r_a}{K_m} = \frac{230 - 50(0.4)}{2} = \frac{210}{2} = \mathbf{105\text{ rad/s}}$$
+- **(ii) $10\%$ Load Torque Increase ($T_L' = 1.10 \times 100 = 110\text{ N}\cdot\text{m}$):**
+  - New steady state: $I_{a,\text{ss}} = \frac{T_L'}{K_m} = \frac{110}{2} = 55\text{ A}$, $\quad \omega_{\text{ss}} = \frac{230 - 55(0.4)}{2} = \frac{208}{2} = \mathbf{104\text{ rad/s}}$.
 ```python
 def sim_motor_load_step(J=0.5, h=0.001, t_end=2.0):
     ia, w, t = 50.0, 105.0, 0.0

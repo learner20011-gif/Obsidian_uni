@@ -52,7 +52,7 @@
 - **Definition:** A winding where the coil span (pitch) is less than one full pole pitch ($180^\circ$ electrical) is called a **fractional-pitch (short-pitch or chorded) winding**.
 - **Usefulness:**
   1. **Suppression of Harmonics:** For the $n$-th harmonic, the pitch factor is $K_{pn} = \cos\left(\dfrac{n\alpha}{2}\right)$. Choosing the chording angle $\alpha = \dfrac{180^\circ}{n}$ makes $K_{pn} = 0$, completely eliminating the $n$-th harmonic.
-     - *Example:* Using a **$5/6$ pitch** ($\rho = 150^\circ$, $\alpha = 30^\circ$) eliminates the **3rd harmonic**? Wait: $\cos(5 \times 30^\circ / 2) = \cos(75^\circ) = 0.259$, whereas a **$4/5$ pitch** ($\rho = 144^\circ$, $\alpha = 36^\circ$) gives $K_{p5} = \cos(5 \times 18^\circ) = \cos(90^\circ) = 0$, **completely eliminating the 5th harmonic**, while keeping the fundamental $K_{p1} = \cos(18^\circ) = 0.951$ high. Similarly, a **$5/6$ pitch** ($\alpha = 30^\circ$) gives $K_{p5} = 0.259$ and $K_{p7} = 0.259$ (greatly reducing both 5th and 7th harmonics) with $K_{p1} = 0.966$.
+     - *Example:* A **$4/5$ pitch** ($\rho = \frac{4}{5}\times 180^\circ = 144^\circ$, $\alpha = 36^\circ$) gives $K_{p5} = \cos\left(\frac{5 \times 36^\circ}{2}\right) = \cos(90^\circ) = 0$, **completely eliminating the 5th harmonic**, while keeping the fundamental $K_{p1} = \cos(18^\circ) = 0.9511$ high. Similarly, a **$5/6$ pitch** ($\rho = 150^\circ$, $\alpha = 30^\circ$) gives $K_{p5} = \cos(75^\circ) = 0.2588$ and $K_{p7} = \cos(105^\circ) = -0.2588$ (greatly reducing both 5th and 7th harmonics) with $K_{p1} = \cos(15^\circ) = 0.9659$.
   2. **Copper Saving & Shorter End Connections:** Shorter coil spans require less copper in the end-turns, reducing $I^2R$ losses, coil overhang, and machine axial length.
   3. **Reduced Tooth/Slot Harmonics & Improved Waveform:** Produces a cleaner, nearly sinusoidal terminal voltage.
 
@@ -61,10 +61,9 @@
 - **Brushless Exciter Schematic (Block Flow):**
   $$\text{AVR} \longrightarrow \text{Exciter Stationary Field} \xrightarrow{\text{air gap}} \text{Exciter Rotating Armature (3-}\phi\text{)} \longrightarrow \text{Rotating Rectifier} \longrightarrow \text{Main Rotor Field} \xrightarrow{\text{air gap}} \text{Main Stator Armature}$$
 - **Armature Reaction Model & Equation of $V_\phi$ (or $V_P$):**
-  - When load current $\mathbf{I}_A$ flows in the stator, it produces an armature-reaction flux $\mathbf{B}_A$ (which lags/leads $\mathbf{B}_R$ depending on power factor), inducing an armature-reaction voltage $\mathbf{E}_{\text{stat}} = -j X_{\text{AR}} \mathbf{I}_A$.
-  - Including stator leakage reactance $X_A$ and armature resistance $R_A$, the total synchronous reactance is $X_S = X_{\text{AR}} + X_A$.
-  - From the per-phase equivalent circuit (internal generated voltage $\mathbf{E}_A$ behind $R_A + j X_S$):
-    $$\mathbf{V}_\phi = \mathbf{E}_A - \mathbf{I}_A R_A - j X_S \mathbf{I}_A$$
+  - When load current $\mathbf{I}_A$ flows in the stator, it produces an armature-reaction flux $\mathbf{B}_A$ (which lags/leads $\mathbf{B}_R$ depending on power factor), inducing an armature-reaction voltage $\mathbf{E}_{\text{stat}} = -j X_{\text{AR}} \mathbf{I}_A$ so that $\mathbf{E}_{\text{net}} = \mathbf{E}_A - j X_{\text{AR}}\mathbf{I}_A$.
+  - Subtracting the stator leakage reactance drop ($j X_A \mathbf{I}_A$) and armature resistance drop ($R_A \mathbf{I}_A$), and defining synchronous reactance $X_S = X_{\text{AR}} + X_A$:
+    $$\mathbf{V}_\phi = \mathbf{E}_A - j X_{\text{AR}}\mathbf{I}_A - j X_A\mathbf{I}_A - R_A\mathbf{I}_A = \mathbf{E}_A - \mathbf{I}_A (R_A + j X_S)$$
     (or $\mathbf{E}_A = \mathbf{V}_\phi + \mathbf{I}_A (R_A + j X_S)$).
 
 #### 5. **(p. 15, Q.5 (d) — Odd Semester Exam 2023 (20 Series))** A 3-$\varphi$, Y-connected, $50\text{ Hz}$, 2-pole synchronous machine has a starter with 18 slots. It coils form a double layered chorded winding (2-coil per slot) and each coil has 60 turns. The pitch of the stator coil is $8/9$. What rotor flux would be required to produce a terminal ( line to line) voltage of $6\text{ KV}$?
@@ -252,15 +251,17 @@
 (iii) It is loaded with rated current at $0.8\text{ p.f.}$ leading.
 
 - **Given:** Y-connected (standard for 480 V), $E_A = V_{\text{NL,ph}} = \dfrac{480}{\sqrt{3}} = 277.13\text{ V}$ (constant since $I_f$ is fixed), $I_A = 60\text{ A}$, $X_S = 1.0\ \Omega$, $R_A = 0$.
-- **Formula:** Since $E_A^2 = (V_\phi \cos\theta)^2 + (V_\phi \sin\theta \pm I_A X_S)^2$ (where $+$ is for lagging, $-$ is for leading):
+- **Formula:** Resolving $\mathbf{E}_A = V_\phi\angle 0^\circ + j X_S \mathbf{I}_A$ along and perpendicular to $\mathbf{I}_A$ ($R_A = 0$):
+  $$E_A^2 = (V_\phi \cos\theta)^2 + (V_\phi \sin\theta \pm I_A X_S)^2 = V_\phi^2 \pm 2 V_\phi (I_A X_S \sin\theta) + (I_A X_S)^2$$
   $$V_\phi^2 \pm 2 V_\phi (I_A X_S \sin\theta) + (I_A X_S)^2 - E_A^2 = 0$$
-  Here $I_A X_S = 60\text{ V}$, $E_A^2 = 277.13^2 = 76800$.
+  where $+$ is for lagging PF and $-$ is for leading PF. Here $I_A X_S = 60\times 1.0 = 60\text{ V}$, $E_A^2 = 277.13^2 = 76800$, and $(I_A X_S)^2 - E_A^2 = 3600 - 76800 = -73200$.
 - **(i) $0.8\text{ PF lagging}$ ($\sin\theta = +0.6$):**
-  $$V_\phi^2 + 72 V_\phi - 73200 = 0 \implies V_\phi = 236.94\text{ V} \implies V_T = \sqrt{3} V_\phi = \mathbf{410.39\text{ V}}$$
+  $$V_\phi^2 + 2(60)(0.6)V_\phi - 73200 = 0 \implies V_\phi^2 + 72 V_\phi - 73200 = 0$$
+  $$V_\phi = \frac{-72 + \sqrt{72^2 - 4(1)(-73200)}}{2} = \frac{-72 + 545.88}{2} = 236.94\text{ V} \implies V_T = \sqrt{3} V_\phi = \mathbf{410.39\text{ V}}$$
 - **(ii) $1.0\text{ PF}$ ($\sin\theta = 0$):**
-  $$V_\phi = \sqrt{277.13^2 - 60^2} = 270.55\text{ V} \implies V_T = \sqrt{3} V_\phi = \mathbf{468.61\text{ V}}$$
+  $$V_\phi = \sqrt{277.13^2 - 60^2} = \sqrt{73200} = 270.55\text{ V} \implies V_T = \sqrt{3} V_\phi = \mathbf{468.61\text{ V}}$$
 - **(iii) $0.8\text{ PF leading}$ ($\sin\theta = -0.6$):**
-  $$V_\phi^2 - 72 V_\phi - 73200 = 0 \implies V_\phi = 308.94\text{ V} \implies V_T = \sqrt{3} V_\phi = \mathbf{535.10\text{ V}}$$
+  $$V_\phi^2 - 72 V_\phi - 73200 = 0 \implies V_\phi = \frac{72 + \sqrt{72^2 - 4(1)(-73200)}}{2} = \frac{72 + 545.88}{2} = 308.94\text{ V} \implies V_T = \sqrt{3} V_\phi = \mathbf{535.10\text{ V}}$$
 
 #### 21. **(p. 16, Q.5 a) — Even Semester Exam 2021 (EEE 2205))** What is armature reaction in the alternator? Explain the armature reaction when load p.f. is unity, lagging and leading with necessary phasor diagrams.
 
@@ -286,12 +287,15 @@ Test Results: Full-load current of $100\text{ A}$ is produced on short-circuit b
 - **Synchronous Parameters (at $I_f = 2.5\text{ A}$):**
   $$Z_S = \frac{E_{\text{OC}}}{I_{\text{SC}}} = \frac{500}{100} = 5.0\ \Omega, \qquad X_S = \sqrt{Z_S^2 - R_A^2} = \sqrt{5^2 - 0.8^2} = 4.9356\ \Omega$$
 - **Formula:** $E_A = \sqrt{(V\cos\theta + I_A R_A)^2 + (V\sin\theta \pm I_A X_S)^2}$ ($+$ lag, $-$ lead), or complex $\mathbf{E}_A = 2000 + \mathbf{I}_A(0.8 + j 4.9356)$.
-- **(i) Unity PF ($\theta = 0^\circ$):**
-  $$E_A = |2000 + 100(0.8 + j 4.9356)| = \mathbf{2137.76\text{ V}} \implies \text{VR} = \frac{2137.76 - 2000}{2000}\times 100\% = \mathbf{+6.89\%}$$
-- **(ii) $0.8\text{ PF leading}$ ($\theta = +36.87^\circ$):**
-  $$E_A = |2000 + 100\angle 36.87^\circ (0.8 + j 4.9356)| = \mathbf{1822.49\text{ V}} \implies \text{VR} = \frac{1822.49 - 2000}{2000}\times 100\% = \mathbf{-8.88\%}$$
-- **(iii) $0.71\text{ PF lagging}$ ($\theta = -44.77^\circ$):**
-  $$E_A = |2000 + 100\angle{-44.77^\circ} (0.8 + j 4.9356)| = \mathbf{2422.28\text{ V}} \implies \text{VR} = \frac{2422.28 - 2000}{2000}\times 100\% = \mathbf{+21.11\%}$$
+- **(i) Unity PF ($\theta = 0^\circ$, $\mathbf{I}_A = 100 + j 0\text{ A}$):**
+  $$\mathbf{E}_A = 2000 + 100(0.8 + j 4.9356) = 2000 + 80 + j 493.56 = 2080 + j 493.56\text{ V}$$
+  $$E_A = \sqrt{2080^2 + 493.56^2} = \mathbf{2137.76\text{ V}} \implies \text{VR} = \frac{2137.76 - 2000}{2000}\times 100\% = \mathbf{+6.89\%}$$
+- **(ii) $0.8\text{ PF leading}$ ($\theta = +\cos^{-1}0.8 = +36.87^\circ$, $\mathbf{I}_A = 100(0.8 + j 0.6) = 80 + j 60\text{ A}$):**
+  $$\mathbf{E}_A = 2000 + (80 + j 60)(0.8 + j 4.9356) = 2000 + (64 - 296.14) + j(394.85 + 48) = 1767.86 + j 442.85\text{ V}$$
+  $$E_A = \sqrt{1767.86^2 + 442.85^2} = \mathbf{1822.49\text{ V}} \implies \text{VR} = \frac{1822.49 - 2000}{2000}\times 100\% = \mathbf{-8.88\%}$$
+- **(iii) $0.71\text{ PF lagging}$ ($\theta = -\cos^{-1}0.71 = -44.77^\circ$, $\sin\theta = -0.7042$, $\mathbf{I}_A = 71 - j 70.42\text{ A}$):**
+  $$\mathbf{E}_A = 2000 + (71 - j 70.42)(0.8 + j 4.9356) = 2000 + (56.80 + 347.56) + j(350.43 - 56.34) = 2404.36 + j 294.09\text{ V}$$
+  $$E_A = \sqrt{2404.36^2 + 294.09^2} = \mathbf{2422.28\text{ V}} \implies \text{VR} = \frac{2422.28 - 2000}{2000}\times 100\% = \mathbf{+21.11\%}$$
 
 #### 24. **(p. 16, Q.6 a) — Even Semester Exam 2021 (EEE 2205))** What is synchronous reactance? Draw the phasor diagram of a loaded alternator considering three cases: (i) when load p.f. is unity, (ii) when load p.f. is zero lagging and (iii) when load p.f. is zero leading.
 
@@ -318,10 +322,12 @@ With armature short-circuited and full-load current flowing the field current is
   - Draw a line from $A$ parallel to the air-gap line: $V = 6000 + 285.71(I_f - 25.5)$. It intersects the OCC at $C \approx (28.0\text{ A}, 6714.3\text{ V})$.
   - **Potier Reactance Drop (line):** $I_A X_P \text{ (line)} = 6714.3 - 6000 = 714.3\text{ V}$.
   - **Armature-Reaction Field Current:** $I_{f,\text{AR}} = 42.5 - 28.0 = 14.5\text{ A}$.
-- **Step 2 — Internal EMF at $0.8\text{ PF Lagging}$ ($R_A \approx 0$):**
-  $$E_L = |6000 + j 714.3(0.8 - j 0.6)| = |6428.6 + j 571.4| = 6453.9\text{ V} \quad (\delta = 5.08^\circ)$$
+- **Step 2 — Internal EMF at $0.8\text{ PF Lagging}$ ($R_A \approx 0$, $\phi = 36.87^\circ$):**
+  $$\mathbf{E}_L = 6000 + j 714.3(0.8 - j 0.6) = 6000 + 428.58 + j 571.44 = 6428.58 + j 571.44\text{ V}$$
+  $$E_L = \sqrt{6428.58^2 + 571.44^2} = 6453.9\text{ V}, \qquad \delta = \tan^{-1}\left(\frac{571.44}{6428.58}\right) = 5.08^\circ$$
 - **Step 3 — Field Current from OCC & Vector Sum:**
-  - From OCC at $E_L = 6453.9\text{ V}$, $I_{f,e} \approx 26.18\text{ A}$.
+  - Interpolating OCC between $(23\text{ A}, 6000\text{ V})$ and $(30\text{ A}, 7000\text{ V})$:
+    $$I_{f,e} = 23 + \frac{6453.9 - 6000}{7000 - 6000}(30 - 23) = 26.18\text{ A}$$
   - Total field current:
     $$I_f = \sqrt{I_{f,e}^2 + I_{f,\text{AR}}^2 + 2 I_{f,e} I_{f,\text{AR}} \sin(\phi + \delta)} = \sqrt{26.18^2 + 14.5^2 + 2(26.18)(14.5)\sin(36.87^\circ + 5.08^\circ)} = \mathbf{37.46\text{ A}}$$
 
@@ -397,18 +403,24 @@ Determine the voltage regulation of this generator at $0.8\text{ pf.}$ Lagging, 
 - **Synchronous Impedance & Reactance:**
   $$Z_S = \frac{V_{\text{OC,LL}}/\sqrt{3}}{I_{\text{SC}}} = \frac{1100/\sqrt{3}}{200} = \mathbf{3.1754\ \Omega/\text{ph}}$$
   $$X_S = \sqrt{Z_S^2 - R_A^2} = \sqrt{3.1754^2 - 0.5^2} = \mathbf{3.1358\ \Omega/\text{ph}}$$
-- **Generated EMF & Power Angle ($\delta$) at $0.8\text{ PF Lagging}$ ($\mathbf{I}_A = 200\angle{-36.87^\circ}\text{ A}$):**
-  $$\mathbf{E}_A = 1270.17 + 200\angle{-36.87^\circ}(0.5 + j 3.1358) = 1782.08\angle{\mathbf{14.35^\circ}}\text{ V}$$
+- **Generated EMF & Power Angle ($\delta$) at $0.8\text{ PF Lagging}$ ($\theta = -\cos^{-1}0.8 = -36.87^\circ$):**
+  - Polar-to-rectangular current: $\mathbf{I}_A = 200\angle{-36.87^\circ} = 200(0.8 - j 0.6) = 160 - j 120\text{ A}$.
+  - Impedance drop: $\mathbf{I}_A Z_S = (160 - j 120)(0.5 + j 3.1358) = (80 + 376.30) + j(501.73 - 60) = 456.30 + j 441.73\text{ V}$.
+  - Internal EMF:
+    $$\mathbf{E}_A = 1270.17 + (456.30 + j 441.73) = 1726.47 + j 441.73\text{ V}$$
+    $$E_A = \sqrt{1726.47^2 + 441.73^2} = 1782.08\text{ V}, \qquad \delta = \tan^{-1}\left(\frac{441.73}{1726.47}\right) = \mathbf{14.35^\circ}$$
   - **Power angle:** $\delta = \mathbf{14.35^\circ}$.
 
 #### 34. **(p. 23, Q.5 (c) — Even Semester Exam 2017 (EEE 2205))** A $187\text{ kVA}$, $600\text{ V}$, $60\text{ Hz}$ three-phase generator is Y-connected. The effective armature resistance per phase is $0.15\ \Omega$ and the armature reactance per phase is $0.60\ \Omega$. At full load, determine the generated line voltage for (i) $0.80$ lagging power factor and (ii) $0.80$ leading power factor.
 
 - **Given:** $S = 187\text{ kVA}$, $V_L = 600\text{ V} \implies V_\phi = \dfrac{600}{\sqrt{3}} = 346.41\text{ V}$, $Z_S = 0.15 + j 0.60\ \Omega$.
 - **Full-Load Current:** $I_A = \dfrac{187\times 10^3}{\sqrt{3}\times 600} = 179.94\text{ A}$.
-- **(i) $0.80\text{ PF Lagging}$ ($\mathbf{I}_A = 179.94\angle{-36.87^\circ}\text{ A}$):**
-  $$E_A = |346.41 + 179.94\angle{-36.87^\circ}(0.15 + j 0.60)| = 438.43\text{ V} \implies E_L = \sqrt{3} E_A = \mathbf{759.39\text{ V}}$$
-- **(ii) $0.80\text{ PF Leading}$ ($\mathbf{I}_A = 179.94\angle{+36.87^\circ}\text{ A}$):**
-  $$E_A = |346.41 + 179.94\angle{+36.87^\circ}(0.15 + j 0.60)| = 320.10\text{ V} \implies E_L = \sqrt{3} E_A = \mathbf{554.43\text{ V}}$$
+- **(i) $0.80\text{ PF Lagging}$ ($\mathbf{I}_A = 179.94\angle{-36.87^\circ} = 143.95 - j 107.96\text{ A}$):**
+  $$\mathbf{E}_A = 346.41 + (143.95 - j 107.96)(0.15 + j 0.60) = 346.41 + (21.59 + 64.78) + j(86.37 - 16.19) = 432.78 + j 70.18\text{ V}$$
+  $$E_A = \sqrt{432.78^2 + 70.18^2} = 438.43\text{ V} \implies E_L = \sqrt{3} E_A = \mathbf{759.39\text{ V}}$$
+- **(ii) $0.80\text{ PF Leading}$ ($\mathbf{I}_A = 179.94\angle{+36.87^\circ} = 143.95 + j 107.96\text{ A}$):**
+  $$\mathbf{E}_A = 346.41 + (143.95 + j 107.96)(0.15 + j 0.60) = 346.41 + (21.59 - 64.78) + j(86.37 + 16.19) = 303.22 + j 102.57\text{ V}$$
+  $$E_A = \sqrt{303.22^2 + 102.57^2} = 320.10\text{ V} \implies E_L = \sqrt{3} E_A = \mathbf{554.43\text{ V}}$$
 
 #### 35. **(p. 23–24, Q.6 (b) — Even Semester Exam 2017 (EEE 2205))** Why is it generally unnecessary and even undesirable to compensate for armature reaction in ac dynamos?
 
@@ -442,7 +454,7 @@ Determine the voltage regulation of this generator at $0.8\text{ pf.}$ Lagging, 
 > - **Infinite Bus:** A power system so large that its **terminal voltage ($V_T$) and frequency ($f$)** remain constant regardless of the active ($P$) or reactive ($Q$) power supplied or absorbed by the single generator.
 > - **Frequency–Power & Voltage–Reactive Power Characteristics:**
 >   $$P = s_p (f_{\text{nl}} - f_{\text{sys}}), \qquad Q = s_q (V_{\text{nl}} - V_T)$$
->   - **Increasing Governor Set Point ($f_{\text{nl}} \uparrow$):** Increases **active power $P$** (and $\delta$, $E_A \sin\delta = \text{const}$ no—actually $E_A$ magnitude is constant while $\delta$ increases!).
+>   - **Increasing Governor Set Point ($f_{\text{nl}} \uparrow$):** Increases **active power $P$** and torque angle $\delta$ while $|\mathbf{E}_A|$ remains constant (assuming $I_f$ is unchanged).
 >   - **Increasing Field Current ($I_f \uparrow \implies E_A \uparrow$):** On an infinite bus, $P$ stays constant ($E_A \sin\delta = \text{const}$) while **reactive power $Q$ supplied increases** (more lagging PF / over-excited).
 > - **Two Generators in Parallel (Isolated Grid):**
 >   - $P_1 + P_2 = P_{\text{load}}$, $Q_1 + Q_2 = Q_{\text{load}}$, $f_1 = f_2 = f_{\text{sys}}$, $V_1 = V_2 = V_T$.
@@ -483,7 +495,8 @@ Determine the voltage regulation of this generator at $0.8\text{ pf.}$ Lagging, 
   - $P_{\text{rated},2} = 250 \times 0.85 = 212.5\text{ kW} \implies s_{p2} = \dfrac{212.5}{60.0000 - 59.3333} = 318.75\text{ kW/Hz}$
 - **(i) Operating Frequency ($f_{\text{sys}}$):**
   $$P_1 + P_2 = s_{p1}(f_{\text{nl},1} - f_{\text{sys}}) + s_{p2}(f_{\text{nl},2} - f_{\text{sys}}) = 300$$
-  $$150(60.8333 - f_{\text{sys}}) + 318.75(60 - f_{\text{sys}}) = 300 \implies f_{\text{sys}} = \mathbf{59.6267\text{ Hz}}$$
+  $$150(60.8333 - f_{\text{sys}}) + 318.75(60 - f_{\text{sys}}) = 300 \implies 9125.0 + 19125.0 - 468.75 f_{\text{sys}} = 300$$
+  $$468.75 f_{\text{sys}} = 28250.0 - 300 = 27950.0 \implies f_{\text{sys}} = \mathbf{59.6267\text{ Hz}}$$
 - **(ii) Power Supplied by Each Generator:**
   - $P_1 = 150(60.8333 - 59.6267) = \mathbf{181.00\text{ kW}}$
   - $P_2 = 318.75(60.0000 - 59.6267) = \mathbf{119.00\text{ kW}}$
@@ -646,13 +659,13 @@ One alternator is supplying $1400\text{ kW}$ at $0.95$ pf lagging. Calculate the
 
 - **Total Load:**
   - $P_{\text{tot}} = 500 + 1000 + 800 + 500 = 2800\text{ kW}$
-  - $Q_{\text{tot}} = 0 + 1000\tan(\cos^{-1}0.9) + 800\tan(\cos^{-1}0.8) - 500\tan(\cos^{-1}0.9)$
+  - $Q_{\text{tot}} = 0 + 1000\tan(25.84^\circ) + 800\tan(36.87^\circ) - 500\tan(25.84^\circ)$
     $$Q_{\text{tot}} = 0 + 484.32 + 600.00 - 242.16 = 842.16\text{ kVAR (lagging)}$$
-- **Alternator 1:** $P_1 = 1400\text{ kW}$, $\quad Q_1 = 1400\tan(\cos^{-1}0.95) = 460.16\text{ kVAR (lagging)}$.
+- **Alternator 1:** $P_1 = 1400\text{ kW}$, $\quad Q_1 = 1400\tan(\cos^{-1}0.95) = 1400\tan(18.19^\circ) = 460.16\text{ kVAR (lagging)}$.
 - **Alternator 2:**
   - $P_2 = P_{\text{tot}} - P_1 = 2800 - 1400 = \mathbf{1400\text{ kW}}$
   - $Q_2 = Q_{\text{tot}} - Q_1 = 842.16 - 460.16 = 382.00\text{ kVAR (lagging)}$
-  - $\text{pf}_2 = \cos\left(\tan^{-1}\frac{382.00}{1400}\right) = \mathbf{0.9647\text{ lagging}}$
+  - $\phi_2 = \tan^{-1}\left(\dfrac{382.00}{1400}\right) = 15.26^\circ \implies \text{pf}_2 = \cos(15.26^\circ) = \mathbf{0.9647\text{ lagging}}$
 
 #### 61. **(p. 27, Q.6 (a) — Even Semester Exam 2015 (EEE 2205))** Explain how the division of load is accomplished by controlling the admission of fuel to the prime movers.
 
@@ -673,14 +686,20 @@ The armature effective resistance is $0.2\ \Omega$ per phase. Calculate the full
 
 - **Rated Values:** $V_\phi = \dfrac{2000}{\sqrt{3}} = 1154.70\text{ V}$, $\quad I_{A,\text{rated}} = \dfrac{1000\times 10^3}{\sqrt{3}\times 2000} = 288.68\text{ A}$, $R_A = 0.2\ \Omega$.
 - **Field Current for SC Rated Current ($I_{f,\text{SC}}$):** From SCC, $I_{\text{SC}} = 300\text{ A}$ at $I_f = 30\text{ A}$ (linear: $10\text{ A/A}_f$), so $I_{f,\text{SC}} = 30 \times \dfrac{288.68}{300} = 28.87\text{ A}$.
-- **(i) $0.7\text{ PF Lagging}$ ($\sin\phi = 0.7141$):**
-  - $E' = |V_\phi + I_A R_A \angle{-45.57^\circ}| = |1154.70 + 288.68(0.2)\angle{-45.57^\circ}| = 1195.8\text{ V/ph} \implies E'_L = 2071.2\text{ V}$.
-  - From OCC at $2071.2\text{ V}$, $I_{f0} \approx 32.04\text{ A}$.
-  - $I_f = \sqrt{32.04^2 + 28.87^2 + 2(32.04)(28.87)(0.7141)} = 56.40\text{ A} \implies V_{\text{OC}} \approx 2759.9\text{ V}$.
+- **(i) $0.7\text{ PF Lagging}$ ($\phi = 45.57^\circ$, $\sin\phi = 0.7141$):**
+  - $\mathbf{E}' = 1154.70 + 288.68(0.2)\angle{-45.57^\circ} = 1154.70 + (40.42 - j 41.23) = 1195.12 - j 41.23\text{ V/ph}$.
+  - $E' = \sqrt{1195.12^2 + (-41.23)^2} = 1195.83\text{ V/ph} \implies E'_L = \sqrt{3}(1195.83) = 2071.23\text{ V}$.
+  - Interpolating OCC between $(30\text{ A}, 2000\text{ V})$ and $(40\text{ A}, 2350\text{ V})$:
+    $$I_{f0} = 30 + \frac{2071.23 - 2000}{2350 - 2000}(40 - 30) = 32.04\text{ A}$$
+  - $I_f = \sqrt{32.04^2 + 28.87^2 + 2(32.04)(28.87)(0.7141)} = \sqrt{3180.7} = 56.40\text{ A}$.
+  - Linearly extrapolating OCC past $(40\text{ A}, 2350\text{ V})$ and $(50\text{ A}, 2600\text{ V})$:
+    $$V_{\text{OC}} = 2600 + \frac{56.40 - 50}{50 - 40}(2600 - 2350) = 2759.9\text{ V}$$
   - $\text{VR} = \dfrac{2759.9 - 2000}{2000}\times 100\% = \mathbf{+37.99\%}$.
-- **(ii) $0.7\text{ PF Leading}$ ($\sin\phi = 0.7141$):**
-  - $I_{f0} \approx 32.04\text{ A}$ (same $E'_L \approx 2071.2\text{ V}$).
-  - $I_f = \sqrt{32.04^2 + 28.87^2 - 2(32.04)(28.87)(0.7141)} = 23.21\text{ A} \implies V_{\text{OC}} \approx 1667.0\text{ V}$.
+- **(ii) $0.7\text{ PF Leading}$ ($\phi = 45.57^\circ$, $\sin\phi = 0.7141$):**
+  - $\mathbf{E}' = 1154.70 + 57.74\angle{+45.57^\circ} = 1195.12 + j 41.23\text{ V/ph} \implies E'_L = 2071.23\text{ V} \implies I_{f0} = 32.04\text{ A}$.
+  - $I_f = \sqrt{32.04^2 + 28.87^2 - 2(32.04)(28.87)(0.7141)} = \sqrt{538.8} = 23.21\text{ A}$.
+  - Interpolating OCC between $(20\text{ A}, 1500\text{ V})$ and $(25\text{ A}, 1760\text{ V})$:
+    $$V_{\text{OC}} = 1500 + \frac{23.21 - 20}{25 - 20}(1760 - 1500) = 1667.0\text{ V}$$
   - $\text{VR} = \dfrac{1667.0 - 2000}{2000}\times 100\% = \mathbf{-16.65\%}$.
 
 #### 63. **(p. 27, Q.7 (a) — Even Semester Exam 2015 (EEE 2205))** Explain why the armature reaction voltage can be modeled as an inductor in series with the internal generated voltage.
@@ -746,7 +765,9 @@ The armature effective resistance is $0.2\ \Omega$ per phase. Calculate the full
 #### 71. **(p. 28, Q.6 (c) — 4th Semester Exam 2014 (EEE 2205))** A $187\text{ kVA}$, $600\text{ V}$, $60\text{ Hz}$, 3-phase generator is Y-connected. The effective armature resistance per phase is $0.15\ \Omega$, and armature reactance per phase is $0.60\ \Omega$. At full load, determine the generated line voltage for (i) unity power factor, (ii) $0.80$ lagging power factor, (iii) $0.80$ leading power factor.
 
 → *Very similar to Q.34 above (adds unity PF).*
-- **(i) Unity PF:** $E_A = |346.41 + 179.94(0.15 + j 0.60)| = 388.70\text{ V} \implies E_L = \mathbf{673.24\text{ V}}$.
+- **(i) Unity PF ($\mathbf{I}_A = 179.94\angle 0^\circ\text{ A}$):**
+  $$\mathbf{E}_A = 346.41 + 179.94(0.15 + j 0.60) = 346.41 + 26.99 + j 107.96 = 373.40 + j 107.96\text{ V}$$
+  $$E_A = \sqrt{373.40^2 + 107.96^2} = 388.70\text{ V} \implies E_L = \sqrt{3}(388.70) = \mathbf{673.24\text{ V}}$$
 - **(ii) $0.80\text{ PF Lagging}$:** $E_L = \mathbf{759.39\text{ V}}$ *(from Q.34)*.
 - **(iii) $0.80\text{ PF Leading}$:** $E_L = \mathbf{554.43\text{ V}}$ *(from Q.34)*.
 
@@ -790,7 +811,7 @@ The armature effective resistance is $0.2\ \Omega$ per phase. Calculate the full
 - At $100\text{ MW}$ total load, each machine delivers $50\text{ MW}$ at the same full-load frequency $f_{\text{fl}}$.
 - Let $y = \dfrac{f - f_{\text{fl}}}{f_{\text{fl}}}$ be the fractional frequency rise when total load drops to $60\text{ MW}$:
   $$P_1 = 50\left(1 - \frac{y}{0.02}\right), \qquad P_2 = 50\left(1 - \frac{y}{0.03}\right)$$
-- Sum: $P_1 + P_2 = 60 \implies 100 - 50 y\left(\dfrac{1}{0.02} + \dfrac{1}{0.03}\right) = 60 \implies 50 y (83.333) = 40 \implies y = 0.0096\ (0.96\%)$.
+- Sum: $P_1 + P_2 = 60 \implies 100 - 50 y\left(\dfrac{1}{0.02} + \dfrac{1}{0.03}\right) = 60 \implies 50 y (50 + 33.333) = 40 \implies 4166.67 y = 40 \implies y = 0.0096\ (0.96\%)$.
 - **Load on Each Machine:**
   - $P_1 = 50\left(1 - \dfrac{0.96}{2}\right) = \mathbf{26.00\text{ MW}}$
   - $P_2 = 50\left(1 - \dfrac{0.96}{3}\right) = \mathbf{34.00\text{ MW}}$
@@ -843,11 +864,14 @@ Find the voltage regulation of the alternator for full load current at $0.8\text
   - Shift ZPF point $(180\text{ A}, 12500\text{ V})$ left by $I_{f,\text{SC}} = 40\text{ A}$ to $(140\text{ A}, 12500\text{ V})$.
   - Line parallel to air-gap line intersects OCC at $\approx (151.5\text{ A}, 14109\text{ V})$.
   - Line voltage drop $I_A X_P \text{ (line)} = 14109 - 12500 = 1609\text{ V}$ ($X_P = 17.70\ \Omega/\text{ph}$), $\quad I_{f,\text{AR}} = 180 - 151.5 = 28.5\text{ A}$.
-- **Internal EMF & Regulation at $0.8\text{ PF Lagging}$:**
-  - $\mathbf{E}_A = 6350.85 + 52.49\angle{-36.87^\circ}(2 + j 17.70) = 7025.4\angle{5.76^\circ}\text{ V/ph} \implies E_L = 12168\text{ V}$.
-  - From OCC at $12168\text{ V}$, $I_{f,e} \approx 106.38\text{ A}$.
-  - $I_f = \sqrt{106.38^2 + 28.5^2 + 2(106.38)(28.5)\sin(36.87^\circ + 5.76^\circ)} = 127.36\text{ A}$.
-  - From OCC at $127.36\text{ A}$, $V_{\text{OC}} \approx 13223\text{ V} \implies \text{VR} = \dfrac{13223 - 11000}{11000}\times 100\% = \mathbf{20.21\%}$.
+- **Internal EMF & Regulation at $0.8\text{ PF Lagging}$ ($\mathbf{I}_A = 52.49\angle{-36.87^\circ} = 41.99 - j 31.49\text{ A}$):**
+  - $\mathbf{E}_A = 6350.85 + (41.99 - j 31.49)(2 + j 17.70) = 6350.85 + (83.98 + 557.37) + j(743.22 - 62.98) = 6992.20 + j 680.24\text{ V/ph}$.
+  - $E_A = \sqrt{6992.20^2 + 680.24^2} = 7025.2\text{ V/ph}$, $\quad \delta = \tan^{-1}\left(\dfrac{680.24}{6992.20}\right) = 5.56^\circ$, $\quad E_L = \sqrt{3}(7025.2) = 12168\text{ V}$.
+  - Interpolating OCC between $(50\text{ A}, 7000\text{ V})$ and $(110\text{ A}, 12500\text{ V})$:
+    $$I_{f,e} = 50 + \frac{12168 - 7000}{12500 - 7000}(110 - 50) = 106.38\text{ A}$$
+  - $I_f = \sqrt{106.38^2 + 28.5^2 + 2(106.38)(28.5)\sin(36.87^\circ + 5.56^\circ)} = \sqrt{11316.7 + 812.25 + 4091.0} = 127.36\text{ A}$.
+  - Interpolating OCC between $(110\text{ A}, 12500\text{ V})$ and $(140\text{ A}, 13750\text{ V})$:
+    $$V_{\text{OC}} = 12500 + \frac{127.36 - 110}{140 - 110}(13750 - 12500) = 13223\text{ V} \implies \text{VR} = \frac{13223 - 11000}{11000}\times 100\% = \mathbf{20.21\%}$$
 
 #### 85. **(p. 44, Q.1 (a) — 5th Semester Exam 2013 (EEE 321, 10 Series))** Define Pitch factor. Why fractional pitch winding is used in alternator?
 
@@ -862,10 +886,12 @@ Find the voltage regulation of the alternator for full load current at $0.8\text
 #### 87. **(p. 44, Q.1 (c) — 5th Semester Exam 2013 (EEE 321, 10 Series))** A $5\text{ kVA}$, $220\text{ V}$, $60\text{ Hz}$ poly phase alternator is Y-connected. The effective armature resistance per phase is $0.60\ \Omega$, and the armature reactance per phase is $3.2\ \Omega$. What is the generated voltage when rated load is being supplied at (a) unity power factor, and (b) $0.8$ leading power factor?
 
 - **Given:** $V_\phi = \dfrac{220}{\sqrt{3}} = 127.02\text{ V}$, $\quad I_A = \dfrac{5000}{\sqrt{3}\times 220} = 13.12\text{ A}$, $\quad Z_S = 0.60 + j 3.2\ \Omega$.
-- **(a) Unity PF:**
-  $$E_A = |127.02 + 13.12(0.60 + j 3.2)| = \mathbf{141.27\text{ V/ph}}\quad (E_L = \mathbf{244.69\text{ V}})$$
-- **(b) $0.8\text{ PF Leading}$ ($\mathbf{I}_A = 13.12\angle{+36.87^\circ}\text{ A}$):**
-  $$E_A = |127.02 + 13.12\angle{36.87^\circ}(0.60 + j 3.2)| = \mathbf{114.71\text{ V/ph}}\quad (E_L = \mathbf{198.68\text{ V}})$$
+- **(a) Unity PF ($\mathbf{I}_A = 13.12\angle 0^\circ\text{ A}$):**
+  $$\mathbf{E}_A = 127.02 + 13.12(0.60 + j 3.2) = 127.02 + 7.87 + j 41.98 = 134.89 + j 41.98\text{ V/ph}$$
+  $$E_A = \sqrt{134.89^2 + 41.98^2} = \mathbf{141.27\text{ V/ph}}\quad (E_L = \sqrt{3}(141.27) = \mathbf{244.69\text{ V}})$$
+- **(b) $0.8\text{ PF Leading}$ ($\mathbf{I}_A = 13.12\angle{+36.87^\circ} = 10.50 + j 7.87\text{ A}$):**
+  $$\mathbf{E}_A = 127.02 + (10.50 + j 7.87)(0.60 + j 3.2) = 127.02 + (6.30 - 25.18) + j(33.60 + 4.72) = 108.14 + j 38.32\text{ V/ph}$$
+  $$E_A = \sqrt{108.14^2 + 38.32^2} = \mathbf{114.71\text{ V/ph}}\quad (E_L = \sqrt{3}(114.71) = \mathbf{198.68\text{ V}})$$
 
 #### 88. **(p. 44, Q.2 (b) — 5th Semester Exam 2013 (EEE 321, 10 Series))** Why is it preferred to have the frequency of the incoming alternator slightly greater than that of the running one? What are the advantages of operating alternators in parallel over operating a single unit to provide electrical energy to load?
 
@@ -900,11 +926,22 @@ The armature effective resistance is $0.2\ \Omega$ per phase. Draw the character
 
 - **Rated Values:** $V_\phi = 1154.70\text{ V}$, $I_A = 288.68\text{ A}$, $R_A = 0.2\ \Omega$.
 - **By Synchronous Impedance Method:** At $I_f = 30\text{ A}$, $Z_S = \dfrac{2000/\sqrt{3}}{300} = 3.849\ \Omega$, $\quad X_S = \sqrt{3.849^2 - 0.2^2} = 3.844\ \Omega$.
-  - (i) $0.8\text{ PF Lagging}$: $E_A = 2052.3\text{ V} \implies \text{VR} = \mathbf{+77.74\%}$.
-  - (ii) $0.8\text{ PF Leading}$: $E_A = 1066.3\text{ V} \implies \text{VR} = \mathbf{-7.65\%}$.
-- **By MMF Method (more realistic):** $I_{f,\text{SC}} = 28.87\text{ A}$, $I_{f0} \approx 32.31\text{ A}$:
-  - (i) $0.8\text{ PF Lagging}$: $I_f = 54.74\text{ A} \implies V_{\text{OC}} = 2718.5\text{ V} \implies \text{VR} = \mathbf{+35.93\%}$.
-  - (ii) $0.8\text{ PF Leading}$: $I_f = 27.53\text{ A} \implies V_{\text{OC}} = 1881.6\text{ V} \implies \text{VR} = \mathbf{-5.92\%}$.
+  - (i) $0.8\text{ PF Lagging}$ ($\mathbf{I}_A = 288.68\angle{-36.87^\circ} = 230.94 - j 173.21\text{ A}$):
+    $$\mathbf{E}_A = 1154.70 + (230.94 - j 173.21)(0.2 + j 3.844) = 1154.70 + (46.19 + 665.82) + j(887.73 - 34.64) = 1866.71 + j 853.09\text{ V}$$
+    $$E_A = \sqrt{1866.71^2 + 853.09^2} = 2052.3\text{ V} \implies \text{VR} = \frac{2052.3 - 1154.70}{1154.70}\times 100\% = \mathbf{+77.74\%}$$
+  - (ii) $0.8\text{ PF Leading}$ ($\mathbf{I}_A = 288.68\angle{+36.87^\circ} = 230.94 + j 173.21\text{ A}$):
+    $$\mathbf{E}_A = 1154.70 + (230.94 + j 173.21)(0.2 + j 3.844) = 1154.70 + (46.19 - 665.82) + j(887.73 + 34.64) = 535.07 + j 922.37\text{ V}$$
+    $$E_A = \sqrt{535.07^2 + 922.37^2} = 1066.3\text{ V} \implies \text{VR} = \frac{1066.3 - 1154.70}{1154.70}\times 100\% = \mathbf{-7.65\%}$$
+- **By MMF Method (more realistic):**
+  - $I_{f,\text{SC}} = 30 \times \dfrac{288.68}{300} = 28.87\text{ A}$.
+  - $\mathbf{E}' = 1154.70 + 288.68(0.2)\angle{\mp 36.87^\circ} = 1154.70 + 46.19 \mp j 34.64 = 1200.89 \mp j 34.64\text{ V/ph} \implies E' = 1201.39\text{ V/ph}\ (E'_L = 2080.9\text{ V})$.
+  - Interpolating OCC between $(30\text{ A}, 2000\text{ V})$ and $(40\text{ A}, 2350\text{ V})$: $I_{f0} = 30 + \dfrac{2080.9 - 2000}{2350 - 2000}(10) = 32.31\text{ A}$.
+  - (i) $0.8\text{ PF Lagging}$ ($\sin\phi = 0.6$):
+    $$I_f = \sqrt{32.31^2 + 28.87^2 + 2(32.31)(28.87)(0.6)} = 54.74\text{ A} \implies V_{\text{OC}} = 2600 + \frac{54.74 - 50}{10}(2600 - 2350) = 2718.5\text{ V}$$
+    $$\text{VR} = \frac{2718.5 - 2000}{2000}\times 100\% = \mathbf{+35.93\%}$$
+  - (ii) $0.8\text{ PF Leading}$ ($\sin\phi = 0.6$):
+    $$I_f = \sqrt{32.31^2 + 28.87^2 - 2(32.31)(28.87)(0.6)} = 27.53\text{ A} \implies V_{\text{OC}} = 1760 + \frac{27.53 - 25}{5}(2000 - 1760) = 1881.6\text{ V}$$
+    $$\text{VR} = \frac{1881.6 - 2000}{2000}\times 100\% = \mathbf{-5.92\%}$$
 
 #### 92. **(p. 44, Q.3 (c) — 5th Semester Exam 2013 (EEE 321, 10 Series))** Draw phasor diagrams showing the relationship between generated (no load) and terminal (Full load) voltages of synchronous alternator for three types of load conditions.
 
@@ -967,7 +1004,8 @@ A field current of $200\text{ A}$ is found necessary to circulate full load curr
 
 - **(i) Synchronous Impedance Method:**
   - At $I_f = 200\text{ A}$, $V_{\text{OC}} = 4750\text{ V}$ and $I_{\text{SC}} = I_{\text{rated}} \implies X_{S,\text{pu}} = \dfrac{4750}{4160} = 1.1418\text{ pu}$.
-  - $E_{A,\text{pu}} = |1.0 + j 1.1418(0.8 - j 0.6)| = 1.9168\text{ pu} \implies \text{VR} = \mathbf{91.68\%}$.
+  - $\mathbf{E}_{A,\text{pu}} = 1.0 + j 1.1418(0.8 - j 0.6) = 1.0 + 0.6851 + j 0.9134 = 1.6851 + j 0.9134\text{ pu}$.
+  - $E_{A,\text{pu}} = \sqrt{1.6851^2 + 0.9134^2} = 1.9168\text{ pu} \implies \text{VR} = (1.9168 - 1.0)\times 100\% = \mathbf{91.68\%}$.
 - **(ii) Ampere-Turn (MMF) Method:** $\text{VR} = \mathbf{34.41\%}$ *(from Q.28 above)*.
 - **Comment:** The synchronous impedance method gives a **much higher (pessimistic)** regulation ($91.68\%$) because it uses unsaturated $X_S$, whereas the MMF method gives a **lower (optimistic)** value ($34.41\%$).
 
@@ -991,7 +1029,7 @@ A field current of $200\text{ A}$ is found necessary to circulate full load curr
 - **(i) Conductors per Phase:** Assuming 1 turn/coil (double-layer $\implies 2$ coil-sides/slot $= 2$ conductors/slot):
   $$Z_{\text{ph}} = \frac{90 \times 2}{3} = \mathbf{60\text{ conductors/phase}}\quad (N_{\text{ph}} = 30\text{ turns/ph})$$
 - **(ii) Distribution Factor:** $q = \dfrac{90}{6 \times 3} = 5$, $\quad \gamma = \dfrac{180^\circ}{90/6} = 12^\circ$:
-  $$K_d = \frac{\sin(5 \times 6^\circ)}{5\sin(6^\circ)} = \mathbf{0.9567}$$
+  $$K_d = \frac{\sin(5 \times 6^\circ)}{5\sin(6^\circ)} = \frac{0.5}{5 \times 0.10453} = \mathbf{0.9567}$$
 - **(iii) Generated Voltage per Phase ($K_p = 1$):**
   $$E_{\text{ph}} = 4.44 \times 50 \times 30 \times 0.032 \times 0.9567 = \mathbf{203.89\text{ V}}$$
 
@@ -1007,8 +1045,9 @@ A field current of $200\text{ A}$ is found necessary to circulate full load curr
 #### 106. **(p. 48, Q.1 (c) — 5th Semester Exam 2011 (EEE 321, 08 Series))** A $5\text{ kVA}$, $220\text{ V}$, $60\text{ Hz}$ polyphase alternator is Y-connected. The effective armature resistance per phase is $0.6\ \Omega$, and the armature reactance per phase is $3.2\ \Omega$. What is the generated voltage when rated load is being supplied at (a) unity power factor, and (b) $0.7$ leading power factor?
 
 - **(a) Unity PF:** $E_{\text{ph}} = \mathbf{141.27\text{ V}}$ ($E_L = \mathbf{244.69\text{ V}}$) *(from Q.87)*.
-- **(b) $0.7\text{ PF Leading}$ ($\mathbf{I}_A = 13.12\angle{+45.57^\circ}\text{ A}$):**
-  $$E_{\text{ph}} = |127.02 + 13.12\angle{45.57^\circ}(0.60 + j 3.2)| = \mathbf{108.36\text{ V/ph}}\quad (E_L = \mathbf{187.68\text{ V}})$$
+- **(b) $0.7\text{ PF Leading}$ ($\theta = +\cos^{-1}0.7 = +45.57^\circ$, $\sin\theta = 0.7141$, $\mathbf{I}_A = 13.12(0.7 + j 0.7141) = 9.19 + j 9.37\text{ A}$):**
+  $$\mathbf{E}_{\text{ph}} = 127.02 + (9.19 + j 9.37)(0.60 + j 3.2) = 127.02 + (5.51 - 29.98) + j(29.41 + 5.62) = 102.55 + j 35.03\text{ V/ph}$$
+  $$E_{\text{ph}} = \sqrt{102.55^2 + 35.03^2} = \mathbf{108.36\text{ V/ph}}\quad (E_L = \sqrt{3}(108.36) = \mathbf{187.68\text{ V}})$$
 
 #### 107. **(p. 48, Q.2 (a) — 5th Semester Exam 2011 (EEE 321, 08 Series))** What factors affect the alternator size ? Write down the advantages of having stationary armature of an alternator.
 
@@ -1158,7 +1197,8 @@ Find the voltage regulation of the alternator for full load current at $0.8\text
 
 - **Given:** $V_\phi = \dfrac{4160}{\sqrt{3}} = 2401.78\text{ V}$, $\quad I_A = \dfrac{3750\times 10^3}{\sqrt{3}\times 4160} = 520.45\text{ A}$, $\quad Z_S = 0.2 + j 2.50\ \Omega$, unity PF.
 - **(i) Open-Circuit Line Voltage ($E_L$):**
-  $$E_A = |2401.78 + 520.45(0.2 + j 2.50)| = 2823.52\text{ V/ph} \implies V_{\text{OC,LL}} = \sqrt{3} E_A = \mathbf{4890.48\text{ V}}$$
+  $$\mathbf{E}_A = 2401.78 + 520.45(0.2 + j 2.50) = 2401.78 + 104.09 + j 1301.13 = 2505.87 + j 1301.13\text{ V/ph}$$
+  $$E_A = \sqrt{2505.87^2 + 1301.13^2} = 2823.52\text{ V/ph} \implies V_{\text{OC,LL}} = \sqrt{3}(2823.52) = \mathbf{4890.48\text{ V}}$$
 - **(ii) Percent Regulation:**
   $$\text{VR} = \frac{4890.48 - 4160}{4160} \times 100\% = \mathbf{17.56\%}$$
 
@@ -1264,10 +1304,12 @@ Determine the load taken by each machine for total load of $80\text{ MW}$ when t
 #### 146. **(p. 56, Q.1 (c) — 5th Semester Exam 2006 (EEE 321C, 03 Series))** A $1000\text{ kVA}$, $4600\text{ V}$, $3\phi$, Y-connected alternator has an armature resistance of $2\ \Omega$ per phase and a synchronous armature reactance of $20\ \Omega$ per phase. Find the full load generated voltage per phase and voltage regulation at (i) $0.75\text{ p.f.}$ lagging (ii) $0.75\text{ p.f.}$ leading. Explain under what condition the voltage regulation becomes negative?
 
 - **Given:** $V_\phi = \dfrac{4600}{\sqrt{3}} = 2655.81\text{ V}$, $\quad I_A = \dfrac{1000\times 10^3}{\sqrt{3}\times 4600} = 125.51\text{ A}$, $\quad Z_S = 2 + j 20\ \Omega$.
-- **(i) $0.75\text{ PF Lagging}$ ($\mathbf{I}_A = 125.51\angle{-41.41^\circ}\text{ A}$):**
-  $$E_{\text{ph}} = |2655.81 + 125.51\angle{-41.41^\circ}(2 + j 20)| = \mathbf{4820.45\text{ V/ph}}, \qquad \text{VR} = \frac{4820.45 - 2655.81}{2655.81}\times 100\% = \mathbf{+81.51\%}$$
-- **(ii) $0.75\text{ PF Leading}$ ($\mathbf{I}_A = 125.51\angle{+41.41^\circ}\text{ A}$):**
-  $$E_{\text{ph}} = |2655.81 + 125.51\angle{41.41^\circ}(2 + j 20)| = \mathbf{2366.09\text{ V/ph}}, \qquad \text{VR} = \frac{2366.09 - 2655.81}{2655.81}\times 100\% = \mathbf{-10.91\%}$$
+- **(i) $0.75\text{ PF Lagging}$ ($\theta = -\cos^{-1}0.75 = -41.41^\circ$, $\sin\theta = -0.6614$, $\mathbf{I}_A = 94.13 - j 83.02\text{ A}$):**
+  $$\mathbf{E}_{\text{ph}} = 2655.81 + (94.13 - j 83.02)(2 + j 20) = 2655.81 + (188.26 + 1660.40) + j(1882.60 - 166.04) = 4504.47 + j 1716.56\text{ V/ph}$$
+  $$E_{\text{ph}} = \sqrt{4504.47^2 + 1716.56^2} = \mathbf{4820.45\text{ V/ph}}, \qquad \text{VR} = \frac{4820.45 - 2655.81}{2655.81}\times 100\% = \mathbf{+81.51\%}$$
+- **(ii) $0.75\text{ PF Leading}$ ($\mathbf{I}_A = 94.13 + j 83.02\text{ A}$):**
+  $$\mathbf{E}_{\text{ph}} = 2655.81 + (94.13 + j 83.02)(2 + j 20) = 2655.81 + (188.26 - 1660.40) + j(1882.60 + 166.04) = 1183.67 + j 2048.64\text{ V/ph}$$
+  $$E_{\text{ph}} = \sqrt{1183.67^2 + 2048.64^2} = \mathbf{2366.09\text{ V/ph}}, \qquad \text{VR} = \frac{2366.09 - 2655.81}{2655.81}\times 100\% = \mathbf{-10.91\%}$$
 - **Negative VR Condition:** Occurs at **leading (capacitive) power factors** when magnetizing armature reaction raises $V_\phi > E_{\text{ph}}$.
 
 #### 147. **(p. 56, Q.2 (a) — 5th Semester Exam 2006 (EEE 321C, 03 Series))** Why synchronous impedance method of determining voltage regulation is referred to as 'pessimestic' method? What assumptions should be made to obtain higher regulation using synchronous impedance method?
@@ -1278,8 +1320,9 @@ Determine the load taken by each machine for total load of $80\text{ MW}$ when t
 
 - **Given:** $S = 3\text{ MVA}$, $P = 6$, $n_s = 1000\text{ rpm}$ ($\omega_s = \dfrac{2\pi(1000)}{60} = 104.72\text{ rad/s}$), $V_\phi = \dfrac{3300}{\sqrt{3}} = 1905.26\text{ V}$, $I_A = \dfrac{3\times 10^6}{\sqrt{3}\times 3300} = 524.86\text{ A}$.
 - **Synchronous Reactance:** $Z_{\text{base}} = \dfrac{1905.26}{524.86} = 3.63\ \Omega \implies X_S = 0.25 \times 3.63 = 0.9075\ \Omega$.
-- **Generated EMF & Torque Angle:**
-  $$\mathbf{E}_A = 1905.26 + 524.86\angle{-36.87^\circ}(j 0.9075) = 2223.93\angle{9.87^\circ}\text{ V/ph}$$
+- **Generated EMF & Torque Angle ($\mathbf{I}_A = 524.86\angle{-36.87^\circ} = 419.89 - j 314.92\text{ A}$):**
+  $$\mathbf{E}_A = 1905.26 + (419.89 - j 314.92)(j 0.9075) = 1905.26 + 285.79 + j 381.05 = 2191.05 + j 381.05\text{ V/ph}$$
+  $$E_A = \sqrt{2191.05^2 + 381.05^2} = 2223.93\text{ V/ph}, \qquad \delta = \tan^{-1}\left(\frac{381.05}{2191.05}\right) = 9.87^\circ$$
 - **Synchronizing Power & Torque (per mechanical degree, $1\text{ mech deg} = \dfrac{6}{2}\times\dfrac{\pi}{180} = 0.05236\text{ elec rad}$):**
   $$P_{\text{syn}} = \left(\frac{3 E_A V_\phi}{X_S}\cos\delta\right) \times 0.05236 = \frac{3(2223.93)(1905.26)}{0.9075}\cos(9.87^\circ) \times 0.05236 = \mathbf{722.57\text{ kW/mech}^\circ}$$
   $$T_{\text{syn}} = \frac{P_{\text{syn}}}{\omega_s} = \frac{722570}{104.72} = \mathbf{6900.0\text{ N}\cdot\text{m/mech}^\circ}$$
@@ -1358,7 +1401,9 @@ Calculate the percentage regulation at full loads and at $0.8\text{ p.f}$ laggin
 - **Numerical Calculation:**
   - $V_\phi = \dfrac{2300}{\sqrt{3}} = 1327.91\text{ V}$, $\quad I_A = \dfrac{1500\times 10^3}{\sqrt{3}\times 2300} = 376.53\text{ A}$.
   - $Z_S = \dfrac{900/\sqrt{3}}{376.53} = 1.3800\ \Omega$, $\quad R_A = \dfrac{16}{2 \times 100} = 0.0800\ \Omega$, $\quad X_S = \sqrt{1.3800^2 - 0.0800^2} = 1.3777\ \Omega$.
-  - At $0.8\text{ PF lagging}$: $E_A = |1327.91 + 376.53\angle{-36.87^\circ}(0.0800 + j 1.3777)| = 1709.95\text{ V/ph}$.
+  - At $0.8\text{ PF lagging}$ ($\mathbf{I}_A = 376.53\angle{-36.87^\circ} = 301.22 - j 225.92\text{ A}$):
+    $$\mathbf{E}_A = 1327.91 + (301.22 - j 225.92)(0.0800 + j 1.3777) = 1327.91 + (24.10 + 311.25) + j(414.99 - 18.07) = 1663.26 + j 396.92\text{ V/ph}$$
+    $$E_A = \sqrt{1663.26^2 + 396.92^2} = 1709.95\text{ V/ph}$$
   - $\text{VR} = \dfrac{1709.95 - 1327.91}{1327.91}\times 100\% = \mathbf{28.77\%}$.
 
 #### 160. **(p. 59, Q.3 (a) — 5th Semester Exam 2004 (EEE 321C))** What are the conditions to be fulfilled when two alternators are to be connected in parallel?
@@ -1423,7 +1468,8 @@ With armature short circuited and full-load current flowing the field current is
 
 → *Same problem as Q.25 above (plus voltage regulation).*
 - **Field Current Required:** $I_f = \mathbf{37.46\text{ A}}$ *(from Q.25)*.
-- **Voltage Regulation:** At $I_f = 37.46\text{ A}$, $V_{\text{OC}} = 7573.6\text{ V} \implies \text{VR} = \dfrac{7573.6 - 6000}{6000}\times 100\% = \mathbf{26.23\%}$.
+- **Voltage Regulation:** Interpolating OCC between $(30\text{ A}, 7000\text{ V})$ and $(43\text{ A}, 8000\text{ V})$ at $I_f = 37.46\text{ A}$:
+  $$V_{\text{OC}} = 7000 + \frac{37.46 - 30}{43 - 30}(8000 - 7000) = 7573.6\text{ V} \implies \text{VR} = \frac{7573.6 - 6000}{6000}\times 100\% = \mathbf{26.23\%}$$
 
 #### 170. **(p. 60, Q.3 (a) — 5th Semester Exam 2003 (EEE 321C))** What do you mean by armature reaction of an alternator?
 
@@ -1526,10 +1572,12 @@ A $500\text{ kVA}$, $1100\text{ V}$, $50\text{ Hz}$, 3-$\varphi$ alternator is Y
 
 - **Voltage Regulation:** → *See Q.83 above.*
 - **Given:** $V_\phi = \dfrac{1100}{\sqrt{3}} = 635.09\text{ V}$, $\quad I_A = \dfrac{500\times 10^3}{\sqrt{3}\times 1100} = 262.43\text{ A}$, $\quad Z_S = 0.15 + j 1.20\ \Omega$.
-- **(i) Unity PF:**
-  $$E_{\text{ph}} = |635.09 + 262.43(0.15 + j 1.20)| = 744.35\text{ V} \implies \text{VR} = \frac{744.35 - 635.09}{635.09}\times 100\% = \mathbf{17.20\%}$$
-- **(ii) $0.9\text{ PF Lagging}$ ($\mathbf{I}_A = 262.43\angle{-25.84^\circ}\text{ A}$):**
-  $$E_{\text{ph}} = |635.09 + 262.43\angle{-25.84^\circ}(0.15 + j 1.20)| = 850.54\text{ V} \implies \text{VR} = \frac{850.54 - 635.09}{635.09}\times 100\% = \mathbf{33.92\%}$$
+- **(i) Unity PF ($\mathbf{I}_A = 262.43\angle 0^\circ\text{ A}$):**
+  $$\mathbf{E}_{\text{ph}} = 635.09 + 262.43(0.15 + j 1.20) = 635.09 + 39.36 + j 314.92 = 674.45 + j 314.92\text{ V}$$
+  $$E_{\text{ph}} = \sqrt{674.45^2 + 314.92^2} = 744.35\text{ V} \implies \text{VR} = \frac{744.35 - 635.09}{635.09}\times 100\% = \mathbf{17.20\%}$$
+- **(ii) $0.9\text{ PF Lagging}$ ($\theta = -\cos^{-1}0.9 = -25.84^\circ$, $\sin\theta = -0.4359$, $\mathbf{I}_A = 236.19 - j 114.39\text{ A}$):**
+  $$\mathbf{E}_{\text{ph}} = 635.09 + (236.19 - j 114.39)(0.15 + j 1.20) = 635.09 + (35.43 + 137.27) + j(283.43 - 17.16) = 807.79 + j 266.27\text{ V}$$
+  $$E_{\text{ph}} = \sqrt{807.79^2 + 266.27^2} = 850.54\text{ V} \implies \text{VR} = \frac{850.54 - 635.09}{635.09}\times 100\% = \mathbf{33.92\%}$$
 
 ---
 
@@ -1608,17 +1656,19 @@ g) Plot of $|I_A|$ vs. $E_A$ as flux varies from $0\%$ to $100\%$ of rated condi
 
 - **a) Rated Armature Current:**
   $$I_A = \frac{100\times 10^6}{\sqrt{3}\times 14400} = \mathbf{4009.38\text{ A}} \quad (\text{at } \angle{-36.87^\circ})$$
-- **b) Rated Internal Voltage ($V_\phi = \frac{14400}{\sqrt{3}} = 8313.84\text{ V}$):**
-  $$\mathbf{E}_A = 8313.84 + 4009.38\angle{-36.87^\circ}(j 2.07) = \mathbf{14859.35\angle{26.54^\circ}\text{ V/ph}}$$
+- **b) Rated Internal Voltage ($V_\phi = \frac{14400}{\sqrt{3}} = 8313.84\text{ V}$, $\mathbf{I}_A = 4009.38\angle{-36.87^\circ} = 3207.50 - j 2405.63\text{ A}$):**
+  $$\mathbf{E}_A = 8313.84 + (3207.50 - j 2405.63)(j 2.07) = 8313.84 + 4979.65 + j 6639.53 = 13293.49 + j 6639.53\text{ V/ph}$$
+  $$E_A = \sqrt{13293.49^2 + 6639.53^2} = 14859.35\text{ V/ph}, \quad \delta = \tan^{-1}\left(\frac{6639.53}{13293.49}\right) = 26.54^\circ \implies \mathbf{E}_A = \mathbf{14859.35\angle{26.54^\circ}\text{ V/ph}}$$
 - **c) New $I_A$ if $E_A$ is Reduced by $5\%$:**
   - $E_{A,\text{new}} = 0.95 \times 14859.35 = 14116.38\text{ V}$.
-  - On an infinite bus with constant $P$, $E_A \sin\delta = \text{const} \implies \sin\delta_{\text{new}} = \dfrac{14859.35\sin(26.54^\circ)}{14116.38} \implies \delta_{\text{new}} = 28.06^\circ$.
-  - $\mathbf{I}_{A,\text{new}} = \dfrac{14116.38\angle{28.06^\circ} - 8313.84}{j 2.07} = \mathbf{3780.89\angle{-31.97^\circ}\text{ A}}$
+  - On an infinite bus with constant $P$, $E_A \sin\delta = \text{const} \implies \sin\delta_{\text{new}} = \dfrac{14859.35\sin(26.54^\circ)}{14116.38} = 0.4703 \implies \delta_{\text{new}} = 28.06^\circ$.
+  - $\mathbf{E}_{A,\text{new}} = 14116.38(\cos 28.06^\circ + j\sin 28.06^\circ) = 12457.48 + j 6639.53\text{ V/ph}$.
+  - $\mathbf{I}_{A,\text{new}} = \dfrac{(12457.48 + j 6639.53) - 8313.84}{j 2.07} = \dfrac{4143.64 + j 6639.53}{j 2.07} = 3207.50 - j 2001.76 = \mathbf{3780.89\angle{-31.97^\circ}\text{ A}}$
 - **d) New Reactive Power $Q$:**
   $$Q_{\text{new}} = 3 V_\phi I_{A,\text{new}} \sin(31.97^\circ) = 3(8313.84)(3780.89)(0.5295) = \mathbf{49.93\text{ MVAR (lagging)}}$$
 - **e) Phasor Diagram:** As $E_A$ drops by $5\%$, the tip of $\mathbf{E}_A$ moves left along the horizontal constant-$P$ line ($E_A\sin\delta = \text{const}$), $\delta$ increases from $26.54^\circ$ to $28.06^\circ$, and $\mathbf{I}_A$ rotates upward along the vertical constant-$P$ line ($I_A\cos\theta = \text{const}$) from $-36.87^\circ$ to $-31.97^\circ$, reducing $Q$ from $60\text{ MVAR}$ to $49.93\text{ MVAR}$.
 - **f) Plot of $P$ vs. $\Phi$ ($0\%$ to $100\%$):** Since $P$ is governed by the prime mover ($80\text{ MW}$), $P$ remains a **flat horizontal line at $80\text{ MW}$** across $\Phi$ (assuming stability limit $E_A > \dfrac{P X_S}{3 V_\phi} = 6640\text{ V}$, i.e., $\Phi > 44.7\%$ of rated flux; below that, the machine loses synchronism).
-- **g) Plot of $|I_A|$ vs. $E_A$ (V-curve):** As $E_A$ varies from $44.7\%$ to $100\%$ of rated ($6.64\text{ kV}$ to $14.86\text{ kV}$), $|I_A|$ traces the classic **V-curve**, reaching its minimum ($I_A = I_A\cos\theta = 3207.5\text{ A}$ at unity PF) when $E_A = \sqrt{V_\phi^2 + (I_A X_S)^2} = \mathbf{10.63\text{ kV}}$ ($71.5\%$ flux), and rising on both sides (leading for $E_A < 10.63\text{ kV}$, lagging for $E_A > 10.63\text{ kV}$).
+- **g) Plot of $|I_A|$ vs. $E_A$ (V-curve):** As $E_A$ varies from $44.7\%$ to $100\%$ of rated ($6.64\text{ kV}$ to $14.86\text{ kV}$), $|I_A|$ traces the classic **V-curve**, reaching its minimum ($I_A = I_A\cos\theta = 3207.5\text{ A}$ at unity PF) when $E_A = \sqrt{V_\phi^2 + (I_A X_S)^2} = \sqrt{8313.84^2 + (3207.5 \times 2.07)^2} = \mathbf{10.64\text{ kV}}$ ($71.6\%$ flux), and rising on both sides (leading for $E_A < 10.64\text{ kV}$, lagging for $E_A > 10.64\text{ kV}$).
 
 #### 189. **(p. 66, Q.1 — CT#1, EEE: 3107)** **[figure Involved]** Given the rotor, stator, and net magnetic fields in the AC machine diagram below, find the direction of induced torque, determine whether it acts as a motor or a generator, and explain why.
 
@@ -1673,8 +1723,9 @@ e) If the current line voltage is $460\text{ V}$, what must the generator's oper
   $$I_d = \frac{E_A - V_\phi\cos\delta}{X_d}, \qquad I_q = \frac{V_\phi\sin\delta}{X_q}$$
 - Three-phase active power developed:
   $$P = 3 V_\phi (I_q \cos\delta + I_d \sin\delta)$$
-- Substituting $I_d$ and $I_q$:
-  $$P = 3 V_\phi \left[ \frac{V_\phi\sin\delta\cos\delta}{X_q} + \frac{(E_A - V_\phi\cos\delta)\sin\delta}{X_d} \right] = \mathbf{\frac{3 E_A V_\phi}{X_d}\sin\delta + \frac{3 V_\phi^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta}$$
+- Substituting $I_d$ and $I_q$, and using $\sin\delta\cos\delta = \frac{1}{2}\sin 2\delta$:
+  $$P = 3 V_\phi \left[ \frac{V_\phi\sin\delta\cos\delta}{X_q} + \frac{E_A\sin\delta - V_\phi\sin\delta\cos\delta}{X_d} \right] = 3 V_\phi \left[ \frac{E_A}{X_d}\sin\delta + V_\phi\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin\delta\cos\delta \right]$$
+  $$P = \mathbf{\frac{3 E_A V_\phi}{X_d}\sin\delta + \frac{3 V_\phi^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta}$$
 - **Proof:** The second term $\dfrac{3 V_\phi^2}{2}\left(\dfrac{1}{X_q} - \dfrac{1}{X_d}\right)\sin 2\delta$ is the **reluctance power**; it depends only on $V_\phi, X_d, X_q$, and $\delta$, and **does not contain $E_A$**—hence it is completely **independent of field excitation**.
 
 #### 194. **(p. 71, Q.No.2 (Block 1) — CT(3) on EEE-3107)** Explain the condition for paralleling alternators with infinite bus-bars.
@@ -1683,7 +1734,7 @@ e) If the current line voltage is $460\text{ V}$, what must the generator's oper
 
 #### 195. **(p. 71, Q.No.3 (Block 1) — CT(3) on EEE-3107)** A $36\text{ MVA}$, $21\text{ kVB}$, $1800\text{ rpm}$ alternator has a armature resistance of $6\text{ ohms}$ and synchronous reactance of $5\text{ ohms}$. If the line to neural exciting voltage is $12\text{ kV}$ and line to line system voltage is $17.3\text{ kV}$, then calculate (i) the power which the machine delivers when torque angle is $45^\circ$, and (ii) the peak power which the machine can deliver before it falls out of step.
 
-- **Given:** $E_{\text{ph}} = 12000\text{ V}$, $\quad V_\phi = \dfrac{17300}{\sqrt{3}} = 9988.16\text{ V}$, $\quad Z_S = 6 + j 5 = 7.8102\angle{39.81^\circ}\ \Omega$ ($\theta_z = 39.81^\circ$).
+- **Given:** $E_{\text{ph}} = 12000\text{ V}$, $\quad V_\phi = \dfrac{17300}{\sqrt{3}} = 9988.16\text{ V}$, $\quad Z_S = \sqrt{6^2 + 5^2} = 7.8102\ \Omega$, $\quad \theta_z = \tan^{-1}(5/6) = 39.81^\circ$ ($\mathbf{Z}_S = 7.8102\angle{39.81^\circ}\ \Omega$).
 - **Formula (with $R_A \ne 0$):**
   $$P = 3 \left[ \frac{E_{\text{ph}} V_\phi}{Z_S}\cos(\theta_z - \delta) - \frac{V_\phi^2}{Z_S}\cos\theta_z \right]$$
 - **(i) Power at $\delta = 45^\circ$:**
@@ -1709,9 +1760,10 @@ e) If the current line voltage is $460\text{ V}$, what must the generator's oper
 
 - **Synchronous Impedance & Reactance:**
   $$Z_S = \frac{50}{200} = \mathbf{0.25\ \Omega}, \qquad X_S = \sqrt{0.25^2 - 0.1^2} = \mathbf{0.2291\ \Omega}$$
-- **Required Induced Voltage ($V = 200\text{ V}$, $I = 100\text{ A}$ at $0.8\text{ lag}$):**
-  $$\mathbf{E}_A = 200 + 100\angle{-36.87^\circ}(0.1 + j 0.2291) = \mathbf{222.09\angle{3.29^\circ}\text{ V}}$$
-- **Phasor Diagram:** $\mathbf{V}$ at $0^\circ$, $\mathbf{I}$ lagging by $36.87^\circ$, $\mathbf{I}R_A = 10\text{ V}$ parallel to $\mathbf{I}$, $j\mathbf{I}X_S = 22.91\text{ V}$ at $+90^\circ$ to $\mathbf{I}$, closing to $\mathbf{E}_A = 222.09\text{ V}$ at $+3.29^\circ$.
+- **Required Induced Voltage ($V = 200\text{ V}$, $\mathbf{I} = 100\angle{-36.87^\circ} = 80 - j 60\text{ A}$):**
+  $$\mathbf{E}_A = 200 + (80 - j 60)(0.1 + j 0.2291) = 200 + (8.00 + 13.75) + j(18.33 - 6.00) = 221.75 + j 12.33\text{ V}$$
+  $$E_A = \sqrt{221.75^2 + 12.33^2} = 222.09\text{ V}, \qquad \delta = \tan^{-1}\left(\frac{12.33}{221.75}\right) = 3.18^\circ \implies \mathbf{E}_A = \mathbf{222.09\angle{3.18^\circ}\text{ V}}$$
+- **Phasor Diagram:** $\mathbf{V}$ at $0^\circ$, $\mathbf{I}$ lagging by $36.87^\circ$, $\mathbf{I}R_A = 10\text{ V}$ parallel to $\mathbf{I}$, $j\mathbf{I}X_S = 22.91\text{ V}$ at $+90^\circ$ to $\mathbf{I}$, closing to $\mathbf{E}_A = 222.09\text{ V}$ at $+3.18^\circ$.
 
 #### 200. **(p. 72, Q1 (Slip 3) — CT-1, EEE-2205)** Define short-pitch or chorded winding. What are the advantages and disadvantages of it?
 

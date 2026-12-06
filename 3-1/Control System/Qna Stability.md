@@ -84,22 +84,24 @@
   $$s^8 + 3s^7 + 10s^6 + 24s^5 + 48s^4 + 96s^3 + 128s^2 + 192s + 128 = 0$$
 - **Routh Array:**
   - $s^8$: $1, \; 10, \; 48, \; 128, \; 128$
-  - $s^7$: $3, \; 24, \; 96, \; 192$ $\xrightarrow{\div 3}$ $1, \; 8, \; 32, \; 64$
-  - $s^6$: $2, \; 16, \; 64, \; 128$ $\xrightarrow{\div 2}$ $1, \; 8, \; 32, \; 64$
-  - $s^5$: $0, \; 0, \; 0, \; 0$ $\implies$ **Row of zeros!**
+  - $s^7$: $3, \; 24, \; 96, \; 192 \xrightarrow{\div 3} 1, \; 8, \; 32, \; 64$
+  - $s^6$: $\frac{1(10)-1(8)}{1}=2, \; \frac{1(48)-1(32)}{1}=16, \; \frac{1(128)-1(64)}{1}=64, \; 128 \xrightarrow{\div 2} 1, \; 8, \; 32, \; 64$
+  - $s^5$: $0, \; 0, \; 0, \; 0 \implies$ **Row of zeros!**
 - **Auxiliary Polynomial** from $s^6$ row:
   $$A(s) = s^6 + 8s^4 + 32s^2 + 64 = 0 \implies \frac{dA}{ds} = 6s^5 + 32s^3 + 64s$$
   - Replace $s^5$ row with $6, \; 32, \; 64$ ($\div 2 \to 3, \; 16, \; 32$):
-  - $s^4$: $\frac{24-16}{3} = \frac{8}{3}, \; \frac{96-32}{3} = \frac{64}{3}, \; 64$ $\xrightarrow{\times 3/8}$ $1, \; 8, \; 24$
-  - $s^3$: $16-24 = -8, \; 32-72 = -40$ $\xrightarrow{\div 8}$ $-1, \; -5$
-  - $s^2$: $\frac{-8+5}{-1} = 3, \; 24$ $\xrightarrow{\div 3}$ $1, \; 8$
-  - $s^1$: $-5 - (-8) = 3$
+  - $s^4$: $\frac{3(8)-1(16)}{3} = \frac{8}{3}, \; \frac{3(32)-1(32)}{3} = \frac{64}{3}, \; 64 \xrightarrow{\times 3/8} 1, \; 8, \; 24$
+  - $s^3$: $\frac{1(16)-3(8)}{1} = -8, \; \frac{1(32)-3(24)}{1} = -40 \xrightarrow{\div 8} -1, \; -5$
+  - $s^2$: $\frac{(-1)(8)-1(-5)}{-1} = 3, \; 24 \xrightarrow{\div 3} 1, \; 8$
+  - $s^1$: $\frac{1(-5)-(-1)(8)}{1} = 3$
   - $s^0$: $8$
-- **Sign changes in 1st column:** $(+1, +1, +1, +3, +1, -1, +1, +3, +8)$ $\implies$ **2 sign changes** ($+1 \to -1 \to +1$).
+- **Sign changes in 1st column:** $(+1, +1, +1, +3, +1, -1, +1, +3, +8) \implies$ **2 sign changes** ($+1 \to -1 \to +1$).
 - **Roots of $A(s) = 0$:** Factoring $s^6 + 8s^4 + 32s^2 + 64 = (s^2 + 4)(s^4 + 4s^2 + 16) = 0$:
   - $s^2 + 4 = 0 \implies s = \pm j2$ (**2 poles on $j\omega$-axis**).
-  - $s^4 + 4s^2 + 16 = 0 \implies s = 1 \pm j\sqrt{3}$ (**2 RHP**) and $s = -1 \pm j\sqrt{3}$ (**2 LHP**).
-- **Remaining 2 poles** (from $s^8/A(s) = s^2 + 3s + 2 = 0$): $s = -1, -2$ (**2 LHP**).
+  - $s^4 + 4s^2 + 16 = 0 \implies s^2 = \frac{-4 \pm \sqrt{16 - 64}}{2} = -2 \pm j2\sqrt{3} = 4\angle \pm 120^\circ \implies s = \pm 2\angle \pm 60^\circ = 1 \pm j\sqrt{3}$ (**2 RHP**) and $-1 \pm j\sqrt{3}$ (**2 LHP**).
+- **Remaining 2 poles** (polynomial division $D(s) \div A(s)$):
+  $$\frac{s^8 + 3s^7 + 10s^6 + 24s^5 + 48s^4 + 96s^3 + 128s^2 + 192s + 128}{s^6 + 8s^4 + 32s^2 + 64} = s^2 + 3s + 2 = (s + 1)(s + 2) = 0$$
+  giving $s = -1, -2$ (**2 LHP**).
 - **Conclusion:**
   - **RHP poles:** **2**
   - **$j\omega$-axis poles:** **2**
@@ -112,9 +114,9 @@
   - $s^4$: $1, \; 1, \; k+4$
   - $s^3$: $2, \; 9$
   - $s^2$: $\frac{2(1) - 1(9)}{2} = \mathbf{-3.5}, \; k+4$
-  - $s^1$: $\dots$
+  - $s^1$: $\frac{(-3.5)(9) - 2(k+4)}{-3.5} = \frac{-39.5 - 2k}{-3.5} = \frac{2k + 39.5}{3.5}$
   - $s^0$: $k+4$
-- **Observation:** The $s^2$ row's 1st-column entry is **$-3.5 < 0$** regardless of $k$!
+- **Observation:** The $s^2$ row's 1st-column entry is **$-3.5 < 0$** regardless of $k$, guaranteeing at least one sign change ($+2 \to -3.5$, plus further sign changes depending on $2k + 39.5$ and $k + 4$).
 - **(i) Range of $k$ for stability:** **No value of $k$** can make the system stable (always at least 2 RHP poles due to sign changes in the 1st column).
 - **(ii) Value of $k$ for marginal stability:** **None** (impossible to eliminate the negative entry $-3.5$, so the system cannot be marginally stable for any real $k$).
 
@@ -123,7 +125,7 @@
 ![[attachments/fig_p32_q_5_a.png]]
 
 - **Open-loop TF:** $G(s) = \frac{K(s-2)}{(s+1)(s^2+6s+25)} = \frac{K(s-2)}{s^3 + 7s^2 + 31s + 25}$.
-- **Characteristic Equation:**
+- **Characteristic Equation:** $1 + G(s) = 0 \implies (s^3 + 7s^2 + 31s + 25) + K(s - 2) = 0$:
   $$s^3 + 7s^2 + (31 + K)s + (25 - 2K) = 0$$
 - **Routh Array:**
   - $s^3$: $1, \; 31 + K$
@@ -157,7 +159,7 @@
   - Set $s^1$ row $= 0$: $4K - 30 = 0 \implies \mathbf{K = 7.5}$.
 - **(iii) Root locations at $K = 7.5$:**
   - Auxiliary equation from $s^2$ row: $5s^2 + 7.5 = 0 \implies s^2 = -1.5 \implies \mathbf{s = \pm j\sqrt{1.5} \approx \pm j1.225}$.
-  - Remaining root (from $s^3 + 5s^2 + 1.5s + 7.5 = (s+5)(s^2+1.5) = 0$): $\mathbf{s = -5}$.
+  - Remaining root: $s^3 + 5s^2 + 1.5s + 7.5 = s^2(s + 5) + 1.5(s + 5) = (s + 5)(s^2 + 1.5) = 0 \implies \mathbf{s = -5}$.
 
 #### 11. **Page 34, Q.5(c) (RUET 2022 Odd Semester (SECTION-B)):** Write down the limitations and conditions of Routh's stability criterion. What is meant by breakaway and break-in point? *(Exact duplicate also on: Page 22, Row 8 (c) (Question Analysis Table (Year 19)))*
 
@@ -195,10 +197,10 @@
   - $s^3$: $0, \; 0, \; 0$ $\implies$ **Row of zeros!**
 - **Auxiliary Polynomial:** $A(s) = s^4 + 2s^2 + 1 = (s^2 + 1)^2 = 0$.
   - $\frac{dA}{ds} = 4s^3 + 4s \implies$ replace $s^3$ row with $4, \; 4$ ($\div 4 \to 1, \; 1$).
-  - $s^2$: $1, \; 1$
-  - $s^1$: $0$ (replace with derivative of $s^2 + 1$: $2s \to 2$)
+  - $s^2$: $\frac{1(2) - 1(1)}{1} = 1, \; 1$
+  - $s^1$: $0 \implies$ from $s^2$ row $A_2(s) = s^2 + 1$, $\frac{dA_2}{ds} = 2s \to 2$
   - $s^0$: $1$
-- **Conclusion:** Although there are **no sign changes** in the first column (no RHP poles), $A(s) = (s^2 + 1)^2 = 0$ yields **repeated poles on the $j\omega$-axis** at $s = \pm j$ (multiplicity 2), and one LHP pole at $s = -4$. Repeated $j\omega$-axis poles produce $t\sin(t)$ terms $\implies$ System is **Unstable**.
+- **Conclusion:** Factoring the characteristic polynomial gives $(s + 4)(s^4 + 2s^2 + 1) = (s + 4)(s^2 + 1)^2 = 0$. Although there are **no sign changes** in the first column (no RHP poles), $A(s) = (s^2 + 1)^2 = 0$ yields **repeated poles on the $j\omega$-axis** at $s = \pm j$ (multiplicity 2), plus one LHP pole at $s = -4$. Repeated $j\omega$-axis poles produce $t\sin(t)$ terms $\implies$ System is **Unstable**.
 
 #### 16. **Page 41, Q.5(a) (RUET 2018 Odd Semester (SECTION-B)):** Define stability and classify it. What does the Routh Hurwitz criteria tell us? *(Exact duplicate also on: Page 23, Row 4 (a) (Question Analysis Table (Year 15)); Page 6, Q.(33) (Handwritten Theory Questions List))*
 
@@ -216,7 +218,7 @@
   - $s^0$: $2K$
 - **Conditions for stability ($K > 0$):**
   1. $192 - K > 0 \implies K < 192$
-  2. $-K^2 + 15K + 2880 > 0 \implies K^2 - 15K - 2880 < 0 \implies (K - 61.69)(K + 46.69) < 0 \implies K < 61.69$
+  2. $-K^2 + 15K + 2880 > 0 \implies K^2 - 15K - 2880 < 0$. Roots: $K = \frac{15 \pm \sqrt{225 + 11520}}{2} = \frac{15 \pm \sqrt{11745}}{2} \approx 61.69, -46.69 \implies K < 61.69$ (since $K > 0$).
   3. $2K > 0 \implies K > 0$
 - **Range for stability:** $\mathbf{0 < K < 61.69}$ (exact: $0 < K < \frac{15 + \sqrt{11745}}{2}$).
 
@@ -228,9 +230,9 @@
 - **Routh Array:**
   - $s^5$: $2, \; 2, \; 2$
   - $s^4$: $3, \; 3, \; 1$
-  - $s^3$: $0, \; \frac{4}{3}$ $\implies$ Replace $0$ with $\epsilon > 0$: $\epsilon, \; \frac{4}{3}$
-  - $s^2$: $3 - \frac{4}{\epsilon}, \; 1$
-  - $s^1$: $\frac{\left(3 - \frac{4}{\epsilon}\right)\frac{4}{3} - \epsilon}{3 - \frac{4}{\epsilon}} \to +\frac{4}{3}$ as $\epsilon \to 0^+$
+  - $s^3$: $\frac{3(2)-2(3)}{3} = 0, \; \frac{3(2)-2(1)}{3} = \frac{4}{3} \implies$ Replace $0$ with $\epsilon > 0$: $\epsilon, \; \frac{4}{3}$
+  - $s^2$: $\frac{3\epsilon - 3(4/3)}{\epsilon} = 3 - \frac{4}{\epsilon}, \; 1$
+  - $s^1$: $\frac{\left(3 - \frac{4}{\epsilon}\right)\frac{4}{3} - \epsilon}{3 - \frac{4}{\epsilon}} = \frac{4 - \frac{16}{3\epsilon} - \epsilon}{3 - \frac{4}{\epsilon}} \xrightarrow{\epsilon \to 0^+} \frac{-16/(3\epsilon)}{-4/\epsilon} = +\frac{4}{3}$
   - $s^0$: $1$
 - **First-column signs as $\epsilon \to 0^+$:** $(+2, +3, +\epsilon, -\infty, +\frac{4}{3}, +1)$ $\implies$ **2 sign changes** ($+\epsilon \to -\infty \to +\frac{4}{3}$).
 - **Conclusion:**
@@ -245,14 +247,17 @@
 - **Routh Array:**
   - $s^6$: $1, \; -6, \; -1, \; 6$
   - $s^5$: $1, \; 0, \; -1$
-  - $s^4$: $-6, \; 0, \; 6$ $\xrightarrow{\div (-6)}$ $1, \; 0, \; -1$
-  - $s^3$: $0, \; 0$ $\implies$ **Row of zeros!**
-- **Auxiliary Polynomial** (from $s^4$ row): $A(s) = s^4 - 1 = (s^2 - 1)(s^2 + 1) = 0$.
-  - $\frac{dA}{ds} = 4s^3 \implies s^3$ row is $4, \; 0, \; 0$.
-  - Continuing: $s^2$: $0, \; -1$ (replace $0$ with $\epsilon \to 0^+$) $\implies s^1$: $\frac{4}{\epsilon} \to +\infty$, $s^0$: $-1$.
-  - Wait: from $s^4$ row ($-6, 0, +6$), let's keep original signs: $s^6(+1), s^5(+1), s^4(-6), s^3(-24), s^2(\dots)$:
-    - Actually $A(s) = -6s^4 + 6 = 0 \implies s = \pm 1, \pm j$ (**1 RHP, 1 LHP, 2 $j\omega$-axis**).
-    - Dividing $D(s)$ by $(s^4 - 1)$: $s^2 + s - 6 = (s + 3)(s - 2) = 0 \implies s = 2$ (**1 RHP**), $s = -3$ (**1 LHP**).
+  - $s^4$: $\frac{1(-6)-1(0)}{1} = -6, \; \frac{1(-1)-1(-1)}{1} = 0, \; 6$
+  - $s^3$: $\frac{-6(0)-1(0)}{-6} = 0, \; \frac{-6(-1)-1(6)}{-6} = 0 \implies$ **Row of zeros!**
+- **Auxiliary Polynomial** (from $s^4$ row): $A(s) = -6s^4 + 6 = -6(s^4 - 1) = 0 \implies \frac{dA}{ds} = -24s^3$.
+  - Replace $s^3$ row with $-24, \; 0$:
+  - $s^2$: $\frac{-24(0) - (-6)(0)}{-24} = 0, \; 6 \implies$ Replace $0$ with $\epsilon \to 0^+$: $\epsilon, \; 6$
+  - $s^1$: $\frac{\epsilon(0) - (-24)(6)}{\epsilon} = +\frac{144}{\epsilon}$
+  - $s^0$: $6$
+  - First-column signs as $\epsilon \to 0^+$: $(+1, +1, -6, -24, +\epsilon, +\frac{144}{\epsilon}, +6) \implies$ **2 sign changes** ($+1 \to -6$ and $-24 \to +\epsilon \implies$ **2 RHP poles**).
+- **Exact Pole Locations:**
+  - From $A(s) = 0$: $s^4 - 1 = (s^2 - 1)(s^2 + 1) = (s - 1)(s + 1)(s^2 + 1) = 0 \implies s = 1$ (**1 RHP**), $s = -1$ (**1 LHP**), $s = \pm j$ (**2 $j\omega$-axis**).
+  - Dividing $D(s)$ by $(s^4 - 1)$: $s^6 + s^5 - 6s^4 - s^2 - s + 6 = (s^2 + s - 6)(s^4 - 1) = (s + 3)(s - 2)(s^4 - 1) = 0 \implies s = 2$ (**1 RHP**), $s = -3$ (**1 LHP**).
 - **Conclusion:**
   - **RHP poles:** **2** ($s = 1, 2$)
   - **$j\omega$-axis poles:** **2** ($s = \pm j$)
@@ -308,9 +313,9 @@
 - **Routh Array:**
   - $s^5$: $1, \; 3, \; 5$
   - $s^4$: $2, \; 6, \; 3$
-  - $s^3$: $0, \; 3.5$ $\implies$ Replace $0$ with $\epsilon \to 0^+$: $\epsilon, \; 3.5$
-  - $s^2$: $6 - \frac{7}{\epsilon}, \; 3$
-  - $s^1$: $\frac{\left(6 - \frac{7}{\epsilon}\right)(3.5) - 3\epsilon}{6 - \frac{7}{\epsilon}} \to +3.5$ as $\epsilon \to 0^+$
+  - $s^3$: $\frac{2(3)-1(6)}{2} = 0, \; \frac{2(5)-1(3)}{2} = 3.5 \implies$ Replace $0$ with $\epsilon \to 0^+$: $\epsilon, \; 3.5$
+  - $s^2$: $\frac{6\epsilon - 2(3.5)}{\epsilon} = 6 - \frac{7}{\epsilon}, \; 3$
+  - $s^1$: $\frac{\left(6 - \frac{7}{\epsilon}\right)(3.5) - 3\epsilon}{6 - \frac{7}{\epsilon}} = \frac{21 - \frac{24.5}{\epsilon} - 3\epsilon}{6 - \frac{7}{\epsilon}} \xrightarrow{\epsilon \to 0^+} \frac{-24.5/\epsilon}{-7/\epsilon} = +3.5$
   - $s^0$: $3$
 - **First-column signs:** $(+1, +2, +\epsilon, -\infty, +3.5, +3)$ $\implies$ **2 sign changes** (2 RHP poles).
 - **Conclusion:** System is **Unstable**.
@@ -376,15 +381,21 @@
 
 #### 28. **Page 25, Row 10 (Question Analysis Table (Year 21)):** For the unity feedback system the open-loop transfer function is given by $G(s) = \frac{4s+1}{s^2(s+1)(2s+1)}$ Sketch the root-locus.
 
-- Rewrite in pole-zero form: $G(s) = \frac{2K(s + 0.25)}{s^2(s + 0.5)(s + 1)}$ (with $K=1$ as given).
+- Rewrite in pole-zero form: $G(s) = \frac{4(s + 0.25)}{2s^2(s + 0.5)(s + 1)} = \frac{2(s + 0.25)}{s^2(s + 0.5)(s + 1)}$ (with $K=1$ as given; for general gain $K$, replace $2$ with $2K$).
 - **Poles ($n = 4$):** $p = 0, 0, -0.5, -1$. **Zeros ($m = 1$):** $z = -0.25$.
-- **Real-axis locus:** Between $[-0.5, -0.25]$ and $(-\infty, -1]$ (also $s=0$ is a double pole, so branches immediately leave $0$ at $\pm 90^\circ$? Let's check: to the left of $s=0$ count is 2 (even), so $( -0.25, 0)$ is NOT on locus; branches leave $s=0$ at $\pm 90^\circ$ into LHP/RHP!).
+- **Real-axis locus** (odd count of poles + zeros to the right):
+  - $(-0.25, 0)$: count $= 2$ (double pole at $0$, even) $\implies$ not on locus.
+  - $[-0.5, -0.25]$: count $= 3$ (odd) $\implies$ **on locus**.
+  - $(-1, -0.5)$: count $= 4$ (even) $\implies$ not on locus.
+  - $(-\infty, -1]$: count $= 5$ (odd) $\implies$ **on locus**.
 - **Asymptotes ($n - m = 3$):**
   - $\sigma_a = \frac{(0 + 0 - 0.5 - 1) - (-0.25)}{3} = \frac{-1.25}{3} \approx -0.417$.
-  - $\theta_a = 60^\circ, 180^\circ, 300^\circ$.
-- **Characteristic Equation:** $2s^4 + 3s^3 + s^2 + 4Ks + K = 0$.
-  - At $K = 1$: $2s^4 + 3s^3 + s^2 + 4s + 1 = 0$ (Note: $s^2$ term is $1$, Routh shows $j\omega$ crossing occurs at $K > 0$ — specifically branches from $s=0$ curve into LHP toward asymptotes $60^\circ, 300^\circ$? Wait: $\sigma_a = -0.417$, so $\pm 60^\circ$ asymptotes cross into the RHP!).
-  - **Sketch:** Double pole at $0$ splits vertically ($\pm 90^\circ$), curves into LHP briefly or crosses into RHP along $\pm 60^\circ$ asymptotes; branch from $-0.5$ goes right to $-0.25$; branch from $-1$ goes left to $-\infty$ along $180^\circ$.
+  - $\theta_a = \frac{(2k+1)180^\circ}{3} = 60^\circ, 180^\circ, 300^\circ$.
+- **Breakaway:** $K(s) = -\frac{2s^4 + 3s^3 + s^2}{4s + 1} \implies \frac{dK}{ds} = 0 \implies (8s^3 + 9s^2 + 2s)(4s + 1) - 4(2s^4 + 3s^3 + s^2) = s(24s^3 + 32s^2 + 13s + 2) = 0$. The only real root on the locus is **$s = 0$** (double pole, where branches break away at $\pm 90^\circ$; the other real root $s = -0.771 \notin$ locus).
+- **$j\omega$-axis crossing** ($2s^4 + 3s^3 + s^2 + 4Ks + K = 0$):
+  - Routh: $s^4(2, 1, K)$, $s^3(3, 4K)$, $s^2(\frac{3-8K}{3}, K)$, $s^1(\frac{K(3-32K)}{3-8K})$, $s^0(K)$.
+  - $s^1 = 0 \implies K = \frac{3}{32} = 0.09375$; auxiliary eq. $\frac{3 - 8(3/32)}{3}s^2 + \frac{3}{32} = 0.75s^2 + 0.09375 = 0 \implies s = \pm j\frac{1}{\sqrt{8}} \approx \pm j0.354\text{ rad/s}$.
+- **Sketch:** Double pole at $0$ splits vertically ($\pm 90^\circ$), curves into LHP briefly then crosses the $j\omega$-axis at $\pm j0.354$ ($K = 0.09375$) into the RHP along $\pm 60^\circ$ asymptotes ($\sigma_a = -0.417$); branch from $-0.5$ moves right to $-0.25$; branch from $-1$ moves left to $-\infty$ along $180^\circ$. (At $K = 1 > 0.09375$, the system is unstable with 2 RHP poles.)
 
 #### 29. **Page 32, Q.6(b) (RUET 2023 Odd Semester (SECTION-B)):** For the following system: $G(s)H(s) = \frac{K}{s(s^2+4s+8)}$. (i) Plot the complete the root-locus. (ii) Find the value of $K$ for the system just oscillates. (iii) For $K = 32$, find $\zeta$. *(Exact duplicate also on: Page 25, Row 11 (Question Analysis Table (Year 20)))*
 
@@ -409,8 +420,12 @@
 - **Root-Locus Sketch for $G(s) = \frac{K(s+9)}{s(s^2+4s+11)}$:**
   - **Poles ($n = 3$):** $p_1 = 0$, $p_{2,3} = -2 \pm j\sqrt{7}$ ($\approx -2 \pm j2.646$). **Zeros ($m = 1$):** $z_1 = -9$.
   - **Real-axis locus:** $[-9, 0]$.
-  - **Asymptotes ($n - m = 2$):** $\sigma_a = \frac{(0 - 2 - 2) - (-9)}{2} = +2.5$? Wait: $\frac{-4 - (-9)}{2} = +2.5$, $\theta_a = \pm 90^\circ$!
-    - *(Let's verify: $\text{Char eq} = s^3 + 4s^2 + (11+K)s + 9K = 0$. Routh $s^1$: $4(11+K) - 9K = 44 - 5K = 0 \implies K = 8.8$ at $\omega = \sqrt{11+8.8} = \sqrt{19.8} \approx 4.45$.)*
+  - **Asymptotes ($n - m = 2$):**
+    - $\sigma_a = \frac{(0 - 2 - 2) - (-9)}{2} = \frac{-4 + 9}{2} = +2.5$, $\theta_a = \frac{(2k+1)180^\circ}{2} = \pm 90^\circ$.
+  - **Breakaway check:** $K(s) = -\frac{s^3 + 4s^2 + 11s}{s+9} \implies \frac{dK}{ds} = 0 \implies 2s^3 + 31s^2 + 72s + 99 = 0$. Only real root is $s = -13.03 \notin [-9, 0]$, so no breakaway/break-in on the real axis.
+  - **$j\omega$-axis crossing:** Char. eq. $s^3 + 4s^2 + (11 + K)s + 9K = 0$.
+    - Routh: $s^3(1, 11+K)$, $s^2(4, 9K)$, $s^1(\frac{4(11+K) - 9K}{4} = \frac{44 - 5K}{4})$, $s^0(9K)$.
+    - Setting $s^1 = 0 \implies K = 8.8$; auxiliary eq. $4s^2 + 9(8.8) = 4s^2 + 79.2 = 0 \implies \omega = \sqrt{19.8} \approx 4.45\text{ rad/s}$.
   - **Angle of departure from $-2 + j\sqrt{7}$:**
     - $\theta_{p1} = 180^\circ - \tan^{-1}(\frac{\sqrt{7}}{2}) = 127.1^\circ$, $\theta_{p3} = 90^\circ$, $\theta_{z1} = \tan^{-1}(\frac{\sqrt{7}}{7}) = 20.7^\circ$.
     - $\theta_d = 180^\circ - (127.1^\circ + 90^\circ) + 20.7^\circ = -16.4^\circ$.
@@ -426,8 +441,8 @@
   - **Poles ($n = 3$):** $0, -3, -4$. **Zeros ($m = 0$).**
   - **Real-axis locus:** $[-3, 0]$ and $(-\infty, -4]$.
   - **Asymptotes:** $\sigma_a = \frac{0 - 3 - 4}{3} = -2.333$; $\theta_a = 60^\circ, 180^\circ, 300^\circ$.
-  - **Breakaway point:** $\frac{d}{ds}(s^3 + 7s^2 + 12s) = 3s^2 + 14s + 12 = 0 \implies s = -1.132$ (valid, in $[-3, 0]$; $-3.535$ is invalid).
-  - **$j\omega$-axis crossing:** Char. eq. $s^3 + 7s^2 + 12s + K = 0$. Routh $s^1$: $\frac{84 - K}{7} = 0 \implies K = 84$, $\omega = \sqrt{12} \approx 3.464\text{ rad/s}$.
+  - **Breakaway point:** $K(s) = -(s^3 + 7s^2 + 12s) \implies \frac{dK}{ds} = -(3s^2 + 14s + 12) = 0 \implies s = \frac{-14 \pm \sqrt{196 - 144}}{6} = -1.132$ (valid, in $[-3, 0]$; $-3.535 \notin$ locus).
+  - **$j\omega$-axis crossing:** Char. eq. $s^3 + 7s^2 + 12s + K = 0$. Routh: $s^3(1, 12)$, $s^2(7, K)$, $s^1(\frac{84 - K}{7})$, $s^0(K) \implies K = 84$; auxiliary eq. $7s^2 + 84 = 0 \implies \omega = \sqrt{12} \approx 3.464\text{ rad/s}$.
 - **(ii) $K$ for just oscillating:** $\mathbf{K = 84}$.
 - **(iii) $\zeta$ for $K = 84$:** Since poles are on the $j\omega$-axis ($\pm j\sqrt{12}$), $\mathbf{\zeta = 0}$.
 
@@ -437,11 +452,11 @@
   - **Poles ($n = 3$):** $0, -2, -3$. **Zeros ($m = 0$).**
   - **Real-axis locus:** $[-2, 0]$ and $(-\infty, -3]$.
   - **Asymptotes:** $\sigma_a = \frac{0 - 2 - 3}{3} = -1.667$; $\theta_a = 60^\circ, 180^\circ, 300^\circ$.
-  - **Breakaway point:** $3s^2 + 10s + 6 = 0 \implies s = -0.785$ (valid, in $[-2, 0]$).
-  - **$j\omega$-axis crossing:** $s^3 + 5s^2 + 6s + K = 0 \implies K = 30$ at $\omega = \sqrt{6} \approx 2.449\text{ rad/s}$.
+  - **Breakaway point:** $K(s) = -(s^3 + 5s^2 + 6s) \implies \frac{dK}{ds} = -(3s^2 + 10s + 6) = 0 \implies s = \frac{-10 \pm \sqrt{100 - 72}}{6} = -0.785$ (valid, in $[-2, 0]$; $-2.549 \notin$ locus).
+  - **$j\omega$-axis crossing:** $s^3 + 5s^2 + 6s + K = 0$. Routh: $s^3(1, 6)$, $s^2(5, K)$, $s^1(\frac{30 - K}{5})$, $s^0(K) \implies K = 30$; auxiliary eq. $5s^2 + 30 = 0 \implies \omega = \sqrt{6} \approx 2.449\text{ rad/s}$.
 - **(ii) $K$ for just oscillating:** $\mathbf{K = 30}$.
 - **(iii) $\zeta$ for $K = 6$:**
-  - Solve $s^3 + 5s^2 + 6s + 6 = 0 \implies s_1 = -3.846$, $s_{2,3} = -0.577 \pm j1.108$.
+  - Factor $s^3 + 5s^2 + 6s + 6 = (s + 3.846)(s^2 + 1.154s + 1.560) = 0 \implies s_1 = -3.846$, $s_{2,3} = -0.577 \pm j1.108$.
   - $\mathbf{\zeta} = \frac{0.577}{\sqrt{0.577^2 + 1.108^2}} = \frac{0.577}{1.249} \approx \mathbf{0.462}$.
 
 #### 34. **Page 41, Q.7(b) (RUET 2018 Odd Semester (SECTION-B)):** Consider a unity feedback control system with the following feedforward transfer function $G(s) = \frac{K}{s(s^2+4s+8)}.$ Plot the root locii for the system. *(Exact duplicate also on: Page 26, Row 5 (b) (Question Analysis Table (Year 15)))*
@@ -466,8 +481,10 @@
   - **Poles ($n = 3$):** $+1, 0, -4$. **Zeros ($m = 1$):** $-1$.
   - **Real-axis locus:** $[0, +1]$ and $[-4, -1]$.
   - **Asymptotes ($n - m = 2$):** $\sigma_a = \frac{(1 + 0 - 4) - (-1)}{2} = -1$; $\theta_a = \pm 90^\circ$.
-  - **Breakaway/Break-in:** $\frac{d}{ds}\left(-\frac{s^3 + 3s^2 - 4s}{s+1}\right) = 0 \implies s^3 + 3s^2 + s - 2 = 0 \implies$ breakaway at $s = 0.618$ (in $[0, 1]$), break-in at $s = -1.618$ (in $[-4, -1]$), and $s = -2$? (Wait: $0.618$ is valid in $[0,1]$, $-1.618$ and $-2$ are in $[-4,-1]$).
-  - **$j\omega$-axis crossing:** Char. eq. $s^3 + 3s^2 + (K - 4)s + K = 0$. Routh $s^1$: $\frac{3(K-4) - K}{3} = \frac{2K - 12}{3} = 0 \implies K = 6$ at $\omega = \sqrt{2} \approx 1.414$.
+  - **Breakaway:** $K(s) = -\frac{s^3 + 3s^2 - 4s}{s + 1} \implies \frac{dK}{ds} = 0 \implies (3s^2 + 6s - 4)(s + 1) - (s^3 + 3s^2 - 4s) = 0 \implies 2s^3 + 6s^2 + 6s - 4 = 0 \implies s^3 + 3s^2 + 3s - 2 = 0$. Real root: **$s = 0.442$** (valid breakaway in $[0, 1]$; other roots $-1.721 \pm j1.249$ are complex, so pole at $-4$ moves straight to $-1$).
+  - **$j\omega$-axis crossing:** Char. eq. $s^3 + 3s^2 + (K - 4)s + K = 0$.
+    - Routh: $s^3(1, K-4)$, $s^2(3, K)$, $s^1(\frac{3(K-4) - K}{3} = \frac{2K - 12}{3})$, $s^0(K)$.
+    - Setting $s^1 = 0 \implies K = 6$; auxiliary eq. $3s^2 + 6 = 0 \implies \omega = \sqrt{2} \approx 1.414\text{ rad/s}$.
 - **(ii) Range of $K$ for stability:** $\mathbf{K > 6}$.
 - **(iii) *(Cut off in scan — likely breakaway/break-in or $j\omega$ crossing frequency $\omega = \sqrt{2}$ rad/s at $K=6$)*.**
 
@@ -487,9 +504,11 @@
   - **Poles ($n = 3$):** $0, -3, -4$. **Zeros ($m = 1$):** $-2$.
   - **Real-axis locus:** $[-2, 0]$ and $[-4, -3]$.
   - **Asymptotes ($n - m = 2$):** $\sigma_a = \frac{(0 - 3 - 4) - (-2)}{2} = -2.5$; $\theta_a = \pm 90^\circ$.
-  - **Breakaway:** $2s^3 + 13s^2 + 28s + 24 = 0 \implies s = -3.451$ (valid, in $[-4, -3]$; branches leave $[-4, -3]$ and approach vertical asymptotes at $\sigma_a = -2.5$). Pole at $0$ moves straight to $-2$.
+  - **Breakaway:** $K(s) = -\frac{s^3 + 7s^2 + 12s}{s + 2} \implies \frac{dK}{ds} = 0 \implies (3s^2 + 14s + 12)(s + 2) - (s^3 + 7s^2 + 12s) = 2s^3 + 13s^2 + 28s + 24 = 0 \implies s = -3.451$ (valid, in $[-4, -3]$; other roots $-1.525 \pm j1.074$ are complex). Branches leave $[-4, -3]$ at $\pm 90^\circ$ and approach vertical asymptotes at $\sigma_a = -2.5$; pole at $0$ moves straight to $-2$.
 - **(ii) Symmetry:** Symmetrical about the real axis (since all polynomial coefficients are real).
-- **(iii) Instability:** Char. eq. $s^3 + 7s^2 + (12 + k)s + 2k = 0$. Routh $s^1$: $\frac{7(12+k) - 2k}{7} = \frac{84 + 5k}{7} > 0$ for all $k > 0$. Thus, the system is **stable for all $k > 0$** (never unstable for positive $k$; unstable only for $k < 0$).
+- **(iii) Instability:** Char. eq. $s^3 + 7s^2 + (12 + k)s + 2k = 0$.
+  - Routh: $s^3(1, 12+k)$, $s^2(7, 2k)$, $s^1(\frac{7(12+k) - 2k}{7} = \frac{84 + 5k}{7})$, $s^0(2k)$.
+  - All 1st-column entries are $> 0$ for all $k > 0$. Thus, the system is **stable for all $k > 0$** (unstable only for $k < 0$).
 
 #### 41. **Page 54, Q.7(a) (RUET 2013 3rd Year 6th Semester (Page 3)):** [For] a unity feedback system the open-loop transfer function is [given by] $G(s) = \frac{K}{s(s+1)(s^2+4s+5)}$ (i) sketch the root locus for $0 < K < \infty$. (ii) At what value of K the system become unstable. (iii) At this point of instability determine the frequency of oscillation of the system.
 
@@ -497,10 +516,11 @@
   - **Poles ($n = 4$):** $0, -1, -2 \pm j1$. **Zeros ($m = 0$).**
   - **Real-axis locus:** $[-1, 0]$.
   - **Asymptotes:** $\sigma_a = \frac{0 - 1 - 2 - 2}{4} = -1.25$; $\theta_a = 45^\circ, 135^\circ, 225^\circ, 315^\circ$.
-  - **Breakaway:** On $[-1, 0]$ (near $s \approx -0.42$), branches split at $\pm 90^\circ$ and curve into RHP along $\pm 45^\circ$ asymptotes; complex poles $-2 \pm j1$ head toward $\pm 135^\circ$ asymptotes.
+  - **Breakaway:** $K(s) = -(s^4 + 5s^3 + 9s^2 + 5s) \implies \frac{dK}{ds} = -(4s^3 + 15s^2 + 18s + 5) = 0 \implies s = -0.393$ (valid, in $[-1, 0]$; other roots $-1.679 \pm j0.603$ are complex). Branches split at $\pm 90^\circ$ and curve into RHP along $\pm 45^\circ$ asymptotes.
+  - **Angle of departure** from $p_3 = -2 + j1$: $\theta_{p1} = 180^\circ - \tan^{-1}(1/2) = 153.4^\circ$, $\theta_{p2} = 180^\circ - \tan^{-1}(1) = 135^\circ$, $\theta_{p4} = 90^\circ \implies \theta_d = 180^\circ - (153.4^\circ + 135^\circ + 90^\circ) = -198.4^\circ = +161.6^\circ$ (branches head toward $\pm 135^\circ$ asymptotes).
 - **(ii) Gain $K$ at instability:**
   - Char. eq.: $s^4 + 5s^3 + 9s^2 + 5s + K = 0$.
-  - Routh: $s^4(1, 9, K)$, $s^3(5, 5) \to (1, 1)$, $s^2(8, K)$, $s^1(\frac{8 - K}{8}) \implies \mathbf{K = 8}$ (unstable for $K > 8$).
+  - Routh: $s^4(1, 9, K)$, $s^3(5, 5) \xrightarrow{\div 5} (1, 1)$, $s^2(1(9)-1(1)=8, K)$, $s^1(\frac{8(1) - 1(K)}{8} = \frac{8 - K}{8})$, $s^0(K) \implies \mathbf{K = 8}$ (unstable for $K > 8$).
 - **(iii) Frequency of oscillation at $K = 8$:**
   - Auxiliary eq.: $8s^2 + 8 = 0 \implies s^2 = -1 \implies \mathbf{\omega = 1\text{ rad/s}}$.
 
@@ -510,10 +530,10 @@
   - **Poles ($n = 3$):** $0, -3, -8$. **Zeros ($m = 0$).**
   - **Real-axis locus:** $[-3, 0]$ and $(-\infty, -8]$.
   - **Asymptotes:** $\sigma_a = \frac{-11}{3} \approx -3.667$; $\theta_a = 60^\circ, 180^\circ, 300^\circ$.
-  - **Breakaway:** $3s^2 + 22s + 24 = 0 \implies s = -1.333$ (valid, in $[-3, 0]$).
+  - **Breakaway:** $K(s) = -(s^3 + 11s^2 + 24s) \implies \frac{dK}{ds} = -(3s^2 + 22s + 24) = -(3s + 4)(s + 6) = 0 \implies s = -\frac{4}{3} \approx -1.333$ (valid, in $[-3, 0]$; $s = -6 \notin$ locus).
 - **(ii) Range of $K$ for stability:**
   - Char. eq.: $s^3 + 11s^2 + 24s + K = 0$.
-  - Routh $s^1$: $\frac{11 \times 24 - K}{11} = \frac{264 - K}{11} > 0 \implies \mathbf{0 < K < 264}$.
+  - Routh: $s^3(1, 24)$, $s^2(11, K)$, $s^1(\frac{11(24) - K}{11} = \frac{264 - K}{11})$, $s^0(K) \implies \mathbf{0 < K < 264}$.
 
 #### 43. **Page 66, Q.1 (CT-02/20-Series/B-Section):** Consider the following system $G(s)H(s) = \frac{k(s+2)}{s(2s+1)(s^2+8s+7)}$ (i) Draw the complete root locus and determine the stability. (ii) Sketch the Bode diagram, determine the gain & phase margin, and stability. (iii) Find the value of k for the system just oscillates.
 
@@ -522,11 +542,13 @@
   - **Poles ($n = 4$):** $0, -0.5, -1, -7$. **Zeros ($m = 1$):** $-2$.
   - **Real-axis locus:** $[-0.5, 0]$, $[-2, -1]$, $(-\infty, -7]$.
   - **Asymptotes ($n - m = 3$):** $\sigma_a = \frac{(0 - 0.5 - 1 - 7) - (-2)}{3} = -2.167$; $\theta_a = 60^\circ, 180^\circ, 300^\circ$.
-  - **Stability:** Char. eq. $2s^4 + 17s^3 + 22s^2 + (7+k)s + 2k = 0 \implies$ stable for $\mathbf{0 < k < 10}$.
+  - **Stability:** Char. eq. $2s^4 + 17s^3 + 22s^2 + (7+k)s + 2k = 0$.
+    - Routh: $s^4(2, 22, 2k)$, $s^3(17, 7+k)$, $s^2(\frac{17(22) - 2(7+k)}{17} = \frac{360 - 2k}{17}, \; 2k)$, $s^1(\frac{-2k^2 - 232k + 2520}{360 - 2k} = \frac{-(k - 10)(k + 126)}{180 - k})$, $s^0(2k)$.
+    - For $k > 0$: $s^2 > 0 \implies k < 180$, $s^1 > 0 \implies k < 10 \implies$ stable for $\mathbf{0 < k < 10}$.
 - **(ii) Bode Diagram & Margins (at $k = 1$):**
-  - Low-frequency gain: $K_v = \frac{2}{7} \approx 0.286$ ($-10.9\text{ dB}$); corner frequencies at $\omega = 0.5, 1, 2, 7\text{ rad/s}$.
-  - Since system is stable for $k < 10$, at $k = 1$ both $\text{GM} > 0\text{ dB}$ ($\text{GM} = 10 = 20\text{ dB}$) and $\text{PM} > 0^\circ$ $\implies$ **Stable**.
-- **(iii) $k$ for just oscillating:** $\mathbf{k = 10}$ (at $\omega = 1\text{ rad/s}$).
+  - Low-frequency gain: $K_v = \frac{2}{7} \approx 0.286$ ($-10.9\text{ dB}$ at $\omega = 1$); corner frequencies at $\omega = 0.5, 1, 2, 7\text{ rad/s}$.
+  - At $\omega_{pc} = 1\text{ rad/s}$: $\angle GH = -90^\circ - \tan^{-1}(2) - \tan^{-1}(1) + \tan^{-1}(0.5) - \tan^{-1}(1/7) = -180^\circ$, and $|GH(j1)| = \frac{0.5\sqrt{5}}{1\sqrt{1.25}\sqrt{2}\sqrt{50}} = 0.1 \implies \mathbf{\text{GM} = 10 = +20\text{ dB} > 0\text{ dB}}$, and $\text{PM} > 0^\circ \implies$ **Stable**.
+- **(iii) $k$ for just oscillating:** $\mathbf{k = 10}$; auxiliary eq. $\frac{340}{17}s^2 + 20 = 20s^2 + 20 = 0 \implies \mathbf{\omega = 1\text{ rad/s}}$.
 
 #### 44. **Page 67, Q.2 (CT-2/EEE/19-A (20 B CT 3)):** The closed-loop transfer function of a control system is $\frac{C(s)}{R(s)} = \frac{k}{s(s+3)(s+4)}$ (i) What is the Type and Order of this system? (ii) Draw the complete root locus. (iii) Find the value of k for the system just oscillates (iv) Find $\xi$ at $k = 84$.
 

@@ -25,7 +25,7 @@
   - Contribution of $V_{n1}$ across output: $V_{o1} = V_{n1}\frac{R_2}{R_1 + R_2} \implies \overline{V_{o1}^2} = 4kTBR_1\left(\frac{R_2}{R_1 + R_2}\right)^2$.
   - Contribution of $V_{n2}$ across output: $V_{o2} = V_{n2}\frac{R_1}{R_1 + R_2} \implies \overline{V_{o2}^2} = 4kTBR_2\left(\frac{R_1}{R_1 + R_2}\right)^2$.
 - Since the noise sources are uncorrelated, total mean-square noise voltage is:
-  $$\overline{V_n^2} = \overline{V_{o1}^2} + \overline{V_{o2}^2} = 4kTB\frac{R_1 R_2^2 + R_2 R_1^2}{(R_1 + R_2)^2} = 4kTB\left(\frac{R_1 R_2}{R_1 + R_2}\right)$$
+  $$\overline{V_n^2} = \overline{V_{o1}^2} + \overline{V_{o2}^2} = 4kTB\frac{R_1 R_2^2 + R_2 R_1^2}{(R_1 + R_2)^2} = 4kTB\frac{R_1 R_2(R_2 + R_1)}{(R_1 + R_2)^2} = 4kTB\left(\frac{R_1 R_2}{R_1 + R_2}\right)$$
 - **RMS Noise Voltage:**
   $$V_n = \sqrt{4kTB\left(\frac{R_1 R_2}{R_1 + R_2}\right)}$$
 
@@ -37,8 +37,8 @@
   - Purely reactive components ($L$ and $C$) have **zero resistive loss** ($R = 0$) and dissipate no real power. Therefore, an ideal $LC$ tank generates **zero thermal noise** ($V_n = 0\text{ V}$) at the amplifier input.
 - **Practical Case (Lossy $LC$ tank with coil resistance):**
   - A practical inductor has series resistance $R_s$, giving a parallel resonant impedance $R_p = Q\omega_0 L = \frac{Q}{\omega_0 C}$.
-  - With noise bandwidth $B_n = \frac{\pi}{2}\frac{f_0}{Q}$, the RMS noise voltage at the amplifier input is:
-    $$V_n = \sqrt{4kT B_n R_p} = \sqrt{\frac{kT}{C}}$$
+  - With noise bandwidth $B_n = \frac{\pi}{2}\frac{f_0}{Q}$ and $R_p = \frac{Q}{2\pi f_0 C}$, the RMS noise voltage at the amplifier input is:
+    $$V_n = \sqrt{4kT B_n R_p} = \sqrt{4kT\left(\frac{\pi}{2}\frac{f_0}{Q}\right)\left(\frac{Q}{2\pi f_0 C}\right)} = \sqrt{\frac{kT}{C}}$$
 
 #### 3. **(p. 4, (b) — Topic-Wise PYQ, Series 21)** You are assigned to design a two stage amplifier which operates over a bandwidth of $20\text{ kHz}$ at a temperature of $300\text{K}$. The two stages have respectively output resistor of $30\text{ k}\Omega$ and $320\text{ k}\Omega$, voltage gain of $12$ and $20$, input resistance of $500\ \Omega$ and $120\text{ k}\Omega$, and the equivalent noise resistance of $3000\ \Omega$ and $9\text{ k}\Omega$. For this two stage amplifier determine: (i) equivalent noise resistance and (ii) equivalent noise voltage.
 - **Given:** $B = 20\text{ kHz}$, $T = 300\text{ K}$, $A_{v1} = 12$, $R_{o1} = 30\text{ k}\Omega$, $R_{i2} = 120\text{ k}\Omega$, $R_{eq1} = 3000\ \Omega$, $R_{eq2} = 9000\ \Omega$.
@@ -67,7 +67,7 @@
 - **Effective resistance:**
   $$R_{\text{eff}} = R_{eq} \parallel R_p = \frac{200 \times 350}{200 + 350} = 127.27\ \Omega$$
 - **Noise voltage:**
-  $$V_n = \sqrt{4kTB R_{\text{eff}}} = \sqrt{4 \times 1.38 \times 10^{-23} \times 291 \times 6.2 \times 10^6 \times 127.27} \approx \mathbf{3.56\ \mu\text{V}}$$
+  $$V_n = \sqrt{4kTB R_{\text{eff}}} = \sqrt{4 \times 1.38 \times 10^{-23} \times 291 \times 6.2 \times 10^6 \times 127.27} = \sqrt{1.2675 \times 10^{-11}} \approx \mathbf{3.56\ \mu\text{V}}$$
   *(Note: If $R_{eq} = 200\ \Omega$ is treated as in series with $R_i = 350\ \Omega$, $R_{\text{total}} = 550\ \Omega \implies V_n \approx 7.40\ \mu\text{V}$.)*
 
 #### 6. **(p. 4, Q.7. (a) — Topic-Wise PYQ, Series 15)** Name the different sources of random noise and impulse noise external to a receiver. How can these noises be avoided or at least minimized?
@@ -107,7 +107,7 @@
 - **Given:** $R_{eq} = 300\ \Omega$, $R_{\text{in}} = 250 \parallel 200 = \frac{250 \times 200}{450} = 111.11\ \Omega$, $B = 5\text{ MHz}$, $T = 17 + 273 = 290\text{ K}$.
 - **Total equivalent resistance:** $R_{\text{total}} = R_{eq} + R_{\text{in}} = 300 + 111.11 = 411.11\ \Omega$.
 - **Noise voltage:**
-  $$V_n = \sqrt{4kTB R_{\text{total}}} = \sqrt{4 \times 1.38 \times 10^{-23} \times 290 \times 5 \times 10^6 \times 411.11} \approx \mathbf{5.74\ \mu\text{V}}$$
+  $$V_n = \sqrt{4kTB R_{\text{total}}} = \sqrt{4 \times 1.38 \times 10^{-23} \times 290 \times 5 \times 10^6 \times 411.11} = \sqrt{3.2905 \times 10^{-11}} \approx \mathbf{5.74\ \mu\text{V}}$$
 
 #### 12. **(p. 11, 01 — CT-03, 22 Series, Sec C (Sarwar Sir))** Draw the circuit diagram of a two-stage amplifier connected in cascade and find out the equivalent noise resistance of that system.
 - **Circuit Diagram:**
@@ -127,7 +127,7 @@
 - **Effective noise bandwidth:**
   $$B_n = \frac{\pi}{2}\frac{f_0}{Q} = \frac{\pi}{2} \times \frac{100\text{ MHz}}{10} \approx 15.71\text{ MHz}$$
 - **Output RMS noise voltage:**
-  $$V_n = \sqrt{4kT B_n R_p} = \sqrt{\frac{kT}{C}} = \sqrt{\frac{1.38 \times 10^{-23} \times 290}{10^{-11}}} \approx \mathbf{20.0\ \mu\text{V}}$$
+  $$V_n = \sqrt{4kT B_n R_p} = \sqrt{4kT\left(\frac{\pi}{2}\frac{f_0}{Q}\right)\left(\frac{Q}{2\pi f_0 C}\right)} = \sqrt{\frac{kT}{C}} = \sqrt{\frac{1.38 \times 10^{-23} \times 290}{10^{-11}}} = \sqrt{4.002 \times 10^{-10}} \approx \mathbf{20.0\ \mu\text{V}}$$
 
 #### 14. **(p. 11, Q.1. — CT-3, Sec A)** The front end of a TV receiver, having a bandwidth of $7\text{ MHz}$ and operating at a temperature of $27^{\circ}\text{C}$, consists of an amplifier having a gain of $15$ followed by a mixer whose gain is $20$. The amplifier has a $300\text{-ohm}$ input resistance and a shot noise equivalent resistance of $500\text{ ohm}$; for the converter these values are $2.2$ and $13.5\text{ k-ohm}$; respectively, and the mixer load resistance is $470\text{ k-ohm}$. Calculate $R_{eq}$ for this TV receiver.
 - **Given:** $A_1 = 15$, $R_{eq1} = 500\ \Omega$, $R_{i2} = 2.2\text{ k}\Omega = 2200\ \Omega$, $R_{eq2} = 13.5\text{ k}\Omega = 13500\ \Omega$.
@@ -154,7 +154,7 @@
 - Noise figure $F$ is defined as the ratio of input SNR to output SNR:
   $$F = \frac{\text{SNR}_{\text{in}}}{\text{SNR}_{\text{out}}} = \frac{S_i / N_i}{S_o / N_o}$$
 - In decibels:
-  $$\text{NF (dB)} = \text{SNR}_{\text{in (dB)}} - \text{SNR}_{\text{out (dB)}}$$
+  $$\text{NF (dB)} = 10\log_{10}(F) = 10\log_{10}\left(\frac{\text{SNR}_{\text{in}}}{\text{SNR}_{\text{out}}}\right) = 10\log_{10}(\text{SNR}_{\text{in}}) - 10\log_{10}(\text{SNR}_{\text{out}}) = \text{SNR}_{\text{in (dB)}} - \text{SNR}_{\text{out (dB)}}$$
 - Thus, $\text{SNR}_{\text{out (dB)}} = \text{SNR}_{\text{in (dB)}} - \text{NF (dB)}$; a higher noise figure directly reduces the output SNR.
 
 #### 18. **(p. 15, Q.5 (c) — Odd Semester Exam 2023 (20 Series))** Calculate the noise temperature of a receiver connected to an antenna whose resistance is $60\ \Omega$, and equivalent noise resistance is $30\ \Omega$.

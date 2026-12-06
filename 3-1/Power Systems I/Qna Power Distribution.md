@@ -146,23 +146,24 @@
 #### 16. **(p. 15, Q.8 c) — Topic-Wise PYQ, Series 21)** A DC ring main ABCDA is fed from point A from a $250\text{ V}$ supply and the resistance (including both lead and return) of various section are as follows: $AB = 0.02\ \Omega$; $BC = 0.018\ \Omega$; $CD = 0.025\ \Omega$ and $DA = 0.02\ \Omega$. The main supplies loads of $150\text{ A}$ at B; $300\text{ A}$ at C and $250\text{ A}$ at D. Determine the voltage at each load point. If the points A and C are lined through an interconnector of resistance $0.02\ \Omega$, determine the new voltage at each load point.
 
 - **Case 1: Without Interconnector**
-  - Let $I_{AB} = x$. Then $I_{BC} = x - 150$, $I_{CD} = x - 450$, $I_{DA} = x - 700$.
-  - By KVL around loop ABCDA:
+  - Let $I_{AB} = x$. By KCL at each node: $I_{BC} = x - 150$, $I_{CD} = x - 450$, $I_{DA} = x - 700$.
+  - By KVL around loop ABCDA ($\sum I R = 0$):
     $$0.02 x + 0.018(x - 150) + 0.025(x - 450) + 0.02(x - 700) = 0$$
-    $$0.083 x = 2.7 + 11.25 + 14.0 = 27.95 \implies x = 336.75\text{ A}$$
+    $$(0.02 + 0.018 + 0.025 + 0.02)x - (2.7 + 11.25 + 14.0) = 0 \implies 0.083 x = 27.95 \implies x = 336.75\text{ A}$$
+  - Section currents: $I_{AB} = 336.75\text{ A}$, $I_{BC} = 336.75 - 150 = 186.75\text{ A}$, $I_{CD} = 336.75 - 450 = -113.25\text{ A}$.
   - **Voltages:**
-    - $V_B = 250 - 336.75(0.02) = \mathbf{243.27\text{ V}}$
-    - $V_C = 243.265 - 186.75(0.018) = \mathbf{239.90\text{ V}}$
-    - $V_D = 239.904 - (-113.25)(0.025) = \mathbf{242.74\text{ V}}$
+    - $V_B = 250 - 336.75(0.02) = 250 - 6.735 = \mathbf{243.27\text{ V}}$
+    - $V_C = 243.265 - 186.75(0.018) = 243.265 - 3.361 = \mathbf{239.90\text{ V}}$
+    - $V_D = 239.904 - (-113.25)(0.025) = 239.904 + 2.831 = \mathbf{242.74\text{ V}}$
 - **Case 2: With Interconnector AC ($R_{AC} = 0.02\ \Omega$)**
   - Using Thevenin's theorem between A and C:
     $$V_{\text{th}} = V_A - V_C = 250 - 239.904 = 10.096\text{ V}$$
-    $$R_{\text{th}} = R_{ABC} \parallel R_{ADC} = (0.02 + 0.018) \parallel (0.025 + 0.02) = 0.038 \parallel 0.045 = 0.02060\ \Omega$$
-  - Interconnector current: $I_{AC} = \frac{10.096}{0.02060 + 0.02} = 248.67\text{ A}$ (from A to C).
+    $$R_{\text{th}} = R_{ABC} \parallel R_{ADC} = (0.02 + 0.018) \parallel (0.025 + 0.02) = 0.038 \parallel 0.045 = \frac{0.038 \times 0.045}{0.038 + 0.045} = 0.02060\ \Omega$$
+  - Interconnector current: $I_{AC} = \frac{V_{\text{th}}}{R_{\text{th}} + R_{AC}} = \frac{10.096}{0.02060 + 0.02} = \frac{10.096}{0.04060} = 248.67\text{ A}$ (from A to C).
   - **New Voltages:**
-    - $V_C' = V_A - I_{AC} R_{AC} = 250 - 248.67(0.02) = \mathbf{245.03\text{ V}}$
-    - In branch ABC: $I_{AB}'(0.02) + (I_{AB}' - 150)(0.018) = 250 - 245.027 \implies I_{AB}' = 201.93\text{ A} \implies V_B' = 250 - 201.93(0.02) = \mathbf{245.96\text{ V}}$
-    - In branch ADC: $I_{AD}'(0.02) + (I_{AD}' - 250)(0.025) = 250 - 245.027 \implies I_{AD}' = 249.40\text{ A} \implies V_D' = 250 - 249.40(0.02) = \mathbf{245.01\text{ V}}$
+    - $V_C' = V_A - I_{AC} R_{AC} = 250 - 248.67(0.02) = 250 - 4.973 = \mathbf{245.03\text{ V}}$
+    - In branch ABC: $I_{AB}'(0.02) + (I_{AB}' - 150)(0.018) = 250 - 245.027 = 4.973 \implies 0.038 I_{AB}' = 4.973 + 2.7 = 7.673 \implies I_{AB}' = 201.93\text{ A} \implies V_B' = 250 - 201.93(0.02) = \mathbf{245.96\text{ V}}$
+    - In branch ADC: $I_{AD}'(0.02) + (I_{AD}' - 250)(0.025) = 250 - 245.027 = 4.973 \implies 0.045 I_{AD}' = 4.973 + 6.25 = 11.223 \implies I_{AD}' = 249.40\text{ A} \implies V_D' = 250 - 249.40(0.02) = \mathbf{245.01\text{ V}}$
 
 #### 17. **(p. 18, Q.7 (b) — Odd Semester Exam 2023 (20 Series))** Differentiate between concentrated loading and uniform loading. Show that, the expression for the power loss in a uniformly loaded distribution fed at both ends with equal voltages is $P = i^2 r l^3 / 12$ *(Exact duplicate also on: p. 15, (b) [Q.7] (Topic-Wise PYQ, Series 20))*
 
@@ -180,10 +181,11 @@
 ![[attachments/fig_p15_q7_b.png]]
 
 - **From Figure:** $V_A = V_B = 240\text{ V}$, $r = 0.01\ \Omega/\text{m}$. Sections: $AC = 100\text{ m}$ ($100\text{ A}$ at C), $CD = 150\text{ m}$ ($60\text{ A}$ at D), $DE = 50\text{ m}$, $EB = 200\text{ m}$ (uniformly loaded $1\text{ A/m}$, total $200\text{ A}$).
-- **Find $I_A$ (KVL from A to B = 0):**
+- **Find $I_A$ (KVL from A to B = 0, since $V_A = V_B$):**
   $$I_A(100)(0.01) + (I_A - 100)(150)(0.01) + (I_A - 160)(50)(0.01) + \int_0^{200} (I_A - 160 - x)(0.01)\,dx = 0$$
+  Evaluating the uniform-load integral: $0.01\left[(I_A - 160)x - \frac{x^2}{2}\right]_0^{200} = 2.0(I_A - 160) - 200$:
   $$1.0 I_A + 1.5(I_A - 100) + 0.5(I_A - 160) + 2.0(I_A - 160) - 200 = 0$$
-  $$5.0 I_A = 150 + 80 + 320 + 200 = 750 \implies I_A = 150\text{ A}, \quad I_B = 360 - 150 = 210\text{ A}$$
+  $$(1.0 + 1.5 + 0.5 + 2.0) I_A = 150 + 80 + 320 + 200 \implies 5.0 I_A = 750 \implies I_A = 150\text{ A}, \quad I_B = 360 - 150 = 210\text{ A}$$
 - **Section Currents:** $I_{AC} = 150\text{ A}$, $I_{CD} = 50\text{ A}$, $I_{DE} = 50 - 60 = -10\text{ A}$ (current flows from E to D!).
 - **(i) Point of Minimum Voltage:** **Point D** ($250\text{ m}$ from A), since current enters D from both sides.
 - **(ii) Minimum Voltage:**
@@ -194,11 +196,14 @@
 
 - **Given:** $L = 6\text{ km}$, $V_A = 600\text{ V}$, $V_B = 590\text{ V}$, $I = 300\text{ A}$, $r = 0.04\ \Omega/\text{km}$.
 - **(i) Point of Minimum Potential ($x$ km from A):**
-  - Voltage at train: $V_T(x) = V_A - I_A r x$, where $I_A = \frac{V_A - V_B}{r L} + \frac{I(L - x)}{L}$.
-  - Setting $\frac{dV_T}{dx} = 0$ gives:
-    $$x = \frac{L}{2} + \frac{V_A - V_B}{2 I r} = \frac{6}{2} + \frac{600 - 590}{2 \times 300 \times 0.04} = 3 + 0.4167 = \mathbf{3.417\text{ km from A}}$$
+  - KVL from A to B gives $I_A r x - (I - I_A) r (L - x) = V_A - V_B \implies I_A r L - I r(L - x) = V_A - V_B \implies I_A = \frac{V_A - V_B}{r L} + \frac{I(L - x)}{L}$.
+  - Voltage at train:
+    $$V_T(x) = V_A - I_A r x = V_A - \left(\frac{V_A - V_B}{L}\right)x - \frac{I r}{L}(L x - x^2)$$
+  - Differentiating w.r.t. $x$ and setting $\frac{dV_T}{dx} = 0$:
+    $$\frac{dV_T}{dx} = -\frac{V_A - V_B}{L} - \frac{I r}{L}(L - 2x) = 0 \implies 2 I r x = I r L + (V_A - V_B)$$
+    $$x = \frac{L}{2} + \frac{V_A - V_B}{2 I r} = \frac{6}{2} + \frac{600 - 590}{2 \times 300 \times 0.04} = 3 + \frac{10}{24} = 3 + 0.4167 = \mathbf{3.417\text{ km from A}}$$
 - **(ii) Currents Supplied at Minimum Potential:**
-  $$I_A = \frac{10}{0.04 \times 6} + 300\left(\frac{6 - 3.4167}{6}\right) = 41.67 + 129.17 = \mathbf{170.83\text{ A}}$$
+  $$I_A = \frac{10}{0.04 \times 6} + 300\left(\frac{6 - 3.4167}{6}\right) = \frac{10}{0.24} + 300\left(\frac{2.5833}{6}\right) = 41.67 + 129.17 = \mathbf{170.83\text{ A}}$$
   $$I_B = 300 - 170.83 = \mathbf{129.17\text{ A}}$$
 
 #### 20. **(p. 23, Q.4 (b) — Odd Semester Exam 2019 (EEE 4141))** Prove that power loss in a uniformly loaded DC distributor fed at both ends with equal voltages is $P = \frac{i^2 r l^3}{12}$; where the symbols have their usual meanings. *(Exact duplicate also on: p. 16, (b) [Q.4] (Topic-Wise PYQ, Series 15))*
@@ -221,7 +226,7 @@ If the maximum permissible voltage drop is not to exceed $10\text{ V}$, find the
 - **Sum of Current-Distance Moments:**
   $$\sum (I_k \cdot d_k) = (30 \times 40) + (40 \times 100) + (100 \times 150) + (50 \times 250) = 1200 + 4000 + 15000 + 12500 = 32,700\text{ A}\cdot\text{m}$$
 - **Cross-Sectional Area ($A$):**
-  - For a 2-wire distributor (go and return), maximum voltage drop is:
+  - For a 2-wire distributor (go and return resistance per meter $r = \frac{2\rho}{A}$), total voltage drop at the far end is $V_d = r \sum (I_k d_k)$:
     $$V_d = \frac{2 \rho}{A} \sum (I_k d_k) \le 10\text{ V}$$
     $$A = \frac{2 \times 1.78 \times 10^{-8} \times 32700}{10} = \mathbf{1.164 \times 10^{-4}\text{ m}^2} = \mathbf{1.164\text{ cm}^2} \text{ (or } 116.4\text{ mm}^2\text{)}$$
 
@@ -255,7 +260,8 @@ The resistance/Km of one conductor is $0.40\text{ ohm}$. Calculate: (i) Currents
 - **Load Positions from A:** C ($50\text{ m}, 25\text{ A}$), D ($75\text{ m}, 50\text{ A}$), E ($100\text{ m}, 30\text{ A}$), F ($150\text{ m}, 40\text{ A}$).
 - **KVL from A to B:**
   $$[50 I_A + 25(I_A - 25) + 25(I_A - 75) + 50(I_A - 105) + 50(I_A - 145)] \times 0.0008 = 230 - 235 = -5$$
-  $$200 I_A - (625 + 1875 + 5250 + 7250) = -6250 \implies 200 I_A = 8750 \implies I_A = 43.75\text{ A}$$
+  $$(50 + 25 + 25 + 50 + 50) I_A - (625 + 1875 + 5250 + 7250) = \frac{-5}{0.0008} = -6250$$
+  $$200 I_A - 15000 = -6250 \implies 200 I_A = 8750 \implies I_A = 43.75\text{ A}$$
 - **(i) Currents in Sections:**
   - $I_{AC} = \mathbf{43.75\text{ A}}$ (A to C)
   - $I_{CD} = 43.75 - 25 = \mathbf{18.75\text{ A}}$ (C to D)
@@ -264,7 +270,7 @@ The resistance/Km of one conductor is $0.40\text{ ohm}$. Calculate: (i) Currents
   - $I_{FB} = -61.25 - 40 = -101.25\text{ A} \implies \mathbf{101.25\text{ A}}$ (B to F)
 - **(ii) Minimum Voltage & Point:**
   - Occurs at **point D ($75\text{ m}$ from A)**, where current enters from both sides.
-  - $V_{\min} = V_D = 230 - (43.75 \times 50 + 18.75 \times 25) \times 0.0008 = 230 - 2.125 = \mathbf{227.875\text{ V}}$.
+  - $V_{\min} = V_D = 230 - (43.75 \times 50 + 18.75 \times 25) \times 0.0008 = 230 - (2187.5 + 468.75) \times 0.0008 = 230 - 2.125 = \mathbf{227.875\text{ V}}$.
 
 #### 26. **(p. 30, Q.7 (c) — 7th Semester Exam 2016 (EEE 4141))** A dc ringmain ABCDA is fed from point A at $250\text{ V}$ supply and the resistances (including both lead and return) of various sections are as follows: $AB = 0.02\ \Omega$, $BC = 0.018\ \Omega$, $CD = 0.025\ \Omega$, and $DA = 0.02\ \Omega$. The main supplies loads of $150\text{ A}$ at B; $300\text{ A}$ at C, and $250\text{ A}$ at D. Determine the voltage at point C. If the points A and C are linked through an interconnector of resistance $0.02\ \Omega$, determine the new voltage at point C.
 
@@ -274,9 +280,9 @@ The resistance/Km of one conductor is $0.40\text{ ohm}$. Calculate: (i) Currents
 
 - **Given:** $L = 6\text{ km}$, $V_A = 600\text{ V}$, $V_B = 590\text{ V}$, $I = 390\text{ A}$, $r = 0.04\ \Omega/\text{km}$.
 - **(a) Point of Minimum Potential:**
-  $$x = \frac{L}{2} + \frac{V_A - V_B}{2 I r} = 3 + \frac{10}{2 \times 390 \times 0.04} = 3 + 0.3205 = \mathbf{3.321\text{ km from A}}$$
+  $$x = \frac{L}{2} + \frac{V_A - V_B}{2 I r} = 3 + \frac{10}{2 \times 390 \times 0.04} = 3 + \frac{10}{31.2} = 3 + 0.3205 = \mathbf{3.321\text{ km from A}}$$
 - **(b) Substation Currents:**
-  $$I_A = \frac{10}{0.04 \times 6} + 390\left(\frac{6 - 3.3205}{6}\right) = 41.67 + 174.17 = \mathbf{215.83\text{ A}}$$
+  $$I_A = \frac{V_A - V_B}{r L} + I\left(\frac{L - x}{L}\right) = \frac{10}{0.04 \times 6} + 390\left(\frac{6 - 3.3205}{6}\right) = \frac{10}{0.24} + 390\left(\frac{2.6795}{6}\right) = 41.67 + 174.17 = \mathbf{215.83\text{ A}}$$
   $$I_B = 390 - 215.83 = \mathbf{174.17\text{ A}}$$
 
 ---
@@ -311,8 +317,10 @@ The resistance/Km of one conductor is $0.40\text{ ohm}$. Calculate: (i) Currents
   - $\vec{I}_{AC} = \vec{I}_1 + \vec{I}_2 = 230.7 - j190.7\text{ A}$
 - **Total Voltage Drop:**
   $$\Delta \vec{V} = \vec{I}_{AC} Z_{AC} + \vec{I}_2 Z_{CB} = (230.7 - j190.7)(0.04 + j0.02) + (160 - j120)(0.02 + j0.01)$$
+  - $\vec{I}_{AC} Z_{AC} = (9.228 + 3.814) + j(4.614 - 7.628) = 13.042 - j3.014\text{ V}$
+  - $\vec{I}_2 Z_{CB} = (3.20 + 1.20) + j(1.60 - 2.40) = 4.40 - j0.80\text{ V}$
   $$\Delta \vec{V} = (13.042 - j3.014) + (4.40 - j0.80) = 17.442 - j3.814\text{ V}$$
-  $$|\Delta \vec{V}| = \sqrt{17.442^2 + (-3.814)^2} = \mathbf{17.85\text{ V}} \quad (\text{approximate in-phase drop } = 17.44\text{ V})$$
+  $$|\Delta \vec{V}| = \sqrt{17.442^2 + (-3.814)^2} = \sqrt{304.22 + 14.55} = \mathbf{17.85\text{ V}} \quad (\text{approximate in-phase drop } = 17.44\text{ V})$$
 
 #### 30. **(p. 24, Q.5 (c) — Odd Semester Exam 2019 (EEE 4141))** A single phase AC distributor $1\text{ Km}$ long has resistance and reactance per conductor of $0.1\ \Omega$ and $0.15\ \Omega$ respectively. At the far end, the voltage $V_B = 200\text{ V}$ and the current is $100\text{ A}$ at a pf of $0.8$ lagging. At the mid-point M of the distributor, a current of $100\text{ A}$ is tapped at a pf of $0.6$ lagging with reference to the voltage $V_M$ at the mid-point. Calculate (i) voltage at mid-point (ii) sending end voltage $V_A$ (iii) Phase angle between $V_A$ and $V_B$. *(Exact duplicate also on: p. 16, (c) [3rd] (Topic-Wise PYQ, Series 15))*
 
@@ -320,12 +328,14 @@ The resistance/Km of one conductor is $0.40\text{ ohm}$. Calculate: (i) Currents
   - Total $Z = 2(0.1 + j0.15) = 0.2 + j0.3\ \Omega$. Each half ($0.5\text{ km}$): $Z_{AM} = Z_{MB} = 0.1 + j0.15\ \Omega$.
 - **(i) Voltage at Mid-Point ($V_M$):**
   - $\vec{V}_B = 200\angle 0^\circ\text{ V}$, $\vec{I}_B = 100(0.8 - j0.6) = 80 - j60\text{ A}$.
-  - $\vec{V}_M = 200 + (80 - j60)(0.1 + j0.15) = 200 + (17 + j6) = 217 + j6 = \mathbf{217.08\angle 1.58^\circ\text{ V}}$.
+  - $\vec{I}_B Z_{MB} = (80 - j60)(0.1 + j0.15) = (8 + 9) + j(12 - 6) = 17 + j6\text{ V}$.
+  - $\vec{V}_M = \vec{V}_B + \vec{I}_B Z_{MB} = 200 + (17 + j6) = 217 + j6 = \sqrt{217^2 + 6^2}\angle\tan^{-1}(6/217) = \mathbf{217.08\angle 1.58^\circ\text{ V}}$.
 - **(ii) Sending End Voltage ($V_A$):**
   - $\vec{I}_M$ lags $\vec{V}_M$ by $\cos^{-1}(0.6) = 53.13^\circ$, so its angle w.r.t. $\vec{V}_B$ is $1.58^\circ - 53.13^\circ = -51.55^\circ$:
-    $$\vec{I}_M = 100\angle{-51.55^\circ} = 62.18 - j78.32\text{ A}$$
-  - $\vec{I}_{AM} = \vec{I}_B + \vec{I}_M = 142.18 - j138.32\text{ A}$.
-  - $\vec{V}_A = \vec{V}_M + \vec{I}_{AM} Z_{AM} = (217 + j6) + (142.18 - j138.32)(0.1 + j0.15) = 251.97 + j13.50 = \mathbf{252.33\angle 3.07^\circ\text{ V}}$.
+    $$\vec{I}_M = 100\angle{-51.55^\circ} = 100(\cos 51.55^\circ - j\sin 51.55^\circ) = 62.18 - j78.32\text{ A}$$
+  - $\vec{I}_{AM} = \vec{I}_B + \vec{I}_M = (80 - j60) + (62.18 - j78.32) = 142.18 - j138.32\text{ A}$.
+  - $\vec{I}_{AM} Z_{AM} = (142.18 - j138.32)(0.1 + j0.15) = (14.218 + 20.748) + j(21.327 - 13.832) = 34.97 + j7.50\text{ V}$.
+  - $\vec{V}_A = \vec{V}_M + \vec{I}_{AM} Z_{AM} = (217 + j6) + (34.97 + j7.50) = 251.97 + j13.50 = \mathbf{252.33\angle 3.07^\circ\text{ V}}$.
 - **(iii) Phase Angle between $V_A$ and $V_B$:** $\mathbf{3.07^\circ}$.
 
 #### 31. **(p. 28, Q.6 (b) — Odd Semester Exam 2017 (EEE 4141))** Draw the phasor diagram for AC distribution when (i) Power factors referred to receiving end voltage. (ii) Power factors referred to respective load voltages.
@@ -342,9 +352,11 @@ The resistance/Km of one conductor is $0.40\text{ ohm}$. Calculate: (i) Currents
 - **Impedances (each half = $1\text{ km}$):** $Z_{AM} = Z_{MB} = 0.05 + j0.10\ \Omega$.
 - **Currents (referred to $\vec{V}_B = 230\angle 0^\circ\text{ V}$):**
   - $\vec{I}_B = 120(0.8 - j0.6) = 96 - j72\text{ A}$
-  - $\vec{I}_M = 80(0.9 - j0.4359) = 72 - j34.87\text{ A}$
-  - $\vec{I}_{AM} = \vec{I}_B + \vec{I}_M = 168 - j106.87\text{ A}$
+  - $\sin\phi_M = \sqrt{1 - 0.9^2} = 0.4359 \implies \vec{I}_M = 80(0.9 - j0.4359) = 72 - j34.87\text{ A}$
+  - $\vec{I}_{AM} = \vec{I}_B + \vec{I}_M = (96 - j72) + (72 - j34.87) = 168 - j106.87\text{ A}$
 - **(i) Sending End Voltage ($V_A$):**
-  $$\vec{V}_A = 230 + (96 - j72)(0.05 + j0.10) + (168 - j106.87)(0.05 + j0.10)$$
+  $$\vec{V}_A = \vec{V}_B + \vec{I}_B Z_{MB} + \vec{I}_{AM} Z_{AM} = 230 + (96 - j72)(0.05 + j0.10) + (168 - j106.87)(0.05 + j0.10)$$
+  - $\vec{I}_B Z_{MB} = (4.8 + 7.2) + j(9.6 - 3.6) = 12.0 + j6.0\text{ V}$
+  - $\vec{I}_{AM} Z_{AM} = (8.40 + 10.687) + j(16.80 - 5.343) = 19.087 + j11.457\text{ V}$
   $$\vec{V}_A = 230 + (12.0 + j6.0) + (19.087 + j11.457) = 261.09 + j17.46 = \mathbf{261.67\angle 3.83^\circ\text{ V}}$$
 - **(ii) Phase Angle between $V_A$ and $V_B$:** $\mathbf{3.83^\circ}$.
