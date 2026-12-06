@@ -44,12 +44,71 @@ All **initial conditions are assumed to be zero** (i.e., the system is initially
 #### 4. **Page 17, Row 2 (Question Analysis Table (Year 21)):** Determine the ratio $C(s)/R(s)$ for the following system using block diagram reduction method. **[figure Involved]**
 
 ![[attachments/fig_p17_row_2.png]]
+#####  **Step-by-Step Block Diagram Reduction**
 
-1. **Inner loop around $G_2, G_3$ with feedback $H_2$:**
-   Wait — $H_1$ feeds back from $C(s)$ to the summer before $G_3$, while $H_2$ feeds back from the output of $G_3$ to the summer before $G_2$.
-2. **Shift pickoff of $H_2$ past $G_4$:** Feedback becomes $H_2 / G_4$ from $C(s)$.
-3. **Shift summer of $H_1$ before $G_2$:** Feedback becomes $H_1 / G_2$.
-4. **Alternatively (cleanest via equivalent loops):**
+- **Step 1: Shift the takeoff point of $H_2$ after block $G_4$**
+    
+    - **Reasoning:** The $H_1$ and $H_2$ loops overlap. Moving the takeoff point of $H_2$ ahead of $G_4$ (to $C(s)$) separates the loops so they can be reduced one by one.
+        
+    - **Rule:** Moving a takeoff point past a block divides the branch gain by that block's transfer function.
+        
+    - **Result:** The feedback block $H_2$ becomes $\frac{H_2}{G_4}$.
+        
+- **Step 2: Reduce the inner feedback loop ($G_3, G_4, H_1$)**
+    
+    - **Cascade $G_3$ and $G_4$:**
+        
+
+$$G_{forward1} = G_3 G_4$$
+
+- **Apply negative feedback formula** $\left(\frac{G}{1 + GH}\right)$:
+    
+
+$$G_{eq1} = \frac{G_3 G_4}{1 + G_3 G_4 H_1}$$
+
+- **Step 3: Reduce the middle feedback loop ($G_2, G_{eq1}, \frac{H_2}{G_4}$)**
+    
+    - **Cascade $G_2$ and $G_{eq1}$:**
+        
+
+$$G_{forward2} = G_2 \cdot \frac{G_3 G_4}{1 + G_3 G_4 H_1} = \frac{G_2 G_3 G_4}{1 + G_3 G_4 H_1}$$
+
+- **Apply negative feedback formula:**
+    
+
+$$G_{eq2} = \frac{\frac{G_2 G_3 G_4}{1 + G_3 G_4 H_1}}{1 + \left(\frac{G_2 G_3 G_4}{1 + G_3 G_4 H_1}\right)\left(\frac{H_2}{G_4}\right)}$$
+
+- **Simplify by canceling $G_4$ in the denominator:**
+    
+
+$$G_{eq2} = \frac{\frac{G_2 G_3 G_4}{1 + G_3 G_4 H_1}}{1 + \frac{G_2 G_3 H_2}{1 + G_3 G_4 H_1}}$$
+
+- **Multiply numerator and denominator by $(1 + G_3 G_4 H_1)$:**
+    
+
+$$G_{eq2} = \frac{G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2}$$
+
+- **Step 4: Reduce the outer feedback loop ($G_1, G_{eq2}, H_3$)**
+    
+    - **Cascade $G_1$ and $G_{eq2}$:**
+        
+
+$$G_{forward3} = G_1 \cdot \frac{G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2} = \frac{G_1 G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2}$$
+
+- **Apply negative feedback formula for the overall transfer function:**
+    
+
+$$\frac{C(s)}{R(s)} = \frac{\frac{G_1 G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2}}{1 + \left(\frac{G_1 G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2}\right) H_3}$$
+
+- **Multiply numerator and denominator by $(1 + G_3 G_4 H_1 + G_2 G_3 H_2)$:**
+    
+
+$$\frac{C(s)}{R(s)} = \frac{G_1 G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2 + G_1 G_2 G_3 G_4 H_3}$$
+
+##### **3. Final Transfer Function**
+
+$$\frac{C(s)}{R(s)} = \frac{G_1 G_2 G_3 G_4}{1 + G_3 G_4 H_1 + G_2 G_3 H_2 + G_1 G_2 G_3 G_4 H_3}$$
+1. **Alternatively (cleanest via equivalent loops):**
    - Forward path: $P_1 = G_1 G_2 G_3 G_4$
    - Three negative feedback loops (all touching):
      - $L_1 = -G_2 G_3 H_2$
