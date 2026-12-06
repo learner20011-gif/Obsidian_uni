@@ -1,8 +1,11 @@
-# EEE 3105 — System Modeling (QnA)
+### EEE 3105 — System Modeling (QnA)
 
 **Syllabus:** Transfer function, Signal flow graph, State-space, Transfer function to state variable and state variable to transfer function, Mathematical modeling of mechanical, electrical and electro-mechanical systems.
 
 > **Questions:** [[Q System Modeling]]
+
+  1, 2, 3, 5, 7, 9, 10, 12, 17, 57, 60, 61, 63, 65, 70, 72, 73, 75, 77, 78, 80, 81, 83, 84, 85, 86, 88, 89, 90, 91, 94, 95
+
 
 ---
 
