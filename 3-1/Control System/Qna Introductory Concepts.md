@@ -1,4 +1,4 @@
-# EEE 3105 — Introductory Concepts (QnA)
+### EEE 3105 — Introductory Concepts (QnA)
 
 **Syllabus:** Control goals, Classification of dynamic systems, Basic components of a control system, Open-loop and closed-loop system, Effects of feedback on overall gain, Stability and external disturbance or noise.
 

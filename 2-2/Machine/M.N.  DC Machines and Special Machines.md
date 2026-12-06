@@ -1,20 +1,20 @@
 ## 📌 Common Symbols & Abbreviations
 
-| Symbol / Abbr | Meaning | Symbol / Abbr | Meaning |
-| :--- | :--- | :--- | :--- |
-| **DC** | Direct Current | **$\Phi$** | Magnetic flux per pole ($	ext{Wb}$) |
-| **EMF / Back-EMF** | Electromotive Force / $E_b$ or $E_g$ | **$B$ / $B_{\max}$** | Flux density / Max flux density ($	ext{T}$) |
-| **MMF** | Magnetomotive Force ($AT$) | **$Z$** | Total armature conductors ($Z = 2C$) |
-| **MNA / GNA** | Magnetic / Geometric Neutral Axis | **$P$ / $A$** | Number of poles / Parallel current paths |
-| **OCC** | Open Circuit Characteristic | **$N$ / $\omega$** | Rotational speed ($	ext{rpm}$) / ($	ext{rad/s}$) |
-| **$V_t$ / $V_L$** | Terminal voltage / Line voltage | **$T$ / $T_e$** | Shaft torque / Developed torque ($	ext{N}\cdot	ext{m}$) |
-| **$I_a$ / $I_L$** | Armature current / Load current | **$k_a$ / $K$** | Machine design constant ($rac{P Z}{2\pi A}$) |
-| **$I_f$ / $I_{sh}$ / $I_{se}$** | Field / Shunt field / Series field current | **$Y_P$ / $Y_S$** | Pole pitch / Coil span in slots |
-| **$R_a$ / $R_{sh}$ / $R_{se}$** | Armature / Shunt / Series resistance | **$Y_c$ / $Y_{\text{av}}$** | Commutator pitch / Average pitch |
-| **$R_d$ / $R_c$** | Diverter resistance / Critical resistance | **$Y_b$ / $Y_f$ / $Y_R$** | Back / Front / Resultant pitch |
-| **$N_c$** | Critical speed ($	ext{rpm}$) | **$m$** | Plex of winding ($1 = \text{simplex}, 2 = \text{duplex}$) |
-| **VR / SR** | Voltage Regulation / Speed Regulation | **NVC / OLR** | No-Volt Coil / Overload Release |
-| **PMDC** | Permanent Magnet DC machine | **$P_m$ / $P_{\text{dev}}$** | Developed mechanical power ($	ext{W}$) |
+| Symbol / Abbr                   | Meaning                                    | Symbol / Abbr                | Meaning                                                   |
+| :------------------------------ | :----------------------------------------- | :--------------------------- | :-------------------------------------------------------- |
+| **DC**                          | Direct Current                             | **$\Phi$**                   | Magnetic flux per pole ($	ext{Wb}$)                       |
+| **EMF / Back-EMF**              | Electromotive Force / $E_b$ or $E_g$       | **$B$ / $B_{\max}$**         | Flux density / Max flux density ($	ext{T}$)               |
+| **MMF**                         | Magnetomotive Force ($AT$)                 | **$Z$**                      | Total armature conductors ($Z = 2C$)                      |
+| **MNA / GNA**                   | Magnetic / Geometric Neutral Axis          | **$P$ / $A$**                | Number of poles / Parallel current paths                  |
+| **OCC**                         | Open Circuit Characteristic                | **$N$ / $\omega$**           | Rotational speed ($	ext{rpm}$) / ($	ext{rad/s}$)          |
+| **$V_t$ / $V_L$**               | Terminal voltage / Line voltage            | **$T$ / $T_e$**              | Shaft torque / Developed torque ($	ext{N}\cdot	ext{m}$)   |
+| **$I_a$ / $I_L$**               | Armature current / Load current            | **$k_a$ / $K$**              | Machine design constant ($rac{P Z}{2\pi A}$)             |
+| **$I_f$ / $I_{sh}$ / $I_{se}$** | Field / Shunt field / Series field current | **$Y_P$ / $Y_S$**            | Pole pitch / Coil span in slots                           |
+| **$R_a$ / $R_{sh}$ / $R_{se}$** | Armature / Shunt / Series resistance       | **$Y_c$ / $Y_{\text{av}}$**  | Commutator pitch / Average pitch                          |
+| **$R_d$ / $R_c$**               | Diverter resistance / Critical resistance  | **$Y_b$ / $Y_f$ / $Y_R$**    | Back / Front / Resultant pitch                            |
+| **$N_c$**                       | Critical speed ($	ext{rpm}$)               | **$m$**                      | Plex of winding ($1 = \text{simplex}, 2 = \text{duplex}$) |
+| **VR / SR**                     | Voltage Regulation / Speed Regulation      | **NVC / OLR**                | No-Volt Coil / Overload Release                           |
+| **PMDC**                        | Permanent Magnet DC machine                | **$P_m$ / $P_{\text{dev}}$** | Developed mechanical power ($	ext{W}$)                    |
 
 ---
 

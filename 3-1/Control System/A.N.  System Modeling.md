@@ -1,13 +1,12 @@
 ![[Pasted image 20261206005459.png|383]]
 
 
+
 ![[Pasted image 20261207005955.png]]
-![[Pasted image 20261207010232.png|467]]
-![[Pasted image 20261207010404.png|475]]
-![[Pasted image 20261207010627.png|477]]
-![[Pasted image 20261207010748.png|474]]
-![[CloverInk-2026-12-06T19-58-36.svg]]
-![[Pasted image 20261207020507-annotated.png]]
+![[CloverInk-2026-12-06T21-50-25.svg]]
+![[CloverInk-2026-12-06T22-01-54.svg]]
+
+![[CloverInk-2026-12-06T22-04-22.svg]]
 
 ![[Pasted image 20261206014213.png|421]]
 

@@ -725,7 +725,7 @@ $$G(s) = \frac{Y(s)}{U(s)} = C(sI - A)^{-1}B + D$$
    - Feed back $\dot{X}(s)$ through $\boxed{B}$ and $X(s)$ through $\boxed{K}$ (both with $-$ signs) to the input summing junction.
 
 #### 57. **Page 5, Q.(28) (Handwritten Theory Questions List):** Derive the transfer function of a DC motor when $V_i(s)$ is input, $\theta(s)$ is output. Also express the transfer function in terms of the state-space elements.
-
+![[Pasted image 20261207034114.png]]
 1. **Motor Equations (Armature-Controlled):**
    - Armature KVL: $V_i(s) = (R_a + sL_a)I_a(s) + K_b s\theta(s)$
    - Torque balance: $T_m(s) = K_t I_a(s) = (Js^2 + Bs)\theta(s) \implies I_a(s) = \frac{Js^2 + Bs}{K_t}\theta(s)$
@@ -791,7 +791,7 @@ Let node voltage across $C_1$ be $V_1(s)$ and output across $C_3$ be $V_o(s)$ (w
 3. **Output Equations** ($y_1 = i_R = \frac{x_2}{R}$, $y_2 = v_C = x_2$):
    $$\begin{bmatrix} y_1 \\ y_2 \end{bmatrix} = \begin{bmatrix} 0 & \frac{1}{R} \\ 0 & 1 \end{bmatrix}\begin{bmatrix} x_1 \\ x_2 \end{bmatrix}$$
 
-#### 63. **Page 33, Q.1(c) (RUET 2022 Odd Semester (SECTION-A)):** Show the open loop transfer function for the DC servomotor is $$\frac{\omega_o(s)}{v_i(s)} = \frac{k_t k_f}{R_f R_a (1+s\tau_a)(1+s\tau_f)[s] + \frac{k_b k_t}{R_a(1+s\tau_a)}]$$ Where, $\tau_a = \frac{L_a}{R_a}$; $\tau_f = \frac{L_f}{R_f}$; $k_f =$ generator constant, volts/field amp; $k_t =$ motor torque constant, N-m/armature amp; $k_b =$ motor emf constant, volt/rad/sec, and $J =$ total inertia of the load & motor, kg-m$^2$. **[figure Involved]** *(Exact duplicate also on: Page 11, Row 4 (Fig. 1c) (Question Analysis Table (Year 19)))*
+#### 63. **Page 33, Q.1(c) (RUET 2022 Odd Semester (SECTION-A)):** Show the open loop transfer function for the DC servomotor is     $$\frac{\omega_o(s)}{V_i(s)} = \frac{k_t k_f}{R_f R_a (1+s\tau_a)(1+s\tau_f)\left[sJ + \frac{k_b k_t}{R_a(1+s\tau_a)}\right]}$$Where, $\tau_a = \frac{L_a}{R_a}$; $\tau_f = \frac{L_f}{R_f}$; $k_f =$ generator constant, volts/field amp; $k_t =$ motor torque constant, N-m/armature amp; $k_b =$ motor emf constant, volt/rad/sec, and $J =$ total inertia of the load & motor, kg-m$^2$. **[figure Involved]** *(Exact duplicate also on: Page 11, Row 4 (Fig. 1c) (Question Analysis Table (Year 19)))*
 
 ![[attachments/fig_p33_q_1_c.png]]
 
