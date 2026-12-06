@@ -1,10 +1,18 @@
 ![[Pasted image 20261206005459.png|383]]
 
+
+![[Pasted image 20261207005955.png]]
+![[Pasted image 20261207010232.png|467]]
+![[Pasted image 20261207010404.png|475]]
+![[Pasted image 20261207010627.png|477]]
+![[Pasted image 20261207010748.png|474]]
+![[CloverInk-2026-12-06T19-11-24.svg]]
+
 ![[Pasted image 20261206014213.png|421]]
 
 ![[Pasted image 20261206230701-annotated.png]]
 ![[Pasted image 20261206232757.png|392]]
-
+![[Pasted image 20261207005115.png]]
 
 ### - **How Equation (1) works (Open-loop TF):** Imagine cutting the wire right before $B(s)$ enters the summing circle (opening the loop). Starting at $E(s)$, the signal multiplies through $G(s)$ to make $C(s)$, and then through $H(s)$ to make $B(s)$:
     
