@@ -1,3 +1,5 @@
+
+
 ### EEE 3105 — System Modeling (QnA)
 
 **Syllabus:** Transfer function, Signal flow graph, State-space, Transfer function to state variable and state variable to transfer function, Mathematical modeling of mechanical, electrical and electro-mechanical systems.
@@ -1066,8 +1068,7 @@ Using the mesh equations from Q.70 above:
   $$\frac{I_2(s)}{V(s)} = \frac{sRC}{s^2 RLC + sL + R}$$
 
 #### 81. **Page 47, Q.1(c) (RUET 2015 3rd Year 5th Semester (SECTION-A)):** Determine the transfer function and draw the block diagram of the following circuit. **[figure Involved]**
-
-![[attachments/fig_p47_q_1_c.png]]
+![[Pasted image 20261207061405.png]]
 
 1. **Circuit Equations** (node voltage $V_1(s)$ across $C_1$):
    - $I_1(s) = \frac{V_i(s) - V_1(s)}{R_1}$, $\quad I_2(s) = \frac{V_1(s) - V_o(s)}{R_2}$
