@@ -1,3 +1,9 @@
+![[Pasted image 20261208193914.png|505]]
+
+
+
+
+
 ### 1. Internal Flux & Inductance ($0 \le x < r$)
 
 * **Current Enclosed ($I_x$):** Inside a solid wire of radius $r$ carrying total current $I$, the current at distance $x$ from the center is proportional to the cross-sectional area ($\pi x^2$):
