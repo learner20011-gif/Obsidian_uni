@@ -197,3 +197,106 @@ _(General form with relative permeability $\mu_r$: $\text{Loop Inductance} = 10^
 $$L_A = 2 \times 10^{-7} \left( \ln e^{1/4} + \ln\frac{d}{r} \right) = 2 \times 10^{-7} \ln\frac{d}{r e^{-1/4}} = 2 \times 10^{-7} \ln\frac{d}{r'} \text{ H/m}$$
 
 _Where $r' = r e^{-1/4} = 0.7788r$ is the fictitious radius (GMR) of a solid round wire with zero internal flux that gives the exact same total inductance._
+
+### Flux Linkages of One Conductor in a Group
+- **2. Flux Linkages of One Conductor in a Group**
+    
+    - **Setup & Current Condition**
+        
+        - Consider $n$ parallel conductors ($1, 2, 3, \dots, n$) carrying currents $I_1, I_2, I_3, \dots, I_n$.
+            
+        - Sum of all currents is zero: $I_1 + I_2 + I_3 + \dots + I_n = 0$.
+            
+        - Let $P$ be a remote point at distances $D_{1P}, D_{2P}, D_{3P}, \dots, D_{nP}$ from the conductors.
+            
+    - **Step-by-Step Derivation for Conductor 1**
+        
+        - **Flux linkage due to own current $I_1$ (up to point $P$):**
+            
+            - Includes internal flux ($\frac{I_1}{2}$) and external flux up to $D_{1P}$ ($2I_1 \ln\frac{D_{1P}}{r_1}$).
+                
+            - $\lambda_{1P1} = 10^{-7}\left(\frac{I_1}{2} + 2I_1 \ln\frac{D_{1P}}{r_1}\right) = 2 \times 10^{-7} I_1 \ln\frac{D_{1P}}{r_1'}\text{ Wb-turns/m}$ (where $r_1' = r_1 e^{-1/4}$).
+                
+        - **Flux linkage due to mutual currents ($I_2, I_3, \dots, I_n$) up to point $P$:**
+            
+            - $\lambda_{1P2} = 2 \times 10^{-7} I_2 \ln\frac{D_{2P}}{D_{12}}$
+                
+            - $\lambda_{1P3} = 2 \times 10^{-7} I_3 \ln\frac{D_{3P}}{D_{13}}$, and so on up to $n$.
+                
+        - **Total flux linkage up to point $P$ ($\lambda_{1P}$):**
+            
+            - Add all components together:
+                
+
+$$\lambda_{1P} = 2 \times 10^{-7} \left(I_1 \ln\frac{D_{1P}}{r_1'} + I_2 \ln\frac{D_{2P}}{D_{12}} + I_3 \ln\frac{D_{3P}}{D_{13}} + \dots + I_n \ln\frac{D_{nP}}{D_{1n}}\right)$$
+
+- Expand logarithms using $\ln\left(\frac{A}{B}\right) = \ln(A) - \ln(B) = \ln\left(\frac{1}{B}\right) + \ln(A)$:
+    
+
+$$\lambda_{1P} = 2 \times 10^{-7} \left(I_1 \ln\frac{1}{r_1'} + I_2 \ln\frac{1}{D_{12}} + \dots + I_n \ln\frac{1}{D_{1n}} + I_1 \ln D_{1P} + I_2 \ln D_{2P} + \dots + I_n \ln D_{nP}\right)$$
+
+- **Substitute $I_n = -(I_1 + I_2 + \dots + I_{n-1})$ into the $D_P$ terms:**
+    
+    - Group the $D_P$ terms: $I_1 \ln D_{1P} + I_2 \ln D_{2P} + \dots - (I_1 + I_2 + \dots + I_{n-1}) \ln D_{nP}$
+        
+    - Combine matching current terms: $I_1 \ln\frac{D_{1P}}{D_{nP}} + I_2 \ln\frac{D_{2P}}{D_{nP}} + \dots + I_{n-1} \ln\frac{D_{(n-1)P}}{D_{nP}}$
+        
+- **Move point $P$ infinitely far away ($P \to \infty$):**
+    
+    - As $P \to \infty$, all distances become nearly equal, so ratios $\frac{D_{1P}}{D_{nP}} \to 1$.
+        
+    - Since $\ln(1) = 0$, all $D_P$ ratio terms vanish.
+        
+- **Final Equation:**
+    
+
+$$\lambda_1 = 2 \times 10^{-7} \left(I_1 \ln\frac{1}{r_1'} + I_2 \ln\frac{1}{D_{12}} + I_3 \ln\frac{1}{D_{13}} + \dots + I_n \ln\frac{1}{D_{1n}}\right)\text{ Wb-turns/m}$$
+
+- **3. Inductance of Composite Conductor Lines**
+    
+    - **Model Definition**
+        
+        - **Conductor X:** Composed of $n$ identical parallel filaments ($a, b, c, \dots, n$), each carrying current $\frac{I}{n}$.
+            
+        - **Conductor Y (Return):** Composed of $m$ identical parallel filaments ($a', b', c', \dots, m$), each carrying current $-\frac{I}{m}$.
+            
+    - **Step-by-Step Derivation for Conductor X**
+        
+        - **Flux linkage of filament $a$ ($\lambda_a$):**
+            
+            - Apply the conductor-in-a-group formula:
+                
+
+$$\lambda_a = 2 \times 10^{-7} \frac{I}{n} \left(\ln\frac{1}{r_a'} + \ln\frac{1}{D_{ab}} + \dots + \ln\frac{1}{D_{an}}\right) - 2 \times 10^{-7} \frac{I}{m} \left(\ln\frac{1}{D_{aa'}} + \ln\frac{1}{D_{ab'}} + \dots + \ln\frac{1}{D_{am}}\right)$$
+
+- Combine logs using $\sum \ln(x) = \ln(\prod x)$ and $k \ln(x) = \ln(x^k)$:
+    
+
+$$\lambda_a = 2 \times 10^{-7} I \ln \frac{\sqrt[m]{D_{aa'} D_{ab'} D_{ac'} \dots D_{am}}}{\sqrt[n]{r_a' D_{ab} D_{ac} \dots D_{an}}}\text{ Wb-turns/m}$$
+
+- **Inductance of filament $a$ ($L_a$):**
+    
+    - Divide flux linkage by filament current ($\frac{I}{n}$):
+        
+
+$$L_a = \frac{\lambda_a}{I/n} = 2n \times 10^{-7} \ln \frac{\sqrt[m]{D_{aa'} D_{ab'} \dots D_{am}}}{\sqrt[n]{r_a' D_{ab} \dots D_{an}}}\text{ H/m}$$
+
+- **Average inductance of all $n$ filaments ($L_{av}$):**
+    
+    - $L_{av} = \frac{L_a + L_b + L_c + \dots + L_n}{n}$
+        
+- **Total inductance of Conductor X ($L_X$):**
+    
+    - Since $n$ filaments are in parallel, divide average inductance by $n$:
+        
+
+$$L_X = \frac{L_{av}}{n} = \frac{L_a + L_b + L_c + \dots + L_n}{n^2}$$
+
+- Substitute $L_a, L_b, \dots, L_n$ (noting $r_a' = D_{aa}, r_b' = D_{bb}$):
+    
+
+$$L_X = 2 \times 10^{-7} \ln \frac{\sqrt[mn]{(D_{aa'} D_{ab'} \dots D_{am})(D_{ba'} D_{bb'} \dots D_{bm}) \dots (D_{na'} D_{nb'} \dots D_{nm})}}{\sqrt[n^2]{(D_{aa} D_{ab} \dots D_{an})(D_{ba} D_{bb} \dots D_{bn}) \dots (D_{na} D_{nb} \dots D_{nn})}}\text{ H/m}$$
+
+
+
+
