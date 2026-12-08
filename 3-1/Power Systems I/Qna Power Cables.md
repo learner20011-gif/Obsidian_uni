@@ -1,11 +1,11 @@
-# EEE 3111 — Power Cables (QnA)
+### EEE 3111 — Power Cables (QnA)
 
 **Syllabus:** Construction of cable, Classification of cables, Insulation resistance, Dielectric stress, Capacitance of the cables, Charging current, KVAR due to capacitive current, Measurement of capacitance of a cable, Dielectric losses and heating, Skin effect, Proximity effect, Thermal breakdown, Testing of insulated cables, Kelvin’s law, Economic conductor section, Limitations.
 
 > **Questions:** [[Q Power Cables]]
 
 
-  3, 4, 5, 33, 35
+    3, 4, 5, 33, 35
 ---
 
 ### **Construction, Classification, Requirements & Comparison with Overhead Lines**
