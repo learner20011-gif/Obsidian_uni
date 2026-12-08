@@ -5,7 +5,7 @@
 > **Questions:** [[Q Electrical Design of Overhead Transmission Lines]]
 
 ---
-
+**Q Electrical Design of Overhead Transmission Lines.md:** 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
 ### **Types of Conductors, Resistance & Skin Effect**
 
 > [!abstract]- Core Concepts: Types of Conductors, Resistance & Skin Effect
