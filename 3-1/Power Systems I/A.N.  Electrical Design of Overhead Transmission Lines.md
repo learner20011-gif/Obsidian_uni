@@ -1,6 +1,6 @@
 ![[Pasted image 20261208193914.png|505]]
 
-
+![[Pasted image 20261208222211.png]]
 
 
 
