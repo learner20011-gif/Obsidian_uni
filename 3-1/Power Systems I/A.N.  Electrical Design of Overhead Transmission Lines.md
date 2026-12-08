@@ -44,15 +44,6 @@ $$B_{\text{ext}} = \mu_0 H_{\text{ext}} = \frac{\mu_0 I}{2\pi x}$$
 
 $$d\lambda_{\text{ext}} = d\phi_{\text{ext}} = B_{\text{ext}} \cdot (1 \cdot dx) = \frac{\mu_0 I}{2\pi x} dx$$
 
-* **Total External Flux Linkage ($\lambda_{\text{ext}}$) & Inductance ($L_{\text{ext}}$):** Integrate from the wire surface ($x = r$) to an external distance ($x = D$):
-
-$$\lambda_{\text{ext}} = \int_r^D \frac{\mu_0 I}{2\pi x} dx = \frac{\mu_0 I}{2\pi} \Big[ \ln(x) \Big]_r^D = \frac{\mu_0 I}{2\pi} \ln\left(\frac{D}{r}\right)$$
-
-Divide by $I$ and substitute $\mu_0 = 4\pi \times 10^{-7}$:
-
-$$L_{\text{ext}} = \frac{\lambda_{\text{ext}}}{I} = \frac{4\pi \times 10^{-7}}{2\pi} \ln\left(\frac{D}{r}\right) = \mathbf{2 \times 10^{-7} \ln\left(\frac{D}{r}\right)\text{ H/m}}$$
-
----
 
 ### 3. Combining Both: Total Inductance & GMR ($D_s$)
 
@@ -77,3 +68,126 @@ Define $D_s = r e^{-1/4} \approx \mathbf{0.7788r}$ (the Geometric Mean Radius):
 $$L_{\text{total}} = \mathbf{2 \times 10^{-7} \ln\left(\frac{D}{D_s}\right)\text{ H/m}}$$
 
 *(This converts a solid wire with internal flux into an equivalent hollow, thin-walled tube of radius $D_s$ with zero internal flux, simplifying all three-phase line equations.)*
+
+- **1. Skin Effect (Pages 2–4)**
+    
+    **Concept:** In AC, current tends to concentrate near the outer surface (skin) of a conductor rather than flowing uniformly across the whole cross-section (unlike DC).
+        
+    **Reasoning / Cause:** Varying AC creates changing magnetic flux inside the conductor. The inner core links with more flux than the outer surface, giving the core higher inductive reactance ($X_L$) and pushing current toward the surface.
+        
+    **Effects:** Increases effective resistance, creates non-uniform current density, and worsens at higher frequencies.
+        
+    **Factors:** Increases with higher frequency, larger wire diameter, higher magnetic permeability, and solid shapes (stranded wires reduce it).
+        
+
+- **2. Fundamentals of Line Inductance (Pages 5–9)**
+    
+    - **Induced EMF:** Changing current changes magnetic flux ($\varphi$), inducing an opposing EMF (Lenz's Law):
+        
+
+$$\vert{}e\vert{} = N \frac{d\varphi}{dt} = L \frac{di}{dt} \text{ Volts}$$
+
+- **Self-Inductance ($L$):** Equating the two EMF formulas gives inductance as flux linkage ($\Phi = N\varphi$) per unit current:
+    
+
+$$L = N \frac{d\varphi}{di} = \frac{\Phi}{i} \text{ Henry}$$
+
+- **Total Inductance ($L_t$):** Sum of internal and external inductance:
+    
+
+$$L_t = L_{in} + L_{ex}$$
+
+- **3. Inductance Due to Internal Flux ($L_{in}$) (Pages 10–16)**
+    
+    - **Setup:** Consider a solid round conductor of radius $r$ carrying uniform current $I$ (current density $\sigma = \frac{I}{\pi r^2}$). Examine a thin cylindrical shell at distance $x$ from the center with thickness $dx$ and $1\text{ m}$ length.
+        
+    - **Step 1 — Enclosed Current ($I_x$):** Current inside radius $x$ is proportional to the enclosed area:
+        
+
+$$I_x = \sigma \cdot (\pi x^2) = \frac{I}{\pi r^2} \cdot \pi x^2 = \frac{x^2}{r^2} I$$
+
+- **Step 2 — Magnetic Field Intensity ($H_x$) & Flux Density ($B_x$):** Using Ampere's Law around path length $2\pi x$:
+    
+
+$$H_x = \frac{I_x}{2\pi x} = \frac{xI}{2\pi r^2} \text{ AT/m} \implies B_x = \mu H_x = \frac{\mu I x}{2\pi r^2} \text{ Wb/m}^2$$
+
+- **Step 3 — Elemental Flux ($d\varphi_x$):** Through elemental area ($dx \times 1\text{ m}$):
+    
+
+$$d\varphi_x = B_x \cdot dx = \frac{\mu I x}{2\pi r^2} dx \text{ Wb/m}$$
+
+- **Step 4 — Elemental Flux Linkage ($d\lambda_x$):** This flux links only the fraction $\frac{x^2}{r^2}$ of the total current:
+    
+
+$$d\lambda_x = \frac{x^2}{r^2} d\varphi_x = \frac{\mu I x^3}{2\pi r^4} dx$$
+
+- **Step 5 — Total Internal Flux Linkage ($\lambda_{in}$):** Integrate from the center ($x=0$) to the surface ($x=r$):
+    
+
+$$\lambda_{in} = \int_0^r \frac{\mu I x^3}{2\pi r^4} dx = \frac{\mu I}{2\pi r^4} \left[ \frac{x^4}{4} \right]_0^r = \frac{\mu I}{8\pi} \text{ Wb-T/m}$$
+
+- **Step 6 — Internal Inductance ($L_{in}$):** Substitute $\mu = \mu_0 \mu_r = (4\pi \times 10^{-7})\mu_r$:
+    
+
+$$\lambda_{in} = \frac{4\pi \times 10^{-7} \mu_r I}{8\pi} = \frac{1}{2} \times 10^{-7} \mu_r I \implies L_{in} = \frac{\lambda_{in}}{I} = \frac{1}{2} \times 10^{-7} \mu_r \text{ H/m}$$
+
+_(For non-magnetic conductors like copper/aluminum, $\mu_r = 1$, so $L_{in} = 0.5 \times 10^{-7}\text{ H/m}$)._
+
+  
+
+- **4. Inductance Due to External Flux ($L_{12}$) (Pages 17–21)**
+    
+    - **Setup:** Consider flux outside the conductor between two points at distances $D_1$ and $D_2$ from the center. Every external flux line encloses $100\%$ of the current $I$.
+        
+    - **Step 1 — Field & Flux in Shell ($dx$):**
+        
+
+$$H_x = \frac{I}{2\pi x} \implies B_x = \frac{\mu I}{2\pi x} \implies d\phi = \frac{\mu I}{2\pi x} dx \text{ Wb/m}$$
+
+- **Step 2 — External Flux Linkage ($\lambda_{12}$):** Integrate from $D_1$ to $D_2$ (with $\mu_r = 1$):
+    
+
+$$\lambda_{12} = \int_{D_1}^{D_2} \frac{\mu_0 I}{2\pi x} dx = \frac{4\pi \times 10^{-7} I}{2\pi} \ln\frac{D_2}{D_1} = 2 \times 10^{-7} I \ln\frac{D_2}{D_1} \text{ Wb-T/m}$$
+
+- **Step 3 — External Inductance ($L_{12}$):** Divide by $I$:
+    
+
+$$L_{12} = 2 \times 10^{-7} \ln\frac{D_2}{D_1} \text{ H/m}$$
+
+- **5. Single-Phase Two-Wire Line Inductance (Pages 22–30)**
+    
+    - **Setup:** Two parallel conductors $A$ and $B$ of radius $r$, spaced distance $d$ apart, carrying equal and opposite currents ($I_A + I_B = 0 \implies I_B = -I_A$).
+        
+    - **Step 1 — Total Flux Linkage of Conductor A ($\Psi_A$):** Combine internal flux linkage of $A$, external flux linkage due to $I_A$ (from $r$ to $\infty$), and mutual flux linkage due to $I_B$ (from $d$ to $\infty$):
+        
+
+$$\Psi_A = \frac{\mu_0 I_A}{2\pi} \left[ \frac{1}{4} + \int_r^\infty \frac{dx}{x} \right] + \frac{\mu_0 I_B}{2\pi} \int_d^\infty \frac{dx}{x}$$
+
+- **Step 2 — Evaluate Integrals & Cancel Infinity:**
+    
+
+$$\Psi_A = \frac{\mu_0}{2\pi} \left[ \frac{I_A}{4} + \ln(\infty)(I_A + I_B) - I_A \ln r - I_B \ln d \right]$$
+
+Since $I_A + I_B = 0$, the $\ln(\infty)$ term vanishes, and substituting $-I_B = I_A$ gives:
+
+  
+
+$$\Psi_A = \frac{\mu_0 I_A}{2\pi} \left[ \frac{1}{4} + \ln\frac{d}{r} \right] \text{ Wb-T/m}$$
+
+- **Step 3 — Inductance per Conductor ($L_A$) & Loop Inductance:**
+    
+
+$$L_A = \frac{\Psi_A}{I_A} = 10^{-7} \left( \frac{1}{2} + 2\ln\frac{d}{r} \right) \text{ H/m}$$
+
+$$\text{Loop Inductance} = 2L_A = 10^{-7} \left( 1 + 4\ln\frac{d}{r} \right) \text{ H/m}$$
+
+_(General form with relative permeability $\mu_r$: $\text{Loop Inductance} = 10^{-7}(\mu_r + 4\ln\frac{d}{r})\text{ H/m}$)._
+
+  
+
+- **Step 4 — Geometric Mean Radius ($r'$ or GMR) Simplification:** Rewrite $\frac{1}{4}$ as $\ln(e^{1/4})$ to combine internal and external terms:
+    
+
+$$L_A = 2 \times 10^{-7} \left( \ln e^{1/4} + \ln\frac{d}{r} \right) = 2 \times 10^{-7} \ln\frac{d}{r e^{-1/4}} = 2 \times 10^{-7} \ln\frac{d}{r'} \text{ H/m}$$
+
+_Where $r' = r e^{-1/4} = 0.7788r$ is the fictitious radius (GMR) of a solid round wire with zero internal flux that gives the exact same total inductance._
