@@ -299,4 +299,115 @@ $$L_X = 2 \times 10^{-7} \ln \frac{\sqrt[mn]{(D_{aa'} D_{ab'} \dots D_{am})(D_{b
 
 
 
+### 1. Three-Phase Line: Symmetrical Spacing
+
+- **Setup & Assumptions**
+    
+    - Three conductors ($a, b, c$) sit at the corners of an equilateral triangle with equal side distance $D$.
+        
+    - No neutral wire exists, and the system is balanced: $I_a + I_b + I_c = 0$.
+        
+- **Step-by-Step Derivation**
+    
+    - **Step 1:** Write the total flux linkage for conductor $a$ (where $D_s$ is the Geometric Mean Radius or self-GMD):
+        
+
+$$\lambda_a = 2 \times 10^{-7} \left( I_a \ln\frac{1}{D_s} + I_b \ln\frac{1}{D} + I_c \ln\frac{1}{D} \right) \text{ Wb-t/m}$$
+
+- **Step 2:** Factor out $\ln\frac{1}{D}$ from the $I_b$ and $I_c$ terms:
+    
+
+$$\lambda_a = 2 \times 10^{-7} \left( I_a \ln\frac{1}{D_s} + (I_b + I_c) \ln\frac{1}{D} \right)$$
+
+- **Step 3:** Substitute $I_b + I_c = -I_a$ (from the balanced condition):
+    
+
+$$\lambda_a = 2 \times 10^{-7} \left( I_a \ln\frac{1}{D_s} - I_a \ln\frac{1}{D} \right)$$
+
+- **Step 4:** Apply the logarithm subtraction rule ($\ln A - \ln B = \ln\frac{A}{B}$):
+    
+
+$$\lambda_a = 2 \times 10^{-7} I_a \ln\left(\frac{1/D_s}{1/D}\right) = 2 \times 10^{-7} I_a \ln\frac{D}{D_s} \text{ Wb-t/m}$$
+
+- **Step 5:** Divide by $I_a$ to get inductance per phase ($L_a = \frac{\lambda_a}{I_a}$):
+    
+
+$$L_a = 2 \times 10^{-7} \ln\frac{D}{D_s} \text{ H/m}$$
+
+
+
+
+### 2. Transposition & Unsymmetrical Spacing
+
+- **Concept & Purpose of Transposition**
+    
+    - **Problem:** When phase distances ($D_{12}, D_{23}, D_{31}$) are unequal, each phase has a different inductance, causing unequal voltage drops and an unbalanced circuit.
+        
+    - **Solution (Transposition):** Physically swapping conductor positions at regular intervals along the line so each conductor occupies every position ($1, 2, 3$) for one-third of the total length.
+        
+    - **Benefits:** Equalizes average inductance per phase, balances voltage drops, and stabilizes power transmission.
+        
+- **Step-by-Step Derivation**
+    
+    - **Step 1:** Write flux linkages of conductor $a$ in each of the three positions:
+        
+        - Position 1 ($a$ in 1, $b$ in 2, $c$ in 3): $\lambda_{a1} = 2 \times 10^{-7} \left( I_a \ln\frac{1}{D_s} + I_b \ln\frac{1}{D_{12}} + I_c \ln\frac{1}{D_{31}} \right)$
+            
+        - Position 2 ($a$ in 2, $b$ in 3, $c$ in 1): $\lambda_{a2} = 2 \times 10^{-7} \left( I_a \ln\frac{1}{D_s} + I_b \ln\frac{1}{D_{23}} + I_c \ln\frac{1}{D_{12}} \right)$
+            
+        - Position 3 ($a$ in 3, $b$ in 1, $c$ in 2): $\lambda_{a3} = 2 \times 10^{-7} \left( I_a \ln\frac{1}{D_s} + I_b \ln\frac{1}{D_{31}} + I_c \ln\frac{1}{D_{23}} \right)$
+            
+    - **Step 2:** Find the average flux linkage $\lambda_a = \frac{\lambda_{a1} + \lambda_{a2} + \lambda_{a3}}{3}$:
+        
+
+$$\lambda_a = \frac{2 \times 10^{-7}}{3} \left( 3 I_a \ln\frac{1}{D_s} + I_b \ln\frac{1}{D_{12}D_{23}D_{31}} + I_c \ln\frac{1}{D_{12}D_{23}D_{31}} \right)$$
+
+- **Step 3:** Substitute $I_b + I_c = -I_a$:
+    
+
+$$\lambda_a = \frac{2 \times 10^{-7}}{3} \left( 3 I_a \ln\frac{1}{D_s} - I_a \ln\frac{1}{D_{12}D_{23}D_{31}} \right)$$
+
+- **Step 4:** Bring the $\frac{1}{3}$ factor inside the second logarithm ($-\frac{1}{3}\ln\frac{1}{X} = \ln X^{1/3}$):
+    
+
+$$\lambda_a = 2 \times 10^{-7} I_a \ln\frac{\sqrt[3]{D_{12}D_{23}D_{31}}}{D_s} \text{ Wb-t/m}$$
+
+- **Step 5:** Define Equivalent Equilateral Spacing ($D_{eq} = \sqrt[3]{D_{12}D_{23}D_{31}}$) and divide by $I_a$:
+    
+
+$$L_a = 2 \times 10^{-7} \ln\frac{D_{eq}}{D_s} \text{ H/m}$$
+
+### 3. Bundled Conductors
+
+- **Definition & Benefits**
+    
+    - **What it is:** Using two or more sub-conductors per phase spaced closely together, standard in Extra-High Voltage (EHV) lines above $230\text{ kV}$.
+        
+    - **Why use it:**
+        
+        - Reduces corona loss and radio interference.
+            
+        - Increases effective GMR ($D_s^b$), which decreases inductance and reactance.
+            
+        - Reduces surface voltage gradient (electric field stress).
+            
+        - Increases power transfer capability.
+            
+- **Bundle GMR ($D_s^b$) Formulas**
+    
+    - **2-strand bundle** (spacing $d$):
+        
+
+$$D_s^b = \sqrt[4]{(D_s \times d)^2} = \sqrt{D_s \times d}$$
+
+- **3-strand bundle** (equilateral spacing $d$):
+    
+
+$$D_s^b = \sqrt[9]{(D_s \times d \times d)^3} = \sqrt[3]{D_s \times d^2}$$
+
+- **4-strand bundle** (square spacing $d$, diagonal $\sqrt{2}d$):
+    
+
+$$D_s^b = \sqrt[16]{(D_s \times d \times d \times \sqrt{2}d)^4} = 1.09\sqrt[4]{D_s \times d^3}$$
+
 
