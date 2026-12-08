@@ -411,3 +411,10 @@ $$D_s^b = \sqrt[9]{(D_s \times d \times d)^3} = \sqrt[3]{D_s \times d^2}$$
 $$D_s^b = \sqrt[16]{(D_s \times d \times d \times \sqrt{2}d)^4} = 1.09\sqrt[4]{D_s \times d^3}$$
 
 
+### Composite Conductor vs. Bundled Conductor
+
+- **Core Difference**
+    
+    - A **composite conductor** is made of multiple solid strands twisted or grouped _touching each other_ to form a single physical wire (such as a standard stranded ACSR cable).
+        
+    - A **bundled conductor** consists of two or more separate conductors (which themselves are usually composite/stranded) per phase, suspended _apart from each other_ by a fixed air gap ($d$, typically $30\text{–}50\text{ cm}$) using spacers.
