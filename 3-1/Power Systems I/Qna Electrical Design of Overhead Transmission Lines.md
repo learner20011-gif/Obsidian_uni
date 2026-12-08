@@ -1,4 +1,4 @@
-# EEE 3111 — Electrical Design of Overhead Transmission Lines (QnA)
+### EEE 3111 — Electrical Design of Overhead Transmission Lines (QnA)
 
 **Syllabus:** Types of conductors, Resistance, Definition of inductance, Inductance due to internal Flux, Inductance, and Capacitance Calculation, Double Circuit transmission lines, Bundled conductor lines, Charging current, Reactive power of line Parameters, Image conductors, Effect of earth on the line capacitance, Interference between power and communication lines.
 
