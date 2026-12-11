@@ -1,4 +1,4 @@
-# EEE 3117 — Modulation (AM, FM and PM) (QnA)
+### EEE 3117 — Modulation (AM, FM and PM) (QnA)
 
 **Syllabus:** Modulation and its principle, Importance of modulation, Definition, Graphical representation, Generation, Modulated signal's expression, Frequency spectrum and bandwidth requirements of AM, FM and PM, Design and fabrication of AM, FM and PM transmitter circuits.
 
