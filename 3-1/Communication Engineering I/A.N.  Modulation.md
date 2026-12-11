@@ -5,7 +5,7 @@
 
 ![[Pasted image 20261212014040.png]]
 
-
+![[Pasted image 20261212022255-annotated.png]]
 
 
 ### 2. Communication System Basics (Pages 6–12)
