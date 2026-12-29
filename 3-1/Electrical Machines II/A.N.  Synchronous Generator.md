@@ -1,8 +1,8 @@
 ![[Pasted image 20261229233415-annotated.png]]![[Pasted image 20261230001104-annotated.png]]
 
 ![[Pasted image 20261230011721-annotated.png]]
-
-
+![[Pasted image 20261230023533-annotated.png]]
+![[Pasted image 20261230023025-annotated.png]]
 
 
 
@@ -215,3 +215,162 @@
     - **Magnitude:** $\sqrt{(1.5 B_M)^2 (\sin^2 \omega t + \cos^2 \omega t)} = \mathbf{1.5 B_M}$ (always constant).
         
     - **Motion:** Rotates counterclockwise at constant angular speed $\omega$[cite: 2].
+
+### 1. Electrical Frequency vs. Mechanical Rotation Speed
+
+- **2-Pole Machine (Baseline)**
+    
+    - **Core Idea:** One complete electrical cycle ($360^\circ$ electrical) rotates the two magnetic poles ($N$ and $S$) around the stator one full mechanical turn ($360^\circ$ mechanical).
+        
+    - **Equations:**
+        
+        - Frequency: $f_{se} = f_{sm}$ (Hz = rev/s)
+            
+        - Angular speed: $\omega_{se} = \omega_{sm}$ (rad/s)
+            
+    - **Winding order shown:** $a - c' - b - a' - c - b'$
+        
+- **4-Pole Machine**
+    
+    - **Core Idea:** With 4 poles, one pole only moves **halfway** around the stator ($180^\circ$ mechanical) during one electrical cycle ($360^\circ$ electrical).
+        
+    - **Equations:**
+        
+        - Angle: $\theta_{se} = 2\theta_{sm}$
+            
+        - Frequency: $f_{se} = 2f_{sm}$
+            
+        - Angular speed: $\omega_{se} = 2\omega_{sm}$
+            
+- **General** **$P$****-Pole Machine (Step-by-Step)**
+    
+    1. For every pair of poles ($\frac{P}{2}$ pairs), electrical quantities multiply by $\frac{P}{2}$: $$\theta_{se} = \frac{P}{2}\theta_{sm}, \qquad f_{se} = \frac{P}{2}f_{sm}, \qquad \omega_{se} = \frac{P}{2}\omega_{sm}$$
+        
+    2. Convert mechanical speed from revolutions per second ($f_{sm}$) to revolutions per minute ($n_{sm}$): $$f_{sm} = \frac{n_{sm}}{60}$$
+        
+    3. Substitute into the frequency formula: $$f_{se} = \frac{P}{2}\left(\frac{n_{sm}}{60}\right) = \mathbf{\frac{n_{sm} P}{120}}$$[cite: 3]
+        
+
+---
+
+### 2. Reversing the Direction of Magnetic Field Rotation
+
+- **Rule:** Swapping the current connections of **any two** of the three stator coils reverses the spinning direction of an AC motor.
+    
+- **Step-by-Step Proof (Swapping phases** **$bb'$** **and** **$cc'$****):**
+    
+    1. Write the new sum of the three magnetic fields (angles $120^\circ$ and $240^\circ$ keep their physical coil positions, but their time shifts swap): $$\mathbf{B}_{\text{net}}(t) = B_M \sin(\omega t)\angle 0^\circ + B_M \sin(\omega t - 240^\circ)\angle 120^\circ + B_M \sin(\omega t - 120^\circ)\angle 240^\circ$$
+        
+    2. Break each vector into $\hat{x}$ ($\cos$) and $\hat{y}$ ($\sin$) components:
+        
+        - $\mathbf{B}_{aa'}$: $B_M \sin(\omega t)\hat{x}$
+            
+        - $\mathbf{B}_{bb'}$: $-0.5 B_M \sin(\omega t - 240^\circ)\hat{x} + \frac{\sqrt{3}}{2} B_M \sin(\omega t - 240^\circ)\hat{y}$
+            
+        - $\mathbf{B}_{cc'}$: $-0.5 B_M \sin(\omega t - 120^\circ)\hat{x} - \frac{\sqrt{3}}{2} B_M \sin(\omega t - 120^\circ)\hat{y}$
+            
+    3. Expand the shifted sines using $\sin(A - B) = \sin A \cos B - \cos A \sin B$:
+        
+        - $\sin(\omega t - 240^\circ) = -\frac{1}{2}\sin(\omega t) + \frac{\sqrt{3}}{2}\cos(\omega t)$
+            
+        - $\sin(\omega t - 120^\circ) = -\frac{1}{2}\sin(\omega t) - \frac{\sqrt{3}}{2}\cos(\omega t)$
+            
+    4. Combine all $\hat{x}$ terms: $$B_x = B_M\sin\omega t + \frac{1}{4}B_M\sin\omega t - \frac{\sqrt{3}}{4}B_M\cos\omega t + \frac{1}{4}B_M\sin\omega t + \frac{\sqrt{3}}{4}B_M\cos\omega t$$ $$= \left(1 + \frac{1}{4} + \frac{1}{4}\right) B_M\sin\omega t = 1.5 B_M \sin\omega t$$
+        
+    5. Combine all $\hat{y}$ terms: $$B_y = -\frac{\sqrt{3}}{4}B_M\sin\omega t + \frac{3}{4}B_M\cos\omega t + \frac{\sqrt{3}}{4}B_M\sin\omega t + \frac{3}{4}B_M\cos\omega t$$ $$= \left(\frac{3}{4} + \frac{3}{4}\right) B_M\cos\omega t = +1.5 B_M \cos\omega t$$
+        
+    6. **Final Result:** $$\mathbf{\mathbf{B}_{\text{net}}(t) = (1.5 B_M \sin\omega t)\hat{x} + (1.5 B_M \cos\omega t)\hat{y}}$$
+        
+        - Compared to the original $-(1.5 B_M \cos\omega t)\hat{y}$, the $\hat{y}$ sign flipped from **$-1$** **to** **$+1$**, so the field keeps the same constant magnitude ($1.5 B_M$) but spins in the **opposite direction**.[cite: 3]
+            
+
+---
+
+### 3. MMF and Flux Distribution in an AC Machine
+
+- **Rotor Types:**
+    
+    - **Cylindrical (round) rotor:** Uniform air gap all around the rotor.
+        
+    - **Salient-pole rotor:** Projecting poles create a non-uniform air gap.
+        
+- **Ideal vs. Real Distribution:**
+    
+    - **Ideal:** Air-gap flux density ($B$) is a smooth sine wave around the angle $\theta$.
+        
+    - **Real:** Because stator windings sit inside a finite number of slots, the actual magnetomotive force (MMF) forms a **stepped waveform** that approximates a sine wave.
+        
+    - Spreading windings across more slots makes the stepped MMF closer to a pure sine wave.[cite: 3]
+        
+
+---
+
+### 4. Induced Voltage in a Single AC Machine Coil
+
+- **Setup & Key Trick:**
+    
+    - The rotor magnetic field points radially outward and varies sinusoidally with angle $\alpha$: $B = B_M \cos \alpha$.
+        
+    - The formula $e_{\text{ind}} = (\mathbf{v} \times \mathbf{B}) \cdot \mathbf{l}$ applies to a moving conductor in a stationary field.
+        
+    - Since the stator wire is stationary and the field spins, use **relative velocity** ($\mathbf{v}_{\text{rel}}$: velocity of the conductor _relative to_ the spinning magnetic field $\mathbf{B}$).
+    
+
+- **Real Life (What actually happens):**
+    
+    - **Stator loop (****$abcd$****):** **Fixed** (bolted to the outer frame; does not move)
+        
+    - **Rotor magnetic field (****$\mathbf{B}$****):** **Spinning** (rotates past the wire)
+    
+- **Math Trick (What we** _**pretend**_ **happens):**
+    
+    - **Rotor magnetic field (****$\mathbf{B}$****):** **Fixed** (standing still)
+        
+    - **Stator loop (****$abcd$****):** **Moving** past $\mathbf{B}$ in the opposite direction at speed $\mathbf{v}_{\text{rel}}$
+        
+- **Step-by-Step Segment Calculation:**
+    
+    - **Segment** **$ab$** (at angle $\alpha = \omega_m t - 180^\circ$):
+        
+        - $\mathbf{v}_{\text{rel}}$ and $\mathbf{B}$ are perpendicular, and $\mathbf{v}_{\text{rel}} \times \mathbf{B}$ points opposite to $\mathbf{l}$ (directed out of/along opposite sign): $$e_{ba} = -v B_M l \cos(\omega_m t - 180^\circ)$$
+            
+        - Apply $\cos(\theta - 180^\circ) = -\cos\theta$: $$e_{ba} = +v B_M l \cos(\omega_m t)$$
+            
+    - **Segment** **$bc$** (end connection):
+        
+        - $\mathbf{v}_{\text{rel}} \times \mathbf{B}$ is perpendicular to $\mathbf{l}$, so the dot product is zero: $$e_{cb} = 0$$
+            
+    - **Segment** **$cd$** (at angle $\alpha = \omega_m t$):
+        
+        - $\mathbf{v}_{\text{rel}} \times \mathbf{B}$ points in the same direction as $\mathbf{l}$: $$e_{dc} = +v B_M l \cos(\omega_m t)$$
+            
+    - **Segment** **$da$** (end connection):
+        
+        - $\mathbf{v}_{\text{rel}} \times \mathbf{B}$ is perpendicular to $\mathbf{l}$: $$e_{ad} = 0$$
+            
+- **Total Coil Voltage (Step-by-Step):**
+    
+    1. Sum all four segments: $$e_{\text{ind}} = e_{ba} + e_{cb} + e_{dc} + e_{ad} = v B_M l \cos(\omega_m t) + 0 + v B_M l \cos(\omega_m t) + 0$$ $$e_{\text{ind}} = 2 v B_M l \cos(\omega_m t)$$
+        
+    2. Substitute tangential velocity $v = r\omega_m$: $$e_{\text{ind}} = 2 r l B_M \omega_m \cos(\omega_m t)$$
+        
+    3. Replace the flux through the coil $\phi = 2 r l B_M$ (for a sinusoidal flux distribution over the coil area):
+        
+        - **1 turn:** $e_{\text{ind}} = \phi \omega \cos(\omega t)$
+            
+        - **$N_C$** **turns:** $\mathbf{e_{\text{ind}} = N_C \phi \omega \cos(\omega t)}$[cite: 3]
+            
+
+---
+
+### 5. Induced Voltage in a Three-Phase Set of Coils
+
+- **Setup:** Place three identical stator coils ($aa'$, $bb'$, $cc'$) **$120^\circ$** **apart** around the stator.
+    
+- **Result:** As the rotor magnetic field $\mathbf{B}_R$ spins at angular speed $\omega$, it induces three equal sine-wave voltages shifted by $120^\circ$ in phase:
+    
+    - $e_{aa'}(t) = N_C \phi \omega \sin(\omega t)\text{ V}$
+        
+    - $e_{bb'}(t) = N_C \phi \omega \sin(\omega t - 120^\circ)\text{ V}$
+        
+    - $e_{cc'}(t) = N_C \phi \omega \sin(\omega t - 240^\circ)\text{ V}$[cite: 3]
