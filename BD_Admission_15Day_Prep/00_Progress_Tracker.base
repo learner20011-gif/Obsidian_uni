@@ -1,0 +1,77 @@
+filters:
+  and:
+    - file.inFolder("BD_Admission_15Day_Prep")
+    - file.ext == "md"
+    - not:
+        - file.basename == "00_Start_Here_15Day_Roadmap"
+formulas:
+  tier_badge: if(tier == 1, "🔴 Tier 1", if(tier == 2, "🟡 Tier 2", "🟢 Tier 3"))
+  status_icon: if(status == "done", "✅ Done", if(status == "in-progress", "📖 Studying", "⏳ Todo"))
+properties:
+  note.study_day:
+    displayName: Day
+  note.subject:
+    displayName: Subject
+  note.question_count:
+    displayName: MCQs
+  note.est_minutes:
+    displayName: Est. Min
+  note.status:
+    displayName: Status
+  note.mastery_pct:
+    displayName: Mastery %
+  formula.tier_badge:
+    displayName: Priority
+  formula.status_icon:
+    displayName: Progress
+views:
+  - type: table
+    name: 15-Day Plan
+    order:
+      - study_day
+      - file.name
+      - subject
+      - formula.tier_badge
+      - question_count
+      - est_minutes
+      - formula.status_icon
+      - mastery_pct
+    sort:
+      - property: study_day
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    summaries:
+      question_count: Sum
+      est_minutes: Sum
+      mastery_pct: Average
+  - type: table
+    name: By Subject
+    groupBy:
+      property: subject
+      direction: ASC
+    order:
+      - file.name
+      - study_day
+      - formula.tier_badge
+      - question_count
+      - formula.status_icon
+      - mastery_pct
+    sort:
+      - property: study_day
+        direction: ASC
+  - type: kanban
+    name: Study Board
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - todo
+      - in-progress
+      - done
+    order:
+      - file.name
+      - subject
+      - study_day
+      - question_count
+      - formula.tier_badge

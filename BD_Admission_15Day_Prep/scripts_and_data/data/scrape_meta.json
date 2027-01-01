@@ -1,0 +1,17 @@
+{
+  "total_raw": 5071,
+  "unique_urls_fetched": 393,
+  "skipped_auth_or_block": 0,
+  "elapsed_s": 194.9,
+  "discovered_counts": {
+    "years": 300,
+    "exams": 48,
+    "topics": 142,
+    "extra_exams": 80
+  },
+  "wave_counts": {
+    "wave1": 317,
+    "wave2": 3920,
+    "wave3": 834
+  }
+}

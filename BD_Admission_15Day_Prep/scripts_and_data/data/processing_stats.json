@@ -1,0 +1,317 @@
+{
+  "raw_count": 6691,
+  "malformed_skipped": 95,
+  "answer_mismatch_flagged": 0,
+  "unique_count": 5128,
+  "by_university": {
+    "jahangirnagar-university": 1735,
+    "topic": 958,
+    "jagannath-university": 892,
+    "dhaka-university": 676,
+    "bup": 411,
+    "gucch-biswbidzalygst": 367,
+    "bangladesh-marine-academy": 155
+  },
+  "by_bucket_total": {
+    "bangla_1st_paper": 298,
+    "bangla_grammar": 1128,
+    "bangla_literature": 127,
+    "current_affairs_2024_2026": 28,
+    "delta_bmu_maritime_analytical": 375,
+    "delta_bup_fass": 130,
+    "delta_ju_humanities": 466,
+    "english_grammar": 682,
+    "english_literature": 212,
+    "english_vocab_prep": 440,
+    "gk_bd_const_geo": 786,
+    "gk_bd_history": 131,
+    "gk_international": 325
+  },
+  "by_bucket_ranked_saved": {
+    "bangla_1st_paper": 160,
+    "bangla_grammar": 160,
+    "bangla_literature": 92,
+    "current_affairs_2024_2026": 13,
+    "delta_bmu_maritime_analytical": 160,
+    "delta_bup_fass": 85,
+    "delta_ju_humanities": 160,
+    "english_grammar": 160,
+    "english_literature": 160,
+    "english_vocab_prep": 160,
+    "gk_bd_const_geo": 160,
+    "gk_bd_history": 86,
+    "gk_international": 160
+  },
+  "by_bucket_holdout": {
+    "bangla_1st_paper": 35,
+    "bangla_grammar": 50,
+    "bangla_literature": 35,
+    "current_affairs_2024_2026": 15,
+    "delta_bmu_maritime_analytical": 40,
+    "delta_bup_fass": 45,
+    "delta_ju_humanities": 35,
+    "english_grammar": 55,
+    "english_literature": 30,
+    "english_vocab_prep": 55,
+    "gk_bd_const_geo": 45,
+    "gk_bd_history": 45,
+    "gk_international": 45
+  },
+  "top_repeats": [
+    {
+      "bucket": "bangla_1st_paper",
+      "q": "লালসালু' উপন্যাসের শেষ সংলাপ কোনটি?",
+      "score": 20.0,
+      "satt_exam_count": 10,
+      "unis": [
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "bangla_1st_paper",
+      "q": "আঠারো বছর বয়স কবিতাটি কোন ছন্দে রচিত?",
+      "score": 19.5,
+      "satt_exam_count": 14,
+      "unis": [
+        "gucch-biswbidzalygst",
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "bangla_grammar",
+      "q": "কোন বানানটি শুদ্ধ?",
+      "score": 27.0,
+      "satt_exam_count": 24,
+      "unis": [
+        "jagannath-university",
+        "jahangirnagar-university",
+        "topic",
+        "bup",
+        "dhaka-university"
+      ]
+    },
+    {
+      "bucket": "bangla_grammar",
+      "q": "কোনটি শুদ্ধ বানান?",
+      "score": 25.0,
+      "satt_exam_count": 14,
+      "unis": [
+        "jahangirnagar-university",
+        "topic",
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "bangla_literature",
+      "q": "'পুতুলনাচের ইতিকথা' উপন্যাসটি কার লেখা?",
+      "score": 20.5,
+      "satt_exam_count": 20,
+      "unis": [
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "bangla_literature",
+      "q": "কাজী নজরুল ইসলামের জন্ম কত সালে?",
+      "score": 20.5,
+      "satt_exam_count": 9,
+      "unis": [
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "current_affairs_2024_2026",
+      "q": "বৈষম্যবিরোধী ছাত্র আন্দোলন চলাকালে আবু সাঈদ কবে শহিদ হন?",
+      "score": 21.5,
+      "satt_exam_count": 11,
+      "unis": [
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "current_affairs_2024_2026",
+      "q": "২০২৫ সালে নোবেল শান্তি পুরস্কার লাভ করেন-",
+      "score": 19.0,
+      "satt_exam_count": 24,
+      "unis": [
+        "topic"
+      ]
+    },
+    {
+      "bucket": "delta_bmu_maritime_analytical",
+      "q": "সুয়েজ খাল কোন দুই সাগরকে যুক্ত করেচ্ছে?",
+      "score": 20.0,
+      "satt_exam_count": 34,
+      "unis": [
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "delta_bmu_maritime_analytical",
+      "q": "মুক্তিযুদ্ধের সময়ে বাংলাদেশকে কয়টি সেক্টরে ভাগ করা হয়েছিল-",
+      "score": 17.0,
+      "satt_exam_count": 117,
+      "unis": [
+        "bangladesh-marine-academy"
+      ]
+    },
+    {
+      "bucket": "delta_bup_fass",
+      "q": "Which country will host Olympic-2028?",
+      "score": 19.0,
+      "satt_exam_count": 88,
+      "unis": [
+        "bup"
+      ]
+    },
+    {
+      "bucket": "delta_bup_fass",
+      "q": "World Environment Day is observed on-.",
+      "score": 19.0,
+      "satt_exam_count": 79,
+      "unis": [
+        "bup"
+      ]
+    },
+    {
+      "bucket": "delta_ju_humanities",
+      "q": "'টেরাকোটা' হল-",
+      "score": 22.5,
+      "satt_exam_count": 27,
+      "unis": [
+        "jahangirnagar-university",
+        "bup"
+      ]
+    },
+    {
+      "bucket": "delta_ju_humanities",
+      "q": "Which one is correct?",
+      "score": 22.5,
+      "satt_exam_count": 17,
+      "unis": [
+        "jahangirnagar-university",
+        "topic",
+        "bup"
+      ]
+    },
+    {
+      "bucket": "english_grammar",
+      "q": "What kind of noun is 'cattle'.",
+      "score": 22.5,
+      "satt_exam_count": 41,
+      "unis": [
+        "topic",
+        "bup"
+      ]
+    },
+    {
+      "bucket": "english_grammar",
+      "q": "Identify the imperative sentence-",
+      "score": 22.1,
+      "satt_exam_count": 11,
+      "unis": [
+        "jahangirnagar-university",
+        "topic"
+      ]
+    },
+    {
+      "bucket": "english_literature",
+      "q": "'If Winter comes, can Spring be far behind?'. Who wrote this?",
+      "score": 18.5,
+      "satt_exam_count": 12,
+      "unis": [
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "english_literature",
+      "q": "'War and Peace' was written by-",
+      "score": 17.0,
+      "satt_exam_count": 17,
+      "unis": [
+        "bup"
+      ]
+    },
+    {
+      "bucket": "english_vocab_prep",
+      "q": "Choose the correct sentence.",
+      "score": 27.0,
+      "satt_exam_count": 32,
+      "unis": [
+        "dhaka-university",
+        "jagannath-university",
+        "jahangirnagar-university",
+        "topic",
+        "bup",
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "english_vocab_prep",
+      "q": "Choose the correct spelling",
+      "score": 27.0,
+      "satt_exam_count": 18,
+      "unis": [
+        "jagannath-university",
+        "jahangirnagar-university",
+        "bup",
+        "dhaka-university",
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "gk_bd_const_geo",
+      "q": "বিশ্বের সর্বাধিক মুসলিম জনসংখ্যা অধ্যুষিত দেশ কোন্‌টি?",
+      "score": 22.0,
+      "satt_exam_count": 20,
+      "unis": [
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "gk_bd_const_geo",
+      "q": "মালয়েশিয়ার মুদ্রার নাম কি?",
+      "score": 22.0,
+      "satt_exam_count": 19,
+      "unis": [
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "gk_bd_history",
+      "q": "'September on Jessore Road' কবিতাটির রচয়িতা কে?",
+      "score": 21.5,
+      "satt_exam_count": 29,
+      "unis": [
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "gk_bd_history",
+      "q": "'সেপ্টেম্বর অন যশোর রোড' কবিতার রচয়িতা কে?",
+      "score": 21.5,
+      "satt_exam_count": 29,
+      "unis": [
+        "gucch-biswbidzalygst"
+      ]
+    },
+    {
+      "bucket": "gk_international",
+      "q": "এশিয়ান উন্নয়ন ব্যাংক এর সদর দপ্তর কোথায়?",
+      "score": 22.0,
+      "satt_exam_count": 55,
+      "unis": [
+        "jagannath-university"
+      ]
+    },
+    {
+      "bucket": "gk_international",
+      "q": "Bangladesh earned Test status for Cricket in",
+      "score": 22.0,
+      "satt_exam_count": 44,
+      "unis": [
+        "jahangirnagar-university"
+      ]
+    }
+  ]
+}

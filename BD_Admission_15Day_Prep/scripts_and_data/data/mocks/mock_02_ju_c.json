@@ -1,0 +1,1055 @@
+{
+  "mock_id": "mock_02_ju_c",
+  "output_md": "06_Mock_Tests/Mock_02_JU_C_Unit_80Q.md",
+  "title": "মক টেস্ট ০২ — JU C Unit (80 Qs · 80 Marks)",
+  "exam_target": "JU-C",
+  "study_day": 13,
+  "duration_min": 55,
+  "mark_per_q": 1.0,
+  "neg_mark": 0.2,
+  "total_marks": 80,
+  "expected_q_count": 80,
+  "strategy_tip": "JU C-তে অর্ধেক নম্বরই GK ও মানবিক বিষয় (ইতিহাস, দর্শন, সাংবাদিকতা, চারুকলা, প্রত্নতত্ত্ব) থেকে আসে। আগে GK দ্রুত শেষ করে বাংলা ও ইংরেজিতে সময় দাও।",
+  "questions": [
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'জাবালি' ছদ্মনামে লিখতেন-",
+      "options": [
+        "বিমল ঘোষ",
+        "বিমল মিত্র",
+        "শম্ভু মিত্র",
+        "এম. ওবয়দুল্লাহ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU F Unit-2026 (সাহিত্যিকদের উপাধি ও ছদ্মনাম)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'জীবন ও বৃক্ষ' গল্প অবলম্বনে 'চর্মচক্ষুকে ___ না করে ____ ও অনুভূতির চক্ষুকে বড়ো কর।'",
+      "options": [
+        "ছোট, মন",
+        "বড়, কল্পনা",
+        "প্রধান, মন",
+        "গ্রাহ্য, বিবেক"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU F Unit-2026 (জীবন ও বৃক্ষ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'কানু ছাড়া গীত নাই'। কোন যুগে সত্য ছিল?",
+      "options": [
+        "প্রাচীন যুগে",
+        "মধ্যযুগে",
+        "অন্ধকার যুগে",
+        "আধুনিক যুগে"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU F Unit-2026 (বাংলা সাহিত্যের মধ্যযুগ ( ১২০১-১৮০০ খ্রি))",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "পথের পাঁচালী উপন্যাসের চরিত্র কোনটি?",
+      "options": [
+        "ইন্দ্রনাথ",
+        "ইন্দিরা দেবী",
+        "ইন্দির ঠাকরুন",
+        "ইন্দ্রমোহন"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU C Unit-2015 · BRTA – Assistant Director (Engg.)-2024 (বিভূতিভূষণ বন্দ্যোপাধ্যায়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "নিচের কোনটি সাহিত্য সম্পর্কিত নয়?",
+      "options": [
+        "ছন্দ",
+        "মর্সিয়া",
+        "বটতলার",
+        "চৌতিশা"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2024 (বাংলা সাহিত্যের মধ্যযুগ ( ১২০১-১৮০০ খ্রি))",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'কলিমদ্দি দফাদার' গল্পে খান সেনারা কোথায় আশ্রয় নিয়েছিলো?",
+      "options": [
+        "হাইস্কুলে",
+        "মিলের রেস্ট হাউসে",
+        "বোর্ড অফিসে",
+        "a ও b উভয়ই"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU F Unit-2026 (কলিমদ্দি দফাদার)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "বিভূতিভূষণ বন্দ্যোপাধ্যায়ের জন্ম-",
+      "options": [
+        "ঘাটশিলায়",
+        "ব্যারাকপুরে",
+        "বারাসাতে",
+        "মুরারিপুরে"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2017 (বিভূতিভূষণ বন্দ্যোপাধ্যায়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'আর কতদিন' উপন্যাসটির রচয়িতা-",
+      "options": [
+        "শহীদুল্লাহ কায়সার",
+        "জহির রায়হান",
+        "জাহানারা ইমাম",
+        "গোলাম মোস্তফা"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2023 (জহির রায়হান)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'আমাদের কারও অদৃষ্ট মেঘমুক্ত থাকবে না শেঠজি'-'সিরাজউদ্দৌলা' নাটকে উক্তিটি কার?",
+      "options": [
+        "রাজবল্লভ",
+        "মিরজাফর",
+        "উমিচাঁদ",
+        "সিরাজ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2022 (সিরাজউদ্দৌলা)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "নিচের কোনটি মুক্তিযুদ্ধভিত্তিক রচনা নয়?",
+      "options": [
+        "বেলা শেষের গান",
+        "যাত্রা",
+        "জাহান্নাম হইতে বিদায়",
+        "দুই সৈনিক"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU B Unit-2023 (মুক্তিযুদ্ধভিত্তিক বাংলা সাহিত্য)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "নিচের কোনটি আত্মজৈবনিক উপন্যাস?",
+      "options": [
+        "আনোয়ারা",
+        "সমাগম",
+        "গোরা",
+        "অপরাজিত"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU D Unit-2025 (বাংলা উপন্যাস)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "চৌচালা চিনের ঘরের টুয়া সুস্পষ্ট কলিমদ্দি দফাদার গল্পে ব্যবহৃত টুয়া হচ্ছে-",
+      "options": [
+        "কাছারি",
+        "আস্তানা",
+        "শীর্ষভাগ",
+        "আঙিনা"
+      ],
+      "correct_idx": 2,
+      "short_note": "DU B Unit-2015 (কলিমদ্দি দফাদার)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "‘আঠারো বছর বয়স’ কবিতার মূলসুর?",
+      "options": [
+        "নৈতিকতা",
+        "বিবেকবোধ",
+        "অদম্য তারুণ্যশক্তি",
+        "ভীরুতা"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU-2020 (আঠারো বছর বয়স)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "নিচের কোনটি পতঙ্গের নাম?",
+      "options": [
+        "মধুকূপী",
+        "জারুল",
+        "সুদর্শন",
+        "বারুণী"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU-2016 (এই পৃথিবীতে এক স্থান আছে)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'মম বাঁশরীর তানে পাশরি'- এখানে 'পাশরি' বলতে বোঝায়-",
+      "options": [
+        "বিভ্রান্ত হওয়া",
+        "বিস্মৃত হওয়া",
+        "জেগে ওঠা",
+        "জাগানো"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU A Unit-2025 (তাহারেই পড়ে মনে)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কোন শব্দটির পুরুষবাচক রূপ নেই?",
+      "options": [
+        "সতী",
+        "ঠাকুরন",
+        "ঝি",
+        "ষোড়শী"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU A Unit (স্ত্রীলিঙ্গ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "নিচের শব্দগুলোর মধ্যে কোনটি রুঢ়ি শব্দ?",
+      "options": [
+        "হরিণ",
+        "জলদ",
+        "উজান",
+        "মাননীয়"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU-2018 · 15th NTRCA -2019 (রূঢ়ি শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "ণ-ত্ব বিধান অনুযায়ী কোনটি অশুদ্ধ?",
+      "options": [
+        "দুর্ণীতি",
+        "দারুণ",
+        "মূল্যায়ন",
+        "বর্ণ"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU-2020 (ণ-ত্ব বিধান এবং ষ-ত্ব বিধান)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "বহুব্রীহি সমাসের দৃষ্টান্ত-",
+      "options": [
+        "জীবন্মত",
+        "আমরণ",
+        "জলে-স্থলে",
+        "চৌরাস্তা"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU A Unit-2025 (বহুব্রীহি সমাস)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "‘পরোপকারই পরম ধর্ম’ কোন রচনার অন্তর্গত?",
+      "options": [
+        "বিড়াল",
+        "আমার পথ",
+        "জীবন ও বৃক্ষ",
+        "আহ্বান"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU D Unit-2021 (বিড়াল)",
+      "is_en": false
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "The word 'although' can be used to join a dependent clause to a-",
+      "options": [
+        "dependent clause",
+        "main clause",
+        "conjunction",
+        "all of the above"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2023 (Subordinating Conjunctions)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Are adolescents subject to equal treatment?",
+      "options": [
+        "Yes",
+        "No",
+        "Not given",
+        "Not clear"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2022 (The Storm and Stress of Adolescence)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Change the narration: Kiran asked me, \"Did you see the cricket match on television last night?",
+      "options": [
+        "Kiran asked me whether I saw the cricket match on television the earlier night",
+        "Kiran asked me whether I had seen the cricket match on television the earlier night.",
+        "Kiran asked me did I see the cricket match on television the last night.",
+        "Kiran asked me whether I had seen the cricket match on television the last night"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2022 (Narrations: Direct and Indirect)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Change the voice: Who writes a letter to you every month?",
+      "options": [
+        "By whom a letter has been written to you every month?",
+        "Who had been writing a letter to you every month?",
+        "By whom you used to get written letter every month?",
+        "By whom is a letter written to you every month?"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU B Unit-2023 (Passive voice)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "In the sentence, The security guru mailed to all and sundry in Parliament House\", the underlined part means-",
+      "options": [
+        "Everybody without distinction",
+        "Only the rich people",
+        "Together",
+        "Only selected persons"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2015 · Janata Officer-2024 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "What is the meaning of the expression \"look down upon\"?",
+      "options": [
+        "to love",
+        "to hate",
+        "consider",
+        "to be kind"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU A Unit-2016 · RAKUB Officer-2015 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Antonym of 'Similar' is_",
+      "options": [
+        "Like",
+        "Uniform",
+        "Akin",
+        "Different"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU · BPDB Office Assistant-2012 (Antonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "The Earth resolves round the Sun. Here 'round' is a/an-",
+      "options": [
+        "verb",
+        "adverb",
+        "preposition",
+        "adjective"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU A Unit-2025 · ATEO-2025 (Simple Preposition)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "'Par excellence is an example for-",
+      "options": [
+        "achievable standard",
+        "average quality",
+        "superior quality",
+        "common quality"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2024 (Meanings of Word)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Select the best use of the word 'Provocation'.",
+      "options": [
+        "The political subject of the painting was seen as a provocation.",
+        "This is his third provocation on oil prices since April.",
+        "Provocation prevented him from indulging in disputes.",
+        "Both (A) and (B)"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU B Unit-2022 (same word uses as different part of speech)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Convert into indirect speech: I said to him, 'Why are you working so hard?\"",
+      "options": [
+        "I asked him why he was working so hard",
+        "I asked him why he had been working so hard",
+        "I asked him why had he been working so hard",
+        "I asked him why was he working so hard"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU H Unit-2020 (Narrations: Direct and Indirect)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Select the strongest match for the word \"emancipation\"",
+      "options": [
+        "equality",
+        "non-discrimination",
+        "deliverance",
+        "manipulation"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2024 (Synonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Which pair is synonymous?",
+      "options": [
+        "Impelled-forced",
+        "Intimate-privity",
+        "Isolation-disassociation",
+        "All of the above"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU B Unit-2024 (Synonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "A person who presides over a Tribunal is known as -",
+      "options": [
+        "Advocate",
+        "Prosecutor",
+        "Judge",
+        "Administrator"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2024 (Substitutions)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Roma ____ ill since last week.",
+      "options": [
+        "had been",
+        "is",
+        "has been",
+        "was"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU H Unit-2020 (Present Indefinite Tense)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "______ is the only heiress of her huge paternal property.",
+      "options": [
+        "The groom",
+        "The Monk",
+        "Mr. Jamal",
+        "The bride"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU B Unit-2024 (Feminine Gender)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "All the members (A) of the committee are (B) kindly requested to appear (C) in the next meeting (D)",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU F Unit-2018 (Pin Point Error)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "Choose the correct option. Rakib ______ ill since Christmas.",
+      "options": [
+        "has being",
+        "had",
+        "has been",
+        "have been"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU D Unit-2014 (Uses of Since and For)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "It is customary to take a small gift _____ the host ____ invited to a home.",
+      "options": [
+        "for; if",
+        "to; when",
+        "to; while",
+        "for; as"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU B Unit-2024 (Appropriate Preposition)",
+      "is_en": true
+    },
+    {
+      "section": "English (20 Marks)",
+      "question": "\"আমাকে তার সাথে দেখা করতে হয়\" which is the correct translation?",
+      "options": [
+        "I want to see him",
+        "I am to see him",
+        "I waned to see him",
+        "I shall see him"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU D Unit-2009 (Translation)",
+      "is_en": true
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "Who does select the President?",
+      "options": [
+        "Speaker",
+        "Prime Minister",
+        "Chief Justice",
+        "Members of Parliament"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU F Unit-2011 (সংবিধান অনুযায়ী বাংলাদেশের রাষ্ট্রপতি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "৮০, ১০, ৭০, ১৫, ৫৫, ২০, _____পরবর্তী সংখ্যা কত?",
+      "options": [
+        "৩৫",
+        "৪৫",
+        "৩০",
+        "৫০"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU B Unit-2024",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "পদ্মা নদীর উৎপত্তিস্থল কোথায়?",
+      "options": [
+        "কৈলাশ শৃঙ্গ",
+        "মানস সরোবর",
+        "হিমবাহের প্রান্তসীমা",
+        "গঙ্গোত্রী হিমবাহ"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "The present corporate name of Facebook is -",
+      "options": [
+        "Facebook",
+        "Beta",
+        "Meta",
+        "Alpha"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2021 (আলোচিত বর্তমান প্রযুক্তি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "১, ৯, ২৫, ৪৯, ৮১ ধারাটির পরবর্তী সংখ্যা কত?",
+      "options": [
+        "১২১",
+        "১২০",
+        "১১৭",
+        "১৪৩"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2017 · RHD SAE-2010 (ক্রম ও ধারা (Sequence & Series))",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "বাংলাদেশের বন গবেষণা কেন্দ্র কোথায় অবস্থিত?",
+      "options": [
+        "সিলেট",
+        "খুলনা",
+        "চট্টগ্রাম",
+        "ঢাকা"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU A Unit-2016 · DOE Office Assistant-2026 (বাংলাদেশের বনজ সম্পদ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "ঢাকা বিশ্ববিদ্যালয়ের চারুকলা অনুষদ এর স্থপতি কে?",
+      "options": [
+        "মাজহারুল ইসলাম",
+        "সামসুল ওয়ারেস",
+        "মোস্তাফা কামাল",
+        "খায়রুল ইসলাম"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "জাতিসংঘ সাধারণ পরিষদের নিয়মিত বার্ষিক অধিবেশন শুরু হয়-",
+      "options": [
+        "সেপ্টেম্বর মাসের প্রথম সােমবার",
+        "সেপ্টেম্বর মাসের তৃতীয় মঙ্গলবার",
+        "সেপ্টেম্বর মাসের দ্বিতীয় বুধবার",
+        "সেপ্টেম্বর মাসের দ্বিতীয় সােমবার"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU · 10th BCS Preli-1990 (সাধারণ পরিষদ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "কানাডার মহাকাশ সংস্থার নাম কী?",
+      "options": [
+        "সিসা (CSA)",
+        "নাসা (NASA)",
+        "ইসা (ESA)",
+        "রসকসমস (Roscosmos)"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "x 2 p + y 2 25 = 1 উপবৃত্তটি (6, 4) বিন্দু দিয়ে যায়। উপবৃত্তের উৎকেন্দ্রিকতা কত?",
+      "options": [
+        "3 2",
+        "100",
+        "3 4",
+        "5 3"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU A Unit-2016 (উপবৃত্ত)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "Which word is spelt incorrectly?",
+      "options": [
+        "prestige",
+        "privilge",
+        "pastime",
+        "posture"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2017 (Spellings)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "Post Impressionism এর জনক বলা হয় কোন শিল্পীকে?",
+      "options": [
+        "Vincent van Gogh",
+        "Paul Cezanne",
+        "Georges Seurart",
+        "Paul Gauguin"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "টি-টুয়েন্টি বিশ্বকাপ ২০২৬-এ কোন দেশের খেলোয়াড় 'ম্যান অব দি সিরিজ' হন?",
+      "options": [
+        "শ্রীলংকা",
+        "ভারত",
+        "অস্ট্রেলিয়া",
+        "পাকিস্তান"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Specialized-2013 · Karmasangsthan Senior Officer-2009 (আইসিসি ওয়ার্ল্ড টি ২০)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "বাংলাদেশের প্রথম ও একমাত্র স্পোর্টস চ্যানেলের নাম কি?",
+      "options": [
+        "ইউ টি স্পোর্টস",
+        "টি স্পোর্টস",
+        "টিবিএন স্পোর্টস",
+        "জি স্পোর্টস"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "Element of Design-এর উদাহরণ-",
+      "options": [
+        "Line",
+        "Color",
+        "Shape",
+        "সবগুলি"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "নিচের কোন জেলায় রেললাইন নেই?",
+      "options": [
+        "কক্সবাজার",
+        "মেহেরপুর",
+        "চুয়াডাঙ্গা",
+        "রাজবাড়ি"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2024 (রেল পথ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "ভাষা আন্দোলনের সময় 'পূর্ব বাংলা ভাষা কমিটি' - এর সভাপতি কে ছিলেন?",
+      "options": [
+        "ড. মুহম্মদ শহীদুল্লাহ",
+        "আব্দুল মতিন",
+        "আকরাম খাঁ",
+        "মহিউদ্দিন আহমেদ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Specialized-2013 · 8th NTRCA Principal (Fazil Madrasah)-2026 (রাষ্ট্রভাষা সংগ্রাম পরিষদ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "বাংলাদেশের সঙ্গে আন্তর্জাতিক সীমানা রয়েছে কয়টি দেশের?",
+      "options": [
+        "১টি",
+        "২টি",
+        "৩টি",
+        "৪টি"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "ক্ষুদ্রত্তম ভগ্নাংশ কোনটি?",
+      "options": [
+        "২/৯",
+        "৫/৮",
+        "১/২",
+        "৭/১৭"
+      ],
+      "correct_idx": 0,
+      "short_note": "Karmasangsthan Data Entry Operator-2011 · SJIBL Officer-2007 (ভগ্নাংশ (Fraction))",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "বাংলাদেশের সংবিধানের কত নম্বর অনুচ্ছেদে রাষ্ট্রপতির সাধারণ ক্ষমা সংক্রান্ত বিধান রয়েছে?",
+      "options": [
+        "২৭",
+        "৪৯",
+        "৫২",
+        "৫৪"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU · 47th BCS Preli (Chandramallika, English)-2025 (সংবিধানের অনুচ্ছেদসমূহ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "কার কর্তৃত্বের উপর আদালতের কোন এখতিয়ার নেই?",
+      "options": [
+        "প্রধানমন্ত্রী",
+        "প্রধান বিচারপতি",
+        "রাষ্ট্রপতি",
+        "সেনাপ্রধান"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU-2012 · Pre-Primary Teacher-2013 (সংবিধান অনুযায়ী বাংলাদেশের রাষ্ট্রপতি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "রাশিয়া-ইউক্রেন যুদ্ধে কৌশলগতভাবে গুরুত্বপূর্ণ 'ব্রেক আইল্যান্ড' কোথায় অবস্থিত?",
+      "options": [
+        "জিব্রাল্টার প্রণালীর কাছে",
+        "প্রশান্ত মহাসাগরের কাছে",
+        "কৃষ্ণ সাগরে",
+        "ভূমধ্যসাগরে"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "ফ্যাশন ডিজাইনের সূত্রপাত হয় কোন দেশে?",
+      "options": [
+        "জাপান",
+        "স্পেন",
+        "ইতালী",
+        "ফ্রান্স"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "মেঘনা নদী বাংলাদেশের কোন জেলা দিয়ে প্রবেশ করেছে?",
+      "options": [
+        "কুড়িগ্রাম",
+        "সিলেট",
+        "রাঙামাটি",
+        "চট্টগ্রাম"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "The Starry Night চিত্রটি কোন শিল্পীর আঁকা?",
+      "options": [
+        "Eduard Manet",
+        "Paul Gauguin",
+        "Vincent Van Gogh",
+        "Gerges Braque"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "When did Bangladesh achieve membership of ILO?",
+      "options": [
+        "22 June, 1972",
+        "24, June, 1972",
+        "26 June, 1972",
+        "28 June, 1972"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU F Unit-2011 · Biman – Assistant Manager-2021 (আন্তর্জাতিক শ্রম সংস্থা (আইএলও)-International Labour Organisation (ILO))",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "পদ্মা সেতুর মাধ্যমে দেশের দক্ষিণ-পশ্চিমাঞ্চলের কয়টি জেলার সাথে ঢাকার সংযোগ স্থাপিত হলো?",
+      "options": [
+        "২৩ টি",
+        "২২ টি",
+        "২১ টি",
+        "২৫ টি"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "'অনেক সময় খুব বেশি বিনয় দেখাতে গিয়ে নিজের... অস্বীকার করে ফেলা হয়।' শূণ্যস্থানের যথার্থ শব্দ কোনটি?",
+      "options": [
+        "ব্যক্তিত্বকে",
+        "মনুষ্যত্বকে",
+        "তারুণ্যকে",
+        "সত্যকে"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2022 (প্রয়োগ-অপপ্রয়োগ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "অপরাজেয় বাংলা ভাস্কর্য এর ভাস্কর কে?",
+      "options": [
+        "শামীম শিকদার",
+        "সৈয়দ আব্দুল্লাহ খালিদ",
+        "হামিদুজ্জামান খান",
+        "নভেরা আহমেদ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "পিরামিড কী?",
+      "options": [
+        "দেবতাদের মন্দির",
+        "মিশরীয় ভাস্কর্য",
+        "রাজপ্রাসাদ",
+        "সমাধিসৌধ"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "আয়তনের দিক থেকে বাংলাদেশের বৃহত্তম সিটি কর্পোরেশন কোনটি?",
+      "options": [
+        "গাজীপুর",
+        "রাজশাহী",
+        "খুলনা",
+        "চট্টগ্রাম"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU B Unit-2024 (গাজীপুর জেলা)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "বিবৃতি : সমস্ত আম সোনালি রঙের। কোনো সোনালি রঙের জিনিস সস্তা নয়। সিদ্ধান্ত : ১। সব আমই সস্তা। ২। সোনালি রঙের আম সস্তা নয়। উপরের বিবৃতি ও সিদ্ধান্তের পরিপ্রেক্ষিতে নিচের কোনটি সঠিক?",
+      "options": [
+        "শুধুমাত্র সিদ্ধান্ত ১ যৌক্তিক",
+        "শুধুমাত্র সিদ্ধান্ত ২ যৌক্তিক",
+        "১ অথবা ২ কোনোটি যৌক্তিক নয়",
+        "১ এবং ২ উভয়ই যৌক্তিক"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2024",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "“অপরাজেয় বাংলা” কবে উদ্বোধন করা হয়?",
+      "options": [
+        "\"১৬ ডিসেম্বর, ১৯৭৯ \"",
+        "\"১৬ ডিসেম্বর, ১৯৮০ \"",
+        "২৬ মার্চ, ১৯৭৩",
+        "\"২৬ মার্চ , ১৯৭৯"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU A Unit-2010 · 28th BCS Preli-2008 (অপরাজেয় বাংলা)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "রুশ মহাকাশ সংস্থা কোনটি?",
+      "options": [
+        "জ্যাক্সা",
+        "টিয়াংগং",
+        "নাসা",
+        "রসকসমস"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "টেস্টে এক ওভারে সর্বোচ্চ রানের রেকর্ড আছে কার?",
+      "options": [
+        "স্টুয়ার্ট ব্রড",
+        "জাসপ্রীত বুমরাহ",
+        "রবিন পিটারসেন",
+        "জর্জ বেইলি"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "নবীন শিল্পী চারুকলা প্রদর্শনীতে অংশগ্রহণকারী শিল্পীর সর্বোচ্চ বয়স কত বছর?",
+      "options": [
+        "৩৫",
+        "৩০",
+        "৪০",
+        "২৫"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "বাংলাদেশের সংবিধান গ্রন্থের প্রধান শিল্পী কে?",
+      "options": [
+        "জয়নুল আবেদিন",
+        "কামরুল হাসান",
+        "হাসেম খান",
+        "কাইয়ুম চৌধুরী"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "গ্রাফের সাহায্যে মসলিনের উপর যেসব নকশা তোলা হয় তার নাম-",
+      "options": [
+        "জামদানী",
+        "বালুচরী",
+        "অর্গান্ডি",
+        "সিল্ক"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "কিউনিফর্ম কী?",
+      "options": [
+        "মেসোপটেমীয় ভাস্কর্য",
+        "সুমেরীয়দের বিশেষ ধারার লিখন পদ্ধতি",
+        "ব্যাবিলনীয় স্থাপত্যের উজ্জ্বল নিদর্শন",
+        "ফর্ম আকৃতির মূর্তি বিশেষ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU C Unit-2022",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান ও মানবিক বিষয় (40 Marks)",
+      "question": "রাশিয়ার সাথে বাণিজ্য সম্পর্ক চালু রেখেছে কোন দেশ?",
+      "options": [
+        "যুক্তরাজ্য",
+        "জার্মানি",
+        "জাপান",
+        "চীন"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU B Unit-2023 (রুশ-ইউক্রেন যুদ্ধ)",
+      "is_en": false
+    }
+  ]
+}

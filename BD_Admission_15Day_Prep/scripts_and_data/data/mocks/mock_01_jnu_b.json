@@ -1,0 +1,1263 @@
+{
+  "mock_id": "mock_01_jnu_b",
+  "output_md": "06_Mock_Tests/Mock_01_JnU_B_Unit_96Q.md",
+  "title": "মক টেস্ট ০১ — JnU B Unit (96 Qs · 72 Marks)",
+  "exam_target": "JnU-B",
+  "study_day": 12,
+  "duration_min": 60,
+  "mark_per_q": 0.75,
+  "neg_mark": 0.25,
+  "total_marks": 72,
+  "expected_q_count": 96,
+  "strategy_tip": "প্রতিটি প্রশ্নে গড়ে ৩৭.৫ সেকেন্ড! Round 1-এ নিশ্চিত প্রশ্নগুলো দ্রুত দাগাও। ৫০/৫০ সন্দেহ থাকলে ঝুঁকি নিতে পারো, কিন্তু সম্পূর্ণ অজানা প্রশ্ন অবশ্যই স্কিপ করো।",
+  "questions": [
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "\"কথায় চিড়ে ভিজে না\"- এ বাক্যে কথায় কোন কারকে কোন বিভক্তি?",
+      "options": [
+        "কর্মে ৭মী",
+        "করণে ৭মী",
+        "কর্তায় ৭মী",
+        "অপাদানে ৭মী"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2025 (করণ কারক)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'বাবু এলাকার সবচেয়ে ভাল ইংরেজি কইয়া-বলিয়ে।'- সৌদামিনী মালো গল্পে ব্যক্তিটি কে?",
+      "options": [
+        "মনোরঞ্জন মালো",
+        "জগদীস মালো",
+        "ব্রাদার জন",
+        "হরিদাস"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2008 (সৌদামিনী মালো)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "পাঞ্জেরির ভুল করার কারণ-",
+      "options": [
+        "দিক ভ্রান্তি",
+        "কুয়াশা",
+        "অন্ধকার রাত",
+        "অবহেলা"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2008 (বাংলা সাহিত্যিক ও সাহিত্যকর্ম)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "' বিড়াল প্রবন্ধে 'নিমীলিত লোচনে' শব্দটির অর্থ কী?",
+      "options": [
+        "নীরব অশ্রুতে",
+        "খোলা চোখে",
+        "চোখ বন্ধ করে",
+        "অট্টহাসিতে"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2017 (বিড়াল)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "লোকপরম্পরায় শোনা কথাকে কী বলে?",
+      "options": [
+        "প্রবাদ",
+        "জনশ্রুতি",
+        "ধাঁধা",
+        "লোকনিরুক্তি"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (লোকসাহিত্য)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "সুশীল সমাজের কাজ-",
+      "options": [
+        "বিতর্ক সৃষ্টি করা",
+        "সরকারকে দিকনির্দেশনা দেওয়া",
+        "সুবিধা ভোগ",
+        "সরকারের বিরোধিতা করা"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2009 (সাহিত্যে খেলা)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'সে সম্পদও অকিঞ্চিৎকর নয়' 'বিলাসী' গল্পে স্বীকৃত এ সম্পদ কী?",
+      "options": [
+        "প্রকাণ্ড আমবাগান",
+        "হৃদয় জয়ের আনন্দ",
+        "বিষহরির আজ্ঞা",
+        "বিলাসীর সেবা-যত্ন"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (বিলাসী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'তিনি হাঁটিতে হাঁটিতে ভাবিতে ছিলেন, শুধুমাত্র মনিষী বাক্যই তো জীবন্মৃত যুবসমাজের কল্যাণ বহিয়া আনিতে যথেষ্ট নহে'। চলিত রীতিতে লেখা বাক্যটিতে মোট ভুলের সংখ্যা-",
+      "options": [
+        "পাঁচ",
+        "ছয়",
+        "সাত",
+        "আট"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU D Unit -2015 · BKB Senior Officer-2012 (সাধু ও চলিত ভাষার পার্থক্য)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "মার্টিনো কোন দেশের লেখক?",
+      "options": [
+        "নেদারল্যান্ড",
+        "পর্তুগাল",
+        "ইংল্যান্ড",
+        "জার্মানি"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2015 · JU-2015 (জাদুঘরে কেন যাব)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "মহাকাল, জীবন ও শিল্প কোন রচনার সাথে সম্পর্কিত?",
+      "options": [
+        "প্রতিদান",
+        "ফেব্রুয়ারি ১৯৬৯",
+        "তাহারেই পড়ে মনে",
+        "সোনার তরী"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2026 (সোনার তরী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "কোন উপসর্গটি 'গমন' অর্থে ব্যবহৃত হয়েছে?",
+      "options": [
+        "অতিকায়",
+        "অভিষেক",
+        "প্রতিনিধি",
+        "অভিসার"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2026 (তৎসম (সংস্কৃত) উপসর্গ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "যার বংশ পরিচয় এবং স্বাভাব কেউই জানে না এমন ব্যক্তিকে বলা হয়?",
+      "options": [
+        "বেওয়ারিশ",
+        "কুলকলঙ্ক",
+        "অঙ্গাাতকুলশীল",
+        "কুলহীন"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2013 · Primary Teacher (Phase 1)-2022 (বাক্য সংক্ষেপণ/সংকোচন/এক কথায় প্রকাশ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "কোনটি ক্রিয়াবাচক বিশেষ্যের উদাহরণ?",
+      "options": [
+        "কলম",
+        "সত্য",
+        "দর্শন",
+        "দুঃখ"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (ভাববাচক (ক্রিয়াবাচক) বিশেষ্য)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'বাত্ময়'-এর সন্ধিবিচ্ছেদ কোনটি?",
+      "options": [
+        "বাং+ময়",
+        "বাক্+ময়",
+        "বাঙ্ + ময়",
+        "বাগ্ +ময়"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (তৎসম ব্যঞ্জনসন্ধি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "বিমুগ্ধ শব্দটি ব্যাকারনের কোন নিয়ম মেনে গঠিত হয়েছে?",
+      "options": [
+        "প্রত্যায় যোগে",
+        "সমাস যোগে",
+        "উপসর্গ যোগে",
+        "সন্ধি যোগে"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2016 · DG Food – UDA-2021 (উপসর্গ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "বিপদে মাসি-পিসি 'বুকে নতুন জোর পায়', কারণ-",
+      "options": [
+        "তাদের হাতে ছিলো দা-বঁটি",
+        "রাত শেষ হয়ে ভোর হচ্ছিল তখন",
+        "থানার দারোগা হাজির হয়েছিল",
+        "পাড়ার অনেক লোক ছুটে এসেছিল"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2026 (মাসি-পিসি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'আহ্বানে' ছোট গল্পের ' তিত্তিরাজ' কী?",
+      "options": [
+        "খাদ্যদ্রব্য",
+        "আন্ঞলিক রাজা",
+        "বকজাতীয় পাখি",
+        "একধরনের গাছ"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2017 (আহ্বান)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "’খোদা হাত দিয়াছেন বেহেশত ও বেহেশতি চিজ অর্জন করিবার জন্য,’কার কথা?",
+      "options": [
+        "কাজী নজরুল ইসলাম",
+        "রোকেয়া সাখাওয়াত হোসেন",
+        "মুহম্মদ আব্দুল হাইয়ের",
+        "শওকত ওসমানের"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU D Unit -2006 (কাজী নজরুল ইসলাম)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "চিঁড়ে চেপটা প্রবাদটির অর্থ-",
+      "options": [
+        "চেপটা চিঁড়া",
+        "নাজেহাল",
+        "বিপদগ্রস্ত",
+        "ব্যর্থ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2010 · DTE – Store Keeper-2021 (প্রবাদ-প্রবচন)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "ঈশ্বরচন্দ্র বিদ্যাসাগর রচিত শিশুশিক্ষার বই ‘বোধোদয়’ এর উল্লেখ রচনায় পাওয়া যায়-",
+      "options": [
+        "হৈমন্তি",
+        "বিলাসী",
+        "অর্ধাঙ্গী",
+        "শকুন্তলা"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU D Unit -2006 (অর্ধাঙ্গী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "বিচিত্র শ্রেণি-পেশার মানুষের স্বতঃস্ফূর্ত সংগ্রামী চেতনার প্রকাশ ঘটেছে কোন কবিতায়?",
+      "options": [
+        "আঠারো বছর বয়স",
+        "ফেব্রুয়ারি ১৯৬৯",
+        "প্রতিদান",
+        "বিদ্রোহী"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (ফেব্রুয়ারি ১৯৬৯)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "Diplomatic-এর বাংলা পরিভাষা কোনটি?",
+      "options": [
+        "কূটনীতি",
+        "কূটনীতিক",
+        "কূটনৈতিক",
+        "কূটকৌশল"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (পরিভাষা)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'মহীলতা-'র সমার্থক শব্দ-",
+      "options": [
+        "স্বর্নলতা",
+        "শাক",
+        "কেঁচো",
+        "সাপ"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2014 (প্রতিশব্দ/সমার্থক শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "রাজা দুষ্মন্ত তপোবনে প্রবেশ করতর চাইলেন কেন?",
+      "options": [
+        "রমনীর প্রকৃতিক দৃশ্য দেখার জন্য",
+        "আত্নাকে পবিত্র করার জন্য",
+        "হরিণটিকে ধরার জন্য",
+        "শুকান্তলার সঙ্গে সাক্ষাতের জন্য"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2008 (বাংলা সাহিত্যিক ও সাহিত্যকর্ম)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "কোনটি মধ্যপদলোপী কর্মধারয় সমাসের উদাহরণ?",
+      "options": [
+        "গ্রামান্তর",
+        "কানাকানি",
+        "দম্পতি",
+        "প্রাণভয়"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2026 (মধ্যপদলোপী কর্মধারয় সমাস)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'ঐক্যের মূল শক্তি হলো সম্প্রীতি' তোমার পঠিত কোন রচনার মর্মবাণী এটি?",
+      "options": [
+        "মানবকল্যাণ",
+        "আমার পথ",
+        "সাম্যবাদী",
+        "রেইনকোট"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (আমার পথ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "' ফুরফুরে হাওয়ায় তার কন্ঠ কাহিনীময় হয়ে উঠতো'।' একটি তুলসি গাছের কাহিনী' গল্পে কার প্রসঙ্গে এ কথা বলা হয়েছে?",
+      "options": [
+        "কাদের",
+        "মতিন",
+        "মোদাব্বের",
+        "সালেহ"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU-2015 (একটি তুলসী গাছের কাহিনি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "স্বার্থসিদ্ধির জন্যে রহমতুল্লা কোন জিনিসটি ব্যবহার করে?",
+      "options": [
+        "অর্থ",
+        "লোকবল",
+        "ধর্ম",
+        "ক্ষমতা"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (লালসালু)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "নিচের কোনটি কৃৎ প্রত্যয়ের উদাহরণ নয়?",
+      "options": [
+        "ত্যাজ্য",
+        "নিমাই",
+        "ভাসমান",
+        "গণ্য"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (কৃৎ প্রত্যয়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "'গান গেয়ে তরী বেয়ে কে আসে পারে'- পরের পঙ্কক্তি-",
+      "options": [
+        "যেন দেখে মনে হয় চিনি উহারে",
+        "মনে হয় দেকে যেন চিনি উহারে",
+        "দেখে মনে হয় যেন চিনি উহারে",
+        "দেখে যেন মনে হয় চিনি উহারে"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2012 (সোনার তরী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "ব্যাকরণ শব্দের বিশ্লেষিত রুপ কোনটি?",
+      "options": [
+        "বি+আ+ কৃ + অপ",
+        "বী+আ+কৃ+অন",
+        "বি+আ+কৃ+অন",
+        "বি +আ + কৃ+ অনচ"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2014 (ধাতু, প্রকৃতি এবং প্রত্যয়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (32 Qs · 24 Marks)",
+      "question": "কাজী নজরুল ইসলামের নামের সাথে জড়িত ' ধুমকেতু' কোন ধরনের প্রকাশ?",
+      "options": [
+        "উপন্যাস",
+        "কবিতা",
+        "পত্রিকা",
+        "ছোটগল্পো"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2013 · Pubali Officer-2023 (ধূমকেতু)",
+      "is_en": false
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Which phrase word best describe 'the cuckoo'?",
+      "options": [
+        "the scavenger of Nature",
+        "a bird that does not sleep at night",
+        "the harbinger of spring",
+        "the queen of the forest"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2011 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Which pair expresses a relation similar to ----Relevant : Crucial",
+      "options": [
+        "possible : desirable",
+        "apparent : real",
+        "perceptible : obvious",
+        "peripheral : central"
+      ],
+      "correct_idx": 2,
+      "short_note": "Karmasangsthan Asst. Officer-2008 · ONE SCO-2012 (Analogy)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Millions got stranded means:",
+      "options": [
+        "To become unemployed",
+        "To become tired",
+        "To be put in a helpless position",
+        "To become evicted"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU C Unit -2004 (Meanings of Word)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Noise is —",
+      "options": [
+        "not a serious problem today",
+        "America's number one problem",
+        "an unavoidable problem in an industrial society",
+        "a complex problem"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2013 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Find the word which has the correct spelling:",
+      "options": [
+        "Astray",
+        "Alin",
+        "Assign",
+        "Attempt"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU C Unit -2004 (Spellings)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "His sense of directions was terrible. A substitute for terrible is",
+      "options": [
+        "Acute",
+        "Appalling",
+        "Astute",
+        "Agile"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU C Unit -2004 (Synonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "What we need for our students is ______.",
+      "options": [
+        "more information",
+        "more communication",
+        "more inspiration",
+        "more teachers"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2011 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Benign :",
+      "options": [
+        "Cruel",
+        "Favourable",
+        "Cordial",
+        "Warm"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU C Unit -2025 (Antonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The noun form of the word 'repeat' is —.",
+      "options": [
+        "repeatance",
+        "repeation",
+        "repeatation",
+        "repetition"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2011 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Which of the following is subject-matter in the paragraph that preceded this passage?",
+      "options": [
+        "the eye",
+        "ulcer",
+        "heart disease",
+        "fear"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2013 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The most appropriate preposition for the blank in 'She has great fondness __________ classical is",
+      "options": [
+        "of",
+        "for",
+        "in",
+        "over"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2009 (Appropriate Preposition)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The critic wrote a scathing review..",
+      "options": [
+        "A review was written with the critic",
+        "A scathing review written by the critic",
+        "A scathing review written and viewed by the critic",
+        "A scathing review was written by the critic"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU C Unit -2017 (Passive voice)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Which of the following pairs best represents the relationship expressed in the given pair? EXHAUSTING : REJUVENATION",
+      "options": [
+        "disturbing : soothing",
+        "cruel : ruthless",
+        "pitiful : miserable",
+        "vexing : irritating"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2017 (Analogy)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The equivalent bangla saying for 'To count the chickens before they are hatched ' is-",
+      "options": [
+        "চোর পালালে বুদ্ধি বাড়ে",
+        "আগে দর্শনধারী,পরে গুনবিচারী",
+        "ভাবিয়া করিও কাজ করিয়া ভাবিও না",
+        "গাছে কাঁঠাল গোঁফে তেল"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2011 (Proverbs)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "ΑΝΟΜALY :",
+      "options": [
+        "Normal",
+        "Straight",
+        "Irregularity",
+        "Integrity"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU C Unit -2012 · DMLC Junior Teacher-2023 (Synonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The word 'productivity' is a/an",
+      "options": [
+        "adjective",
+        "adverb",
+        "verb",
+        "noun"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU-2016 · JnU B Unit -2016 (Definition of Words)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The widespread use of insecticides has:",
+      "options": [
+        "increased the number of wild animals",
+        "caused imbalance in the relationship between living bein€s and their environment",
+        "eliminated diseases by killing mosquitoes and flies",
+        "Caused nuclear hazards Insecticides"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2017 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The pilot and the crew divided the life preservers between the twenty frantic passengers",
+      "options": [
+        "and the crew",
+        "divided",
+        "between",
+        "frantic passengers"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU C Unit -2012 (Appropriate Preposition)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Which is not expected from a patriot?",
+      "options": [
+        "to speak in favour of the government",
+        "to speak against the government",
+        "to conspire against the homeland",
+        "to criticize the government when it goes wrong"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2010 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The writer of the passage is basically —.",
+      "options": [
+        "glorifying the job of a teacher",
+        "chastising teachers for their negligence of duty",
+        "stressing the importance of new knowledge",
+        "criticizing our.school system"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2011 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "David pointed the gun ____ the target.",
+      "options": [
+        "at",
+        "into",
+        "to",
+        "in"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2026 (Appropriate Preposition)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Which of the following summarizes the extract appropriately?",
+      "options": [
+        "Our colour prejudice",
+        "Colour use in our culture",
+        "Our fear for colours",
+        "Colour and collar"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2015 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Choose the correct verb form : Tom ___ ill since Christmas.",
+      "options": [
+        "has",
+        "was",
+        "has been",
+        "have been"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU D Unit -2008 (Present Perfect Tense)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The passage is an example of writing-",
+      "options": [
+        "reflective",
+        "descriptive",
+        "narrative",
+        "functional"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2011 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The phrase 'make headway' means-",
+      "options": [
+        "doing hard work",
+        "to make progress",
+        "to make loss",
+        "to find highway"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2013 · Rupali Officer-2018 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "I could not concur ____ you ____ that point.",
+      "options": [
+        "with, in",
+        "with, on",
+        "in, on",
+        "on, at"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (Appropriate Preposition)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Our school learning is wasted because --.",
+      "options": [
+        "the teachers deal with dead subjects",
+        "the teachers do not love the subjects they teach",
+        "most of the good teachers are dead",
+        "the teachers cannot communicate"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2011 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Choose the correct analogy. Vindictive: Mercy",
+      "options": [
+        "Avaricious: Greed",
+        "Insightful: Hope",
+        "Modest: Dignity",
+        "Skeptical: Trustfulness"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU D Unit -2016 · ICB Asst. Programar-2017 (Analogy)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "It can be inferred from this passage that the eye-",
+      "options": [
+        "responds to fear",
+        "enjoys greater protection than the ear",
+        "increases function",
+        "is damaged by noise"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2013 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "The word 'patriotism' is-",
+      "options": [
+        "an English word",
+        "a Greek word",
+        "an Italian word",
+        "an Arabic word"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2010 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "Writers like William Shakespeare and Rabindranath Tagore are not only prolific but too interesting .",
+      "options": [
+        "Writers",
+        "like",
+        "are",
+        "but too interesting"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2012 (Parallelism (Corrections))",
+      "is_en": true
+    },
+    {
+      "section": "English (32 Qs · 24 Marks)",
+      "question": "If you serve blue food to a friend, he or she-",
+      "options": [
+        "is unlikely to try it",
+        "will become ill",
+        "knows it is harmless",
+        "can learn a useful skill"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2015 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "যুক্তরাষ্ট্রের প্রেসিডেন্টের মেয়াদ কত বছর?",
+      "options": [
+        "৩ বছর",
+        "৪ বছর",
+        "৫ বছর",
+        "৬ বছর"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2009 · arious Ministries (AO) & Railway SAE-2013 (আমেরিকার সংবিধান, পার্লামেন্ট ও নির্বাচন)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "কোন সালে বাংলাদেশ সরকার বীরঙ্গনাদের মুক্তিযোদ্ধা হিসেবে স্বীকৃতি প্রদান করে?",
+      "options": [
+        "২০১৫",
+        "২০১৬",
+        "২০১৪",
+        "২০১২"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2016 (বীরাঙ্গনা মুক্তিযোদ্ধা)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "সার্কভুক্ত কোন দেশে সেনাবাহিনী নেই-",
+      "options": [
+        "মালদ্বীপ",
+        "আফগানিস্তান",
+        "ভুটান",
+        "নেপাল"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2015 (SAARC-সার্ক)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "ছয় দিনের যুদ্ধ যে সনে সংঘটিত হয়?",
+      "options": [
+        "১৯৫৬",
+        "১৯৬৭",
+        "১৯৭৩",
+        "১৯৮২"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2007 · JU (আলোচিত যুদ্ধ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "ব্যাংক অব ইন্টারন্যাশনাল সেটেলমেন্ট এর সদর দপ্তর কোথায়?",
+      "options": [
+        "আমেরিকা",
+        "যুক্তরাজ্য",
+        "সুইজারল্যান্ড",
+        "ম্যানিলা"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU C Unit -2025 (সুইজারল্যান্ড)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "Black September কোন দেশের গেরিলা সংগঠন?",
+      "options": [
+        "ফিলিস্তিন",
+        "ইসরাইল",
+        "ইরান",
+        "সিরিয়া"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2026 (আলোচিত গেরিলা ও রাজনৈতিক দল)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "যুক্তরাজ্যের প্রথম মুসলিম নারী বিচারপতির নাম কী?",
+      "options": [
+        "শাবানা মাহমুদ",
+        "শিরীন পারভীন",
+        "শরিফা খান",
+        "নাইমা খাতুন"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2026 (ইংল্যান্ড-England)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "'How to Prevent the Next Pandemic' গ্রন্থটি কার লেখা?",
+      "options": [
+        "অমর্ত্য সেন",
+        "বিল গেট্স",
+        "অ্যাডাম স্মিথ",
+        "ইলন মাস্ক"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (বিখ্যাত গ্রন্থ)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "দুটি প্রতিপাদ স্থানের মধ্যে সময়ের পার্থক্য হয় -",
+      "options": [
+        "৬ ঘণ্টা",
+        "১২ ঘণ্টা",
+        "১৮ ঘণ্টা",
+        "২৪ ঘণ্টা"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (ভূগোল)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "পুরুষ বিভাগে ব্যালন ডি'অর ২০২৩ কে জিতেছেন?",
+      "options": [
+        "কিলিয়ান এমবাপ্পে",
+        "আর্লিং হাল্যান্ড",
+        "লিওনেল মেসি",
+        "কেভিন ব্রুইন"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU C Unit -2025 (উল্লেখযোগ্য পুরস্কার)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "আন্তরর্জাতিক সম্পর্কের ক্ষত্রে শক্তি প্রয়োগ নিষিদ্ধকারী প্যারিস প্যাষ্ট স্বাক্ষরিত হয়?",
+      "options": [
+        "১২ আগষ্ট,১৯২৭",
+        "২৭ আগষ্ট,১৯২৮",
+        "৩ নভেম্বর,১৯২৮",
+        "৫ জুন, ১৯২৯"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2013 · 24th BCS Preli-2003 (পারিস্য চুক্তি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "লস অ্যাঞ্জেলেস অলিম্পিক ২০২৮-এ কোন্ খেলাটি নতুনভাবে যুক্ত হয়েছে?",
+      "options": [
+        "ক্রিকেট",
+        "সাঁতার",
+        "কারাতে",
+        "রাগবি সেভেন্স"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU C Unit -2025 (অলিম্পিক)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "তীরন্দাজি কোন দেশের জাতীয় খেলা?",
+      "options": [
+        "নেপাল",
+        "চীন",
+        "মঙ্গোলীয়",
+        "ভুটান"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2016 (ভুটান)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "মোঃ জিল্লুর রহমান বাংলাদেশের কত তম রিষ্ট্রপতি?",
+      "options": [
+        "১৯ তম",
+        "২০ তম",
+        "১৬ তম",
+        "১৮ তম"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2012 · Pre-Primary Teacher-2015 (জনাব মোঃ জিল্লুর রহমান)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "তথ্যপ্রযুক্তিতে IOT বলতে কী বোঝায়?",
+      "options": [
+        "Internet of Technology",
+        "Information of Things",
+        "Internet of Things",
+        "Integration of Technology"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (আলোচিত বর্তমান প্রযুক্তি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "'ডেটন চুক্তি' স্বাক্ষরিত হয় কোন শহরে?",
+      "options": [
+        "আলাক্সা",
+        "নিউইয়ার্ক",
+        "প্যারিস",
+        "মিউনিথ"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2013 · BPSC PO-2025 (ডেটন চুক্তি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "লালন শাহ্ ছিলেন একজন-",
+      "options": [
+        "গীতিকার কবি",
+        "লোক কবি",
+        "মরমী কবি",
+        "কোনটি নয়"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2012 (লালন ফকির)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "নিম্নের কোন্টি ইসলামী শরীয়াহ্ মোতাবেক ব্যাংকিং কার্যক্রম পরিচালনার মূল ভিত্তি?",
+      "options": [
+        "লাভ-ক্ষতি বন্টন",
+        "সুদ ভিত্তিক কার্যক্রম",
+        "মুনাফা ভিত্তিক কার্যক্রম",
+        "কোনটিই নয়"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU C Unit -2025 (অন্যান্য ব্যাংক ও ব্যাংকিং ব্যবস্থা)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "নিম্নের কোন্‌টি BRICS এর সদস্য নয়?",
+      "options": [
+        "ইথিওপিয়া",
+        "মিশর",
+        "ভারত",
+        "থাইল্যান্ড"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU C Unit -2025 · BPSCS Assistant Cipher Officer-2026 (BRICS)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "বাংলাদেশে সাইবার অপরাধ তদন্ত করে কোন্ সংস্থাটি?",
+      "options": [
+        "র‍্যাব",
+        "সিআইডি",
+        "এসবি",
+        "বিজিবি"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU C Unit -2025 (পুলিশ বাহিনী)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "এদেশে জমিদারি প্রথা বিলোপে প্রধান ভূমিকা পালন করেন-",
+      "options": [
+        "মওলানা ভাসানি",
+        "এ কে ফজলুল হক",
+        "আতাউর রহমান খান",
+        "শেখ মুজিবুর রহমান"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU D Unit -2006 (এ.কে.ফজলুল হক)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "ঈদের সময় একটি জামা নির্মাতা ২০% লাভে খুচরা বিক্রেতার কাছে বিক্রি করলো। খুচরা বিক্রেতা আবার জামাটি ক্রেতার কাছে ২০% লাভে বিক্রয় করলো। যদি ঐ জামাটির নির্মাণ খরচ ১০০ টাকা হয়, তবে খুচরা মূল্য কত টাকা?",
+      "options": [
+        "১৪০",
+        "১২০",
+        "১৪৪",
+        "১২৪"
+      ],
+      "correct_idx": 2,
+      "short_note": "Karmasangsthan Officer (Cash)-2015 · 10th BCS Preli-1990 (ক্রয়মূল্য ও বিক্রয়মূল্য)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "সবুজ গ্রহ বলা হয় কোনটিকে?",
+      "options": [
+        "মঙ্গল",
+        "ইউরেনাস",
+        "পৃথিবী",
+        "বুধ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (ইউরেনাস-uranus)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "২০২৫ সনের আফ্রিকান নেশনস কাপ ফুটবল টুর্নামেন্ট জয়ী দেশ-",
+      "options": [
+        "সেনেগাল",
+        "ক্যামেরুন",
+        "ঘানা",
+        "আইভরি কোস্ট"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2007 (আন্তর্জতিক খেলাধুলা)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "জাতীয় সংসদে বাংলা ভাষাকে সর্বস্তরে ব্যবহারের জন্য আইন পাশ করা হয় কত সালে?",
+      "options": [
+        "১৯৮৭",
+        "১৯৮৮",
+        "১৯৯৯",
+        "২০০১"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2026 (প্রণীত বিশেষ আইন)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "ত্রয়োদশ জাতীয় সংসদ নির্বাচনের গণভোটে মূল প্রস্তাব কতটি?",
+      "options": [
+        "৩টি",
+        "৪টি",
+        "৬টি",
+        "৮টি"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (গণভোট ও নির্বাচন)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "চতুর্থ অর্থনৈতিক শুমারি কখন অনুষ্ঠিত হয়?",
+      "options": [
+        "১-১৬ ডিসেম্বর ২০২৪",
+        "১০-১৬ ডিসেম্বর ২০২৪",
+        "১-১৬ জানুয়ারি ২০২৫",
+        "১০-১৬ জানুয়ারি ২০২৫"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2026 (অর্থনীতি)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "অলিম্পিকের মূলমন্ত্র \"ফাস্টার, হায়ার, স্ট্রংগার\" কোন্টিকে উৎসাহিত করে?",
+      "options": [
+        "প্রতিদ্বন্ধিতা",
+        "মানব উৎকর্ষতা",
+        "বাণিজ্যিকীকরণ",
+        "বিনোদন"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU C Unit -2025 (অলিম্পিক)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "বাংলায় মুসলীম আধিপত্য প্রতিষ্ঠিত হয় কোন শতকে?",
+      "options": [
+        "একাদশ শতক",
+        "দ্বাদশ শতক",
+        "ত্রয়োদশ শতক",
+        "পঞ্চদশ শতক"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2010 (ইতিহাস)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "ক্রিকেটে সিদ্ধান্ত পুনর্বিবেচনার জন্য কোন প্রযুক্তি ব্যবহৃত হয়?",
+      "options": [
+        "ডিআরএস",
+        "ভিআর",
+        "জিপিএস",
+        "গুগল লেন্স"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU C Unit -2025 (ক্রিকেট-আন্তর্জাতিক)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "মঙ্গোলিয়ার রাজধানীর নাম -",
+      "options": [
+        "লাসা",
+        "ইলানবাটোর",
+        "থিম্পু",
+        "মংডু"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2011 (এশিয়ার অন্যান্য গুরুত্বপূর্ণ রাষ্ট্র)",
+      "is_en": false
+    },
+    {
+      "section": "সাধারণ জ্ঞান (32 Qs · 24 Marks)",
+      "question": "HDI is an index that represents development of a country by :",
+      "options": [
+        "Taking income, education and health under consideration",
+        "Taking income, environment and corruption under consideration",
+        "Taking income, growth and inflation under consideration",
+        "Taking income, education and child mortality under consideration"
+      ],
+      "correct_idx": 0,
+      "short_note": "Karmasangsthan Officer-2009 (ইউএনডিপি (UNDP))",
+      "is_en": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "file": "01_Bangla.pdf",
+    "pages": 45,
+    "drift": 0,
+    "size_kb": 3256.3,
+    "bookmarks": 14,
+    "anchors_found": 89,
+    "links_before_bm": 87,
+    "links_after_bm": 87,
+    "markers_leaked": 0
+  },
+  {
+    "file": "02_English.pdf",
+    "pages": 48,
+    "drift": 0,
+    "size_kb": 3386.4,
+    "bookmarks": 12,
+    "anchors_found": 92,
+    "links_before_bm": 90,
+    "links_after_bm": 90,
+    "markers_leaked": 0
+  },
+  {
+    "file": "03_GK_Core_and_Current_Affairs.pdf",
+    "pages": 57,
+    "drift": 0,
+    "size_kb": 3857.9,
+    "bookmarks": 15,
+    "anchors_found": 110,
+    "links_before_bm": 108,
+    "links_after_bm": 108,
+    "markers_leaked": 0
+  },
+  {
+    "file": "05_Delta_Packs.pdf",
+    "pages": 38,
+    "drift": 0,
+    "size_kb": 3274.7,
+    "bookmarks": 11,
+    "anchors_found": 76,
+    "links_before_bm": 74,
+    "links_after_bm": 74,
+    "markers_leaked": 0
+  },
+  {
+    "file": "06_Mock_Tests.pdf",
+    "pages": 29,
+    "drift": 0,
+    "size_kb": 1488.9,
+    "bookmarks": 11,
+    "anchors_found": 24,
+    "links_before_bm": 21,
+    "links_after_bm": 21,
+    "markers_leaked": 0
+  }
+]

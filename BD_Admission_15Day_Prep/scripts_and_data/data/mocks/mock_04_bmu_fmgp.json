@@ -1,0 +1,1315 @@
+{
+  "mock_id": "mock_04_bmu_fmgp",
+  "output_md": "06_Mock_Tests/Mock_04_BMU_FMGP_100Q.md",
+  "title": "মক টেস্ট ০৪ — BMU FMGP মেরিটাইম আর্টস/ল (100 Qs · 100 Marks)",
+  "exam_target": "BMU-FMGP",
+  "study_day": 14,
+  "duration_min": 90,
+  "mark_per_q": 1.0,
+  "neg_mark": 0.25,
+  "total_marks": 100,
+  "expected_q_count": 100,
+  "strategy_tip": "সময় ৯০ মিনিট — তাড়াহুড়ো করবে না! Analytical প্রশ্নগুলো খসড়া করে ঠান্ডা মাথায় সমাধান করবে। মেরিটাইম GK অংশে UNCLOS ও বন্দরগুলো আগে মিলিয়ে দাগাবে।",
+  "questions": [
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "‘দুধেভাতে' কোন সমাসের উদাহরণ?",
+      "options": [
+        "অলুক দ্বন্ধ",
+        "মধ্যপদলোপী কর্মধারয়",
+        "অলুক তৎপুরুষ",
+        "অব্যয়ীভাব"
+      ],
+      "correct_idx": 0,
+      "short_note": "GST C Unit-2021 · 10th NTRCA -2014 (অলুক দ্বন্দ্ব)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "\"____যাই হোক না কেন আমরা অনশন ভাঙব না।” এই উক্তিটি কার?",
+      "options": [
+        "খয়রাত হোসেন",
+        "কাজী নজরুল ইসলাম",
+        "শেখ মুজিবুর রহমান",
+        "মোখলেসুর রহমান"
+      ],
+      "correct_idx": 2,
+      "short_note": "GST C Unit-2022 · BB AD-2021 (শেখ মুজিবুর রহমান)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "কোনটি ব্যতীত মানবকল্যাণ স্রেফ দান-খয়রাতের মতো অমর্যাদাকর?",
+      "options": [
+        "উত্তরণ",
+        "সংযোগ",
+        "উপলব্ধি",
+        "মর্যাদা"
+      ],
+      "correct_idx": 2,
+      "short_note": "GST A Unit-2025 (মানব-কল্যাণ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "‘তানি বুঝি দুলার বাপ।’- 'লালসালু' উপন্যাসে জমিলার এই উক্তি কার প্রসঙ্গে।",
+      "options": [
+        "মজিদ",
+        "আক্কাস",
+        "তাহেরের বাপ",
+        "তাহের"
+      ],
+      "correct_idx": 0,
+      "short_note": "GST A Unit-2023 (লালসালু)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'লালসালু' উপন্যাসের ফরাসি অনুবাদক কে?",
+      "options": [
+        "অ্যালবোর কামু",
+        "অ্যানি এখনো",
+        "সিমোন দ্য বোভোয়ার",
+        "অ্যান-মেরি"
+      ],
+      "correct_idx": 3,
+      "short_note": "GST A Unit-2023 (লালসালু)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "“দোষ স্বীকার কর, তোমাকে শাস্তি দিব না।” এটি কোন ধরনের বাক্য?",
+      "options": [
+        "সরল বাক্য",
+        "জটিল বাক্য",
+        "যৌগিক বাক্য",
+        "খন্ড বাক্য"
+      ],
+      "correct_idx": 2,
+      "short_note": "GST C Unit-2022 (যৌগিক বাক্য (সাপেক্ষ সর্বনাম+বাক্য+সাপেক্ষ সর্বনাম+বাক্য))",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'বেমক্কা' শব্দের অর্থ কী?",
+      "options": [
+        "অসংযত",
+        "অসংগত",
+        "অসংলগ্ন",
+        "অসহিষ্ণু"
+      ],
+      "correct_idx": 1,
+      "short_note": "GST A Unit-2025 · Directorate of Posts – Inspector-2024 (শব্দের বিশিষ্ট অর্থ ও প্রয়োেগ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "কোন কবিতার ঐতিহ্যসচেতন শেকড়সন্ধানী মানুষের সর্বাঙ্গীন মুক্তি ঘোষণা ব্যক্ত হয়েছে?",
+      "options": [
+        "আমি কিংবদন্তির কথা বলছি?",
+        "রক্তে আমার অনাদি অস্থি",
+        "নূরদীনের কথা মনে পড়ে যায়",
+        "লোক -লোকান্তর"
+      ],
+      "correct_idx": 0,
+      "short_note": "CU B Unit (আমি কিংবদন্তির কথা বলছি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "বাক্যের অপরিহার্য অঙ্গ কোনটি?",
+      "options": [
+        "সর্বনাম",
+        "বিশেষণ",
+        "ক্রিয়া",
+        "বিশেষ্য"
+      ],
+      "correct_idx": 2,
+      "short_note": "RU A1 Unit · MOFA – Personal Officer-2019 (বিধেয়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "বায়ান্নর দিনগুলো তে প্রদত্ত কারাগারে অনশনরত বঙ্গবন্ধুর সঙ্গী কে ছিলেন?",
+      "options": [
+        "আব্দুর রশিদ তর্কবাগীশ",
+        "মহিউদ্দিন আহমদ",
+        "মাওলানা ভাসানী",
+        "খান সাহেব ওসমান আলী"
+      ],
+      "correct_idx": 1,
+      "short_note": "KU B Unit (বায়ান্নর দিনগুলো)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'বায়ান্নর দিনগুলি' কোন ধরনের রচনা?",
+      "options": [
+        "স্মৃতিকথা",
+        "পত্র রচনা",
+        "রম্য রচনা",
+        "ভাষা আন্দোলন সংক্রান্ত প্রবন্ধ"
+      ],
+      "correct_idx": 0,
+      "short_note": "CU B Unit (বায়ান্নর দিনগুলো)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'সোনার তরী' কবিতায় বাংলা কোন মাসের নাম উল্লেখ আছে?",
+      "options": [
+        "আষাঢ়",
+        "শ্রাবণ",
+        "ভাদ্র",
+        "আশ্বিন"
+      ],
+      "correct_idx": 1,
+      "short_note": "BU A Unit (সোনার তরী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "নিত্য স্ত্রী বাচক তৎসম শব্দ কোনটি?",
+      "options": [
+        "অন্ত:স্বত্ত্বা",
+        "চৌধুরানী",
+        "ননদিনী",
+        "বন্ধুপত্নী"
+      ],
+      "correct_idx": 0,
+      "short_note": "CoU C Unit (স্ত্রীলিঙ্গ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "’আমি বেদুইন, আমি চেঙ্গিস’ কোন অর্থে?",
+      "options": [
+        "অহংবোধ",
+        "নিষ্ঠুরতা",
+        "নৈরাজ্য",
+        "উন্মাদনা"
+      ],
+      "correct_idx": 0,
+      "short_note": "RU B Unit (বিদ্রোহী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "’তরী তার এসেছে কি? বেজেছে কি আগমনী গান’? পঙক্তিটি কোন কবিতার?",
+      "options": [
+        "জীবন বন্দনা",
+        "মানব বন্দনা",
+        "ঐকতান",
+        "তাহারেই পড়ে মনে"
+      ],
+      "correct_idx": 3,
+      "short_note": "BRU A Unit (পাঠ-পরিচিতি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "“একখানি ছােটো খেত, আমি একেলা” এর পরের চরণ?",
+      "options": [
+        "গ্রামখানি মেঘে ঢাকা প্রভাত বেলা",
+        "এ পারেতে ছােটো খেত, আমি একেলা।",
+        "চারিদিকে বাঁকা জল করিছে খেলা",
+        "পরপারে দেখি আঁকা তরুছায়া মসী মাখা।"
+      ],
+      "correct_idx": 2,
+      "short_note": "CU B Unit (সোনার তরী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "‘আমি কিংবদন্তির কথা বলছি’ কবিতাটি কোন ছন্দে রচিত?",
+      "options": [
+        "গদ্য",
+        "মাত্রাবৃত্র",
+        "অক্ষরবৃত্ত",
+        "স্বরবৃত্ত"
+      ],
+      "correct_idx": 0,
+      "short_note": "CU A Unit (আমি কিংবদন্তির কথা বলছি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "আমি বক্তা নাই, আমি কম বক্তার দলে, কার উক্তি?",
+      "options": [
+        "প্রথম চৌধুরীর",
+        "কাজী নজরুল ইসলামের",
+        "বঙ্কিমচন্দ্র চট্রোপ্যাধায়",
+        "সুকান্ত ভট্রাচার্যের"
+      ],
+      "correct_idx": 1,
+      "short_note": "CoU B Unit (আমার পথ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'তাহারেই পড়ে মনে' কবিতার বিষয় কী?",
+      "options": [
+        "কবির ব্যক্তিগত জীবনের ঘটনা।",
+        "বসন্তকাল",
+        "কবি-বন্দনা",
+        "ঋতু-বন্দনা"
+      ],
+      "correct_idx": 0,
+      "short_note": "CU B Unit (তাহারেই পড়ে মনে)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'তাঁর করতলে পলিমাটির সৌরভ ছিল' চরণটি কোন কবিতায়?",
+      "options": [
+        "আমি কিংবদন্তির কথা বলছি",
+        "রক্তে আমার অনাদি অস্থি",
+        "এই পৃথিবীতে একস্থান আছে",
+        "তাহারেই পড়ে মনে"
+      ],
+      "correct_idx": 0,
+      "short_note": "IU B Unit (আমি কিংবদন্তির কথা বলছি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "’হংস’ কোন ধরনের শব্দ?",
+      "options": [
+        "তৎসম",
+        "তদ্ভব",
+        "দেশি",
+        "বিদেশি"
+      ],
+      "correct_idx": 0,
+      "short_note": "BRU B Unit · RHD Work Assistant-2022 (তৎসম শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "'দেখে যেন মনে হয় চিনি উহারে' পঙ্‌ক্তিটি কোন কবিতার?",
+      "options": [
+        "পাঞ্জেরি",
+        "যেতে নাহি দিব",
+        "সোনার তরী",
+        "আঠারো বছর বয়স"
+      ],
+      "correct_idx": 2,
+      "short_note": "BRU A Unit (পাঠ-পরিচিতি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "আমি কিংবদন্তির কথা বলছি” কবিতার শুন্ধতার প্রতীক কোনটি?",
+      "options": [
+        "ঘাটি",
+        "পর্বত",
+        "আগুন",
+        "পানি"
+      ],
+      "correct_idx": 2,
+      "short_note": "CU D Unit (আমি কিংবদন্তির কথা বলছি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "’ফুল কি ফোটেনি শাখে? পুষ্পারতি, লয় বি কি-----?’শূন্যস্থানে কী হবে?",
+      "options": [
+        "বসন্তের সাজ",
+        "ঋতুর সাজন",
+        "ঋতুর ঘ্রাণ",
+        "ঋতুর রাজন"
+      ],
+      "correct_idx": 3,
+      "short_note": "BRU C Unit (শব্দার্থ ও টীকা)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (25 Marks)",
+      "question": "’আঠারো বছর বয়স’ কবিতাটি কত সালে প্রকাশিত হয়?",
+      "options": [
+        "১৯৪৮",
+        "১৯৪৯",
+        "১৯৫০",
+        "১৯৫৮"
+      ],
+      "correct_idx": 0,
+      "short_note": "BRU A Unit (আঠারো বছর বয়স)",
+      "is_en": false
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "The number of students present the class today ______ very poor.",
+      "options": [
+        "are",
+        "is",
+        "was",
+        "were"
+      ],
+      "correct_idx": 1,
+      "short_note": "GST C Unit-2024 (Subject-Verb Agreement)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Jashore is one of the oldest cities in Bangladesh. Choose the correct use of comparative degree of this sentence.",
+      "options": [
+        "Jashore is older than any other city in Bangladesh.",
+        "Jashore is the older city in Bangladesh.",
+        "No other city in Bangladesh is older than Jashore.",
+        "Jashore is older than most other cities in Bangladesh."
+      ],
+      "correct_idx": 3,
+      "short_note": "GST C Unit-2024 (Comparative Degree)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "I enjoy swimming in the river. The underlined word is an example of a/an ______ .",
+      "options": [
+        "infinite verb",
+        "participle",
+        "gerund",
+        "non-finite verb"
+      ],
+      "correct_idx": 2,
+      "short_note": "GST A Unit-2025 (Gerund)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "In the nineteenth century the farming areas around Chicago developed rapidly because",
+      "options": [
+        "new irrigation waterways were built",
+        "men who had been soldiers provided a plentiful work force",
+        "the slaughtering of cattle turned much range land into farmland",
+        "the great Lakes were linked"
+      ],
+      "correct_idx": 3,
+      "short_note": "GSTU C Unit (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "What is the main topic to the passage?",
+      "options": [
+        "The effects of civil war on the development of Chicago",
+        "The effects of intensive farming in north America",
+        "The evolution of Chicago as an industrial center",
+        "The impact of agriculture on industrial development"
+      ],
+      "correct_idx": 2,
+      "short_note": "GSTU C Unit (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "One third of the mangoes ___ rotten.",
+      "options": [
+        "is",
+        "was",
+        "gets",
+        "are"
+      ],
+      "correct_idx": 3,
+      "short_note": "GST C Unit-2022 (Subject-Verb Agreement)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Chicago was primarily important to the cattle industry as a",
+      "options": [
+        "market for meat",
+        "breeding center",
+        "center for veterinary medicine",
+        "place for wealthy people"
+      ],
+      "correct_idx": 0,
+      "short_note": "GSTU C Unit (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "What is the antonym of 'discord'?",
+      "options": [
+        "Conflict",
+        "Division",
+        "Hostility",
+        "Harmony"
+      ],
+      "correct_idx": 3,
+      "short_note": "GST A Unit-2025 · BMET DAD-2007 (Antonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "What does the idiom 'Bite the bullet' mean?",
+      "options": [
+        "To face a difficult situation bravely",
+        "To avoid a challenging task",
+        "To physically bite a bullet",
+        "To complain excessively"
+      ],
+      "correct_idx": 0,
+      "short_note": "GST A Unit-2026 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "What part of speech is the word \"routinely\"?",
+      "options": [
+        "Noun",
+        "Pronoun",
+        "Adjective",
+        "Adverb"
+      ],
+      "correct_idx": 3,
+      "short_note": "GST C Unit-2021 (Adverb of Manner)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "The match was called off due to heavy rainfall. The meaning of the underlined phrase is _____ .",
+      "options": [
+        "abandoned",
+        "missed",
+        "defeated",
+        "rescheduled"
+      ],
+      "correct_idx": 0,
+      "short_note": "GST A Unit-2025 · BPSCS DNM Senior Staff Nurse-2026 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Had I been the prime minister, I ____ corruption from the country.",
+      "options": [
+        "uprooted",
+        "would uproot",
+        "would have uprooted",
+        "will uproot"
+      ],
+      "correct_idx": 2,
+      "short_note": "GST C Unit-2024 (Third Conditional)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "In current times, which sentence is more accurate?",
+      "options": [
+        "Everyone has right to his opinion",
+        "Everyone has right to her opinion",
+        "Everyone has right to his or her opinion",
+        "Everyone has right to their opinion"
+      ],
+      "correct_idx": 2,
+      "short_note": "GST A Unit-2023 · DoF – SAE-2025 (Indefinite Pronouns)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Why did Chicago initially begin to grow",
+      "options": [
+        "It was located in the middle of a production area",
+        "Its industries attracted jobless people",
+        "It could provide for a large local population",
+        "The local people were very rich"
+      ],
+      "correct_idx": 0,
+      "short_note": "GSTU C Unit (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Wait until I come . Here the underlined clause is ______ .",
+      "options": [
+        "a noun clause",
+        "an adverb clause",
+        "an adjective clause",
+        "a coordinate clause"
+      ],
+      "correct_idx": 1,
+      "short_note": "GST A Unit-2025 · DESCO – Substation Assistant-2025 (Adverbial clause of Time)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Two-thirds of the work _____.",
+      "options": [
+        "have been done",
+        "has been done",
+        "have done",
+        "are done"
+      ],
+      "correct_idx": 1,
+      "short_note": "GST C Unit-2024 (Subject-Verb Agreement)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "She _______ the earth 48 times and spent almost three days in space.",
+      "options": [
+        "orbited",
+        "was orbited",
+        "orbits",
+        "is orbiting"
+      ],
+      "correct_idx": 0,
+      "short_note": "GST C Unit-2024 (Past Indefinite Tense)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "A suitable title for this passage would be:",
+      "options": [
+        "science and the environment",
+        "science and progress",
+        "science and power",
+        "science and environmental degradation"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2017 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "What does the idiom 'at large' mean?",
+      "options": [
+        "Critically",
+        "Dependently",
+        "Entirely",
+        "Surely"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Which colours might help someone who is feeling stressed?",
+      "options": [
+        "Blue and green",
+        "Red only",
+        "Blue only",
+        "Red and yellow"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2015 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "Which of the following techniques is not mentioned by Plato and Aristotle?",
+      "options": [
+        "goodness of the audience",
+        ". reason",
+        "truth",
+        "emotion"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2014 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "What is the author's main contention?",
+      "options": [
+        "noise may pose a serious threat to our physical and psychological health",
+        "loud noises signal danger",
+        "hearing loss is America's number one nonfatal health problem",
+        "the ear is not like the eye"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2013 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "So that I saw deeper into the clear well of his eyes'- what ornamentation of language has been used here??",
+      "options": [
+        "metaphor",
+        "personification",
+        "simile",
+        "exaggeration"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2015 (Metaphor)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "The antonym of the word 'Cynical' is -",
+      "options": [
+        "Pessimistic",
+        "Contemptuous",
+        "Skeptical",
+        "Optimistic"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2026 (Antonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (25 Marks)",
+      "question": "The 'word' 'ability' in the extract means-",
+      "options": [
+        "truth",
+        "capacity",
+        "strength",
+        "facility"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2015 (Reading Comprehension)",
+      "is_en": true
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশের সবচেয়ে প্রাচীন সমুদ্রবন্দর কোনটি?",
+      "options": [
+        "মোংলা বন্দর",
+        "চট্টগ্রাম বন্দর",
+        "পায়রা বন্দর",
+        "মাতারবাড়ী বন্দর"
+      ],
+      "correct_idx": 1,
+      "short_note": "চট্টগ্রাম বন্দর বাংলাদেশের প্রাচীনতম ও বৃহত্তম সমুদ্রবন্দর (প্রতিষ্ঠা: ১৮৮৭/প্রাচীন বাণিজ্য কেন্দ্র)।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "মোংলা সমুদ্রবন্দর কোন নদীর তীরে অবস্থিত?",
+      "options": [
+        "কর্ণফুলী",
+        "পশুর",
+        "মেঘনা",
+        "রূপসা"
+      ],
+      "correct_idx": 1,
+      "short_note": "মোংলা বন্দর বাগেরহাট জেলায় পশুর নদীর তীরে অবস্থিত।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "UNCLOS 1982 চুক্তিটি কোন সালে কার্যকর (enter into force) হয়?",
+      "options": [
+        "১৯৮২ সালে",
+        "১৯৮৬ সালে",
+        "১৯৯৪ সালে",
+        "২০০১ সালে"
+      ],
+      "correct_idx": 2,
+      "short_note": "UNCLOS স্বাক্ষরিত হয় ১০ ডিসেম্বর ১৯৮২, কার্যকর হয় ১৬ নভেম্বর ১৯৯৪।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "আন্তর্জাতিক সমুদ্র আইন ট্রাইব্যুনাল (ITLOS)-এর সদর দপ্তর কোন দেশে অবস্থিত?",
+      "options": [
+        "নেদারল্যান্ডস",
+        "জার্মানি",
+        "যুক্তরাজ্য",
+        "সুইজারল্যান্ড"
+      ],
+      "correct_idx": 1,
+      "short_note": "ITLOS-এর সদর দপ্তর জার্মানির হামবুর্গে; PCA-এর সদর দপ্তর নেদারল্যান্ডসের দ্য হেগে।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "পানামা খাল কোন দুটি মহাসাগরকে যুক্ত করেছে?",
+      "options": [
+        "ভারত ও প্রশান্ত মহাসাগর",
+        "আটলান্টিক ও প্রশান্ত মহাসাগর",
+        "আটলান্টিক ও ভারত মহাসাগর",
+        "আর্কটিক ও আটলান্টিক মহাসাগর"
+      ],
+      "correct_idx": 1,
+      "short_note": "পানামা খাল আটলান্টিক ও প্রশান্ত মহাসাগরকে যুক্ত করেছে (১৯১৪ সালে চালু)।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশের একমাত্র প্রবাল দ্বীপ সেন্টমার্টিনের অপর নাম কী?",
+      "options": [
+        "সোনাদিয়া",
+        "নারিকেল জিঞ্জিরা",
+        "ছেঁড়া দ্বীপ",
+        "নিঝুম দ্বীপ"
+      ],
+      "correct_idx": 1,
+      "short_note": "সেন্টমার্টিন দ্বীপের স্থানীয় নাম নারিকেল জিঞ্জিরা (কক্সবাজারের টেকনাফ উপজেলা)।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বঙ্গোপসাগরের তীরবর্তী বাংলাদেশের মোট উপকূলীয় জেলার সংখ্যা কয়টি?",
+      "options": [
+        "১২টি",
+        "১৫টি",
+        "১৯টি",
+        "২২টি"
+      ],
+      "correct_idx": 2,
+      "short_note": "সরকারি উপকূলীয় নীতিমালা অনুযায়ী বাংলাদেশের ১৯টি উপকূলীয় জেলা (১২টি সরাসরি সমুদ্রসংলগ্ন)।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "১ নটিক্যাল মাইল (Nautical Mile) সমান কত কিলোমিটার?",
+      "options": [
+        "১.৬০৯ কিমি",
+        "১.৮৫২ কিমি",
+        "২.০১২ কিমি",
+        "১.৫০৫ কিমি"
+      ],
+      "correct_idx": 1,
+      "short_note": "১ নটিক্যাল মাইল = ১.৮৫২ কিমি (আর ১ স্থল মাইল = ১.৬০৯ কিমি)।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাব-আল-মান্দেব প্রণালী কোন দুটি জলরাশিকে যুক্ত করেছে?",
+      "options": [
+        "পারস্য উপসাগর ও আরব সাগর",
+        "লোহিত সাগর ও এডেন উপসাগর",
+        "ভূমধ্যসাগর ও আটলান্টিক মহাসাগর",
+        "কৃষ্ণ সাগর ও মর্মর সাগর"
+      ],
+      "correct_idx": 1,
+      "short_note": "বাব-আল-মান্দেব (Gate of Tears) লোহিত সাগর ও এডেন উপসাগরকে যুক্ত করে।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশ মেরিটাইম ইউনিভার্সিটির (BMU) বর্তমান স্থায়ী/মূল ক্যাম্পাস কোথায় পরিকল্পনাধীন ও অস্থায়ী কার্যক্রম কোথায় অবস্থিত?",
+      "options": [
+        "চট্টগ্রাম স্থায়ী, ঢাকা (মিরপুর পল্লবী) অস্থায়ী",
+        "খুলনা স্থায়ী, রাজশাহী অস্থায়ী",
+        "কক্সবাজার স্থায়ী, সিলেট অস্থায়ী",
+        "পটুয়াখালী স্থায়ী, বরিশাল অস্থায়ী"
+      ],
+      "correct_idx": 0,
+      "short_note": "BMU-এর অস্থায়ী ক্যাম্পাস মিরপুর-১২ (পল্লবী), ঢাকা এবং স্থায়ী ক্যাম্পাস চট্টগ্রামের হামিদচরে।",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "ভুটানের জনগণ সে দেশের ইতিহাসে প্রথমবারের মত কখন ভোটাধিকার প্রয়োগ করেন-",
+      "options": [
+        "মে ০৫",
+        "জুন ০৬",
+        "এপ্রিল ০৭",
+        "জানুয়ারি ০৮"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2007 (ভুটান)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "হিলারী ক্লিনটন আমেরিকার কোন নিরর্বাচনী এলাকা থেকে সিনেটের নিরর্বাচিত হয়?",
+      "options": [
+        "নিউইয়র্ক",
+        "মেক্সিকো",
+        "ফ্লোরিডা",
+        "ম্যাসাচুসেট"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2016 (আমেরিকার সংবিধান, পার্লামেন্ট ও নির্বাচন)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশ কোন দেশ থেকে প্রথমবারের মতো এলএনজি আমদানি শুরু করে?",
+      "options": [
+        "কাতার",
+        "সৌদি আরব",
+        "সংযুক্ত আরব আমিরাত",
+        "ওমান"
+      ],
+      "correct_idx": 0,
+      "short_note": "JnU B Unit -2026 (বৈদেশিক বাণিজ্য ও বিনিয়োগ)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশ এশীয় উন্নয়ন ব্যাংকের সদস্যপদ লাভ করে কত সালে?",
+      "options": [
+        "১৯৫৩",
+        "১৯৭৩",
+        "১৯৮৩",
+        "১৯৯৩"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU C Unit -2025 (ABD - Asian development Bank)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "ঢাকা কতবার রাজধানীর মর্যাদা লাভ করে?",
+      "options": [
+        "২ বার",
+        "৩ বার",
+        "৪ বার",
+        "৫ বার"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2026 (ঢাকা জেলা)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "কত সালে জাতিসংঘ বিশ্ব-সম্মেলন কর্তৃক R2P গৃহীত হয়?",
+      "options": [
+        "২০০১",
+        "২০০৩",
+        "২০০৫",
+        "২০০৭"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU B Unit -2026 (সাধারণ পরিষদ)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশে তৈরি জাহাজ 'স্টেলা ম্যারিস' কোন দেশে রপ্তানি হয়েছে?",
+      "options": [
+        "ফিনল্যান্ড",
+        "ডেনমার্ক",
+        "সুইডেন",
+        "নরওয়ে"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU D Unit-2022 · 37th BCS Preli-2016 (জাহাজ শিল্প)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "২০২৬ সালে শান্তিতে নোবেল পুরস্কার জয়ী-",
+      "options": [
+        "ফ্রান্সিস হ্যালজেন",
+        "নাভানেথেম 'নাভি' পিল্লাই",
+        "শিমন সাকাগুচি",
+        "মেরি ই. ব্রাঙ্কো"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU Fine Arts Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "বাংলাদেশ বিশ্ব বাণিজ্য সংস্থার সদস্যপদ লাভ করে - সনে।",
+      "options": [
+        "১৯৯৪",
+        "১৯৯৫",
+        "১৯৯৩",
+        "১৯৯৬"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU B Unit (বৈদেশিক কার্যক্রম)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "১৬২৬৩ নম্বরে কল করলে যে সেবা পাওয়া যায়?",
+      "options": [
+        "কৃষি",
+        "অ্যাম্বুলেন্স",
+        "ফায়ার সার্ভিস",
+        "পুলিশ"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU B Unit-2019 (বাংলাদেশের জরুরী সেবা নম্বর)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "কোনটি উনসত্তরের গণ-অভ্যুত্থানের পটভূমিতে রচিত উপন্যাস?",
+      "options": [
+        "আগুনের পরশমণি",
+        "পুষ্প, বৃক্ষ ও বিহঙ্গ পুরাণ",
+        "প্রদোষে প্রাকৃতজন",
+        "চিলেকোঠার সেপাই"
+      ],
+      "correct_idx": 3,
+      "short_note": "DU D Unit-2022 · Karmasangsthan Officer-2021 (১৯৬৯ সালের গণঅভ্যুত্থান)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "BRIC বলতে নিম্নলিখিত রাষ্ট্রসমূহ বোঝায়-",
+      "options": [
+        "ব্রাজিল, রাশিয়া, ভারত, চীন",
+        "বাংলাদেশ, রাশিয়া, ভারত, চীন",
+        "ব্রাজিল, রাশিয়া, ইসরাইল, চীন",
+        "ব্রাজিল, রাশিয়া , ইরান , চীন"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU D Unit · BCIC Assistant Manager-2011 (BRICS)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "জাতীয় যুবনীতি ২০২৬ অনুসারে যুবদের বয়সসীমা কত?",
+      "options": [
+        "১২-২৪ বছর",
+        "১৫-২৫ বছর",
+        "১৮-৩৫ বছর",
+        "২০-৩৮ বছর"
+      ],
+      "correct_idx": 2,
+      "short_note": "DU D Unit · ACC – Assistant Director-2020 (বাংলাদেশ সম্পর্কিত বিবিধ তথ্য)",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "“ইউনেস্কো-বাংলাদেশ 'বঙ্গবন্ধু শেখ মুজিবুর রহমান আন্তর্জাতিক পুরস্কার\" যে বিষয়ে ঘোষিত হয়েছে (The \"UNESCO Bangladesh \"Bangabandhu Sheikh Mujibur Rahman' international Prize\" is announced in the field of) -",
+      "options": [
+        "নারীর ক্ষমতায়ন (Women empowerment)",
+        "সমাজকল্যাণ (social welfare)",
+        "দারিদ্র্য দূরীকরণ (poverty eradication)",
+        "সৃষ্টিশীল অর্থনীতি (creative economics)"
+      ],
+      "correct_idx": 3,
+      "short_note": "DU B Unit-2021 · BADC SAE-2022 (UNESCO-United Nations Educational, Scientific and Cultural Organization (ইউনেস্কো))",
+      "is_en": false
+    },
+    {
+      "section": "GK & Maritime Affairs (25)",
+      "question": "খাদ্য ও কৃষি সংস্থার তথ্যানুযায়ী ২০২৬ সালে মৎস্য উৎপাদনে বাংলাদেশের অবস্থান-",
+      "options": [
+        "৫ম",
+        "৩য়",
+        "৪র্থ",
+        "৮ম"
+      ],
+      "correct_idx": 0,
+      "short_note": "খ ইউনিট ২০১৮-২০১৯ · DU B Unit-2019 (বাংলাদেশের প্রাণিজ সম্পদ)",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "যদি দ্বিতীয় স্থানে L কে পরীক্ষা করা হয় তবে কোনটি সত্য?",
+      "options": [
+        "K কে S এর আগে পরীক্ষা করতে হবে",
+        "M কে S এর আগে পরীক্ষা করতে হবে",
+        "T কে K এর পরে পরীক্ষা করতে হবে",
+        "U কে প্রথম স্থানে পরীক্ষা করতে হবে"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2016",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "The school principal has received complaints from parents about bullying in the school yard during recess. He wants to investigate and end this situation as soon as possible, so he has asked the recess aides to watch closely. Which situation should the recess aides report to the principal?",
+      "options": [
+        "A girl is sitting glumly on a bench reading a book and not interacting with her peers",
+        "Four girls are surrounding another girl and seem to have possession of her backpack.",
+        "Two boys are playing a one- on one game of basketball and are arguing over the last basket scored.",
+        "Three boys are huddled over a handheld video game, which isn't supposed to be on school grounds."
+      ],
+      "correct_idx": 2,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "কে বামদিক থেকে চতুর্থ?",
+      "options": [
+        "গ",
+        "ঙ",
+        "ক",
+        "ঘ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2014",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "The day before Yesterday was Saturday. Which day will it be the day after tomorrow?",
+      "options": [
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "Who among the following attends seminar in December?",
+      "options": [
+        "F",
+        "M",
+        "G",
+        "K"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "How many persons attend seminar between G and H?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "নিচের কোন ক্রমটি পরীক্ষার সময়সূচীর জন্য সত্য?",
+      "options": [
+        "L, T, S, K, M, U",
+        "L, U, T, K, S, M",
+        "M, T, S, L, U, K",
+        "S, T, M, K, L, U"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU B Unit-2016",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "নিচের কোনটি অসামঞ্জ্যপূর্ণ?",
+      "options": [
+        "হাতুড়ি",
+        "করাত",
+        "স্ক্র- ড্রাইভার",
+        "টুল বক্স"
+      ],
+      "correct_idx": 3,
+      "short_note": "JU B Unit-2011",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "কে ডান দিক থেকে দ্বিতীয়?",
+      "options": [
+        "ঘ",
+        "ঙ",
+        "গ",
+        "খ"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2014",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "If Reena says, 'Anjali's father Raman is the only son of my father-in-law Ramanand', then now is piyu, who is the sister of Anjali, related to Ramanand?",
+      "options": [
+        "Wife",
+        "Sister",
+        "Grand-daughter",
+        "Daughter"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "Who among the following attends the seminar on 15th November?",
+      "options": [
+        "K",
+        "L",
+        "I",
+        "H"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "প্রশ্নবোধক স্থানে কোন সংখ্যাটি বসবে?",
+      "options": [
+        "7",
+        "9",
+        "11",
+        "3"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU D Unit-2024 · JU D Unit-2023",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "In an archery match, Peter's team got more scores than David's team but not as many as Smith's team. Smith's team got more scores than Taiwa's team. Taiwa's team got less score than David's team. Which team is in second place in the descending order of scores?",
+      "options": [
+        "Smith's team",
+        "Taiwa's team",
+        "Peter's team",
+        "David's team"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "In a party of 98 people, there are twice as many women as children and twice as many children as men. How many children were present?",
+      "options": [
+        "28",
+        "29",
+        "30",
+        "31"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU F Unit-2026",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "যদি KITE = 45 হয়, তবে WILD = কত?",
+      "options": [
+        "72",
+        "40",
+        "48",
+        "29"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU D Unit-2024",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "Find the next number in the series: 3, 6, 12, 24, 48, ?",
+      "options": [
+        "72",
+        "84",
+        "96",
+        "108"
+      ],
+      "correct_idx": 2,
+      "short_note": "প্রতিটি পদ আগেরটির দ্বিগুণ: 48 × 2 = 96।",
+      "is_en": true
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "If BOOK is coded as 43 (sum of letter positions A=1..Z=26), what is the code for PEN?",
+      "options": [
+        "33",
+        "35",
+        "37",
+        "39"
+      ],
+      "correct_idx": 1,
+      "short_note": "P(16) + E(5) + N(14) = 35।",
+      "is_en": true
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "রহিম পূর্ব দিকে ৫ কিমি গিয়ে বামে ঘুরে ১২ কিমি হাঁটল। শুরুর স্থান থেকে তার সরাসরি দূরত্ব কত?",
+      "options": [
+        "১৭ কিমি",
+        "১৩ কিমি",
+        "১৫ কিমি",
+        "১০ কিমি"
+      ],
+      "correct_idx": 1,
+      "short_note": "পিথাগোরাস ত্রয়ী (5, 12, 13): √(25 + 144) = √169 = 13 কিমি।",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "Odd one out: নিচের কোনটি অন্য তিনটি থেকে আলাদা?",
+      "options": [
+        "চট্টগ্রাম বন্দর",
+        "মোংলা বন্দর",
+        "পায়রা বন্দর",
+        "বেনাপোল স্থলবন্দর"
+      ],
+      "correct_idx": 3,
+      "short_note": "প্রথম তিনটি সমুদ্রবন্দর, আর বেনাপোল স্থলবন্দর।",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "একটি পণ্য ৫০০ টাকায় কিনে ২০% লাভে বিক্রি করলে বিক্রয়মূল্য কত হবে?",
+      "options": [
+        "৫২০ টাকা",
+        "৫৫০ টাকা",
+        "৬০০ টাকা",
+        "৬২০ টাকা"
+      ],
+      "correct_idx": 2,
+      "short_note": "৫০০-এর ২০% = ১০০ টাকা; বিক্রয়মূল্য = ৫০০ + ১০০ = ৬০০ টাকা।",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "যদি গতকালের আগের দিন রবিবার হয়, তবে আগামীকালের পরের দিন কী বার হবে?",
+      "options": [
+        "বুধবার",
+        "বৃহস্পতিবার",
+        "শুক্রবার",
+        "শনিবার"
+      ],
+      "correct_idx": 1,
+      "short_note": "রবি(গতকালের আগে) → সোম(গতকাল) → মঙ্গল(আজ) → বুধ(আগামীকাল) → বৃহস্পতি(তার পরদিন)।",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "SHIP : PORT :: AIRCRAFT : ?",
+      "options": [
+        "RAILWAY",
+        "RUNWAY / AIRPORT",
+        "HIGHWAY",
+        "CANAL"
+      ],
+      "correct_idx": 1,
+      "short_note": "জাহাজ যেমন বন্দরে (Port) থামে, উড়োজাহাজ তেমনি বিমানবন্দরে/রানওয়েতে থামে।",
+      "is_en": true
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "ঘড়িতে দুপুর ৩টা বাজে। ঘণ্টার কাঁটা ও মিনিটের কাঁটার মধ্যবর্তী কোণ কত ডিগ্রি?",
+      "options": [
+        "৬০°",
+        "৭৫°",
+        "৯০°",
+        "১২০°"
+      ],
+      "correct_idx": 2,
+      "short_note": "৩ × ৩০° = ৯০° (মিনিটের কাঁটা ১২-তে, ঘণ্টার কাঁটা ৩-এ)।",
+      "is_en": false
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "Statement: All judges are lawyers. Some lawyers are poets. Which conclusion definitely follows?",
+      "options": [
+        "All judges are poets.",
+        "Some judges are poets.",
+        "Some lawyers are judges.",
+        "No poet is a judge."
+      ],
+      "correct_idx": 2,
+      "short_note": "সকল বিচারক আইনজীবী হলে অবশ্যই কিছু আইনজীবী বিচারক। অন্যগুলো নিশ্চিত নয়।",
+      "is_en": true
+    },
+    {
+      "section": "Analytical Ability & Critical Reasoning (25)",
+      "question": "A, B, C, D, E পাঁচজন এক সারিতে বসে আছে। B আছে A-এর ডানে, C আছে সবার বাঁয়ে, E আছে সবার ডানে। মাঝখানে (৩য় স্থানে) কে বসে আছে যদি D, B-এর ডানে থাকে?",
+      "options": [
+        "A",
+        "B",
+        "D",
+        "C"
+      ],
+      "correct_idx": 1,
+      "short_note": "ক্রমটি হলো: C - A - B - D - E → মাঝখানে (৩য় স্থানে) B।",
+      "is_en": false
+    }
+  ]
+}

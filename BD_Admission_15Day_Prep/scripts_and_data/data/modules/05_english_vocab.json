@@ -1,0 +1,2037 @@
+{
+  "id": "05_english_vocab",
+  "output_md": "02_English/02_Vocab_Prepositions_Idioms.md",
+  "title": "Vocabulary, Prepositions, Idioms ও Analogies",
+  "subject": "English",
+  "exam_targets": [
+    "JnU-B",
+    "JU-C",
+    "BUP-FASS",
+    "BMU-FMGP"
+  ],
+  "tier": 1,
+  "study_day": 4,
+  "est_minutes": 85,
+  "tags": [
+    "bd-admission",
+    "english",
+    "vocab",
+    "bup-fass",
+    "jnu-b",
+    "tier-1"
+  ],
+  "intro_eli5": "ভর্তি পরীক্ষায় Vocabulary অংশে ডিকশনারি মুখস্থ করে কেউ পাস করে না — জয়ী হয় তারা যারা হাই-রিপিট preposition জোড়া, বানান-ফাঁদ, বাগধারা (idiom), আর analogy-র সম্পর্ক চিনে রাখে। BUP FASS ও BMU-তে যেমন Analogy ও Phrase প্রিয়, তেমনি JnU ও JU-তে Appropriate Preposition আর Spelling থেকে সরাসরি প্রশ্ন আসে। এই ৩০টা Super-MCQ ও ৩টা চিট-টেবিল দিয়ে পুরো অংশটা জয় করো।",
+  "reference_tables": [
+    {
+      "title": "Confused Prepositions Table (একই শব্দের ভিন্ন Preposition = ভিন্ন অর্থ)",
+      "headers": [
+        "মূল শব্দ",
+        "Preposition + অর্থ ১",
+        "Preposition + অর্থ ২",
+        "অন্যান্য গুরুত্বপূর্ণ রূপ"
+      ],
+      "rows": [
+        [
+          "die",
+          "die OF (রোগ/ক্ষুধা/তৃষ্ণা): died of cholera",
+          "die FROM (অতিরিক্ত খাটুনি/কারণ/ক্ষত): died from overwork",
+          "die FOR (দেশ/আদর্শ), die BY (দুর্ঘটনা/বিষ/অস্ত্র), die IN (শান্তিতে/যুদ্ধে)"
+        ],
+        [
+          "blind",
+          "blind OF / IN (চোখে অন্ধ): blind of one eye",
+          "blind TO (দোষ দেখেও না দেখা): blind to his son's faults",
+          "—"
+        ],
+        [
+          "good",
+          "good AT (দক্ষ): good at English",
+          "good FOR (উপকারী): good for health",
+          "good TO (সদয়): good to the poor"
+        ],
+        [
+          "made",
+          "made OF (উপাদান দেখা যায়): ring made of gold",
+          "made FROM (উপাদান বদলে যায়): bread made from wheat",
+          "made IN (তৈরির দেশ), made BY (নির্মাতা)"
+        ],
+        [
+          "look",
+          "look INTO (তদন্ত করা)",
+          "look AFTER (দেখাশোনা করা)",
+          "look UP (খোঁজা), look DOWN UPON (ঘৃণা করা)"
+        ],
+        [
+          "agree / comply / abide",
+          "agree WITH (ব্যক্তি), agree TO (প্রস্তাব)",
+          "comply WITH (মেনে চলা), abide BY (নিয়ম মানা)",
+          "adhere TO (অটল থাকা), abstain FROM (বিরত থাকা)"
+        ],
+        [
+          "senior / prefer",
+          "senior TO (বড়; than নয়!)",
+          "prefer TO (পছন্দ করা; than নয়!)",
+          "junior TO, superior TO, prior TO, addicted TO"
+        ],
+        [
+          "congratulate / capable",
+          "congratulate ON (সফলতায় অভিনন্দন; for নয়!)",
+          "capable OF + V-ing (সক্ষম)",
+          "devoid OF (বর্জিত), indifferent TO (উদাসীন), envious OF (ঈর্ষান্বিত)"
+        ]
+      ]
+    },
+    {
+      "title": "Top 20 Spelling Traps (সহজ Memory Trick-সহ)",
+      "headers": [
+        "সঠিক বানান",
+        "মনে রাখার সহজ কৌশল",
+        "কমন ভুল বানান"
+      ],
+      "rows": [
+        [
+          "accommodate",
+          "দুই c, দুই m (two cots, two mattresses)",
+          "acommodate / accomodate"
+        ],
+        [
+          "millennium",
+          "দুই l, দুই n (1000 বছর — বড় তাই double)",
+          "milennium / millenium"
+        ],
+        [
+          "embarrassment",
+          "দুই r, দুই s (লজ্জায় দুটি হাত ও দুটি চোখ ঢাকে)",
+          "embarassment / embarrasment"
+        ],
+        [
+          "lieutenant",
+          "Lie + u + ten + ant (মিথ্যা-তুমি-দশ-পিঁপড়া)",
+          "liutenant / leutenant"
+        ],
+        [
+          "committee",
+          "m-t-e তিনটাই জোড়া: com-mit-tee (mm, tt, ee)",
+          "comittee / commitee"
+        ],
+        [
+          "bureau",
+          "b-u-r-e-a-u (শেষের চারটা b-u + r-eau ফরাসি ছাঁচ)",
+          "buro / bureu"
+        ],
+        [
+          "privilege",
+          "pri-vi-lege (শেষে d নেই, দুটি i আছে)",
+          "priviledge / privelege"
+        ],
+        [
+          "necessary",
+          "এক c, দুই s (1 Collar, 2 Sleeves = একটা শার্ট!)",
+          "neccessary / necesary"
+        ],
+        [
+          "maintenance",
+          "main + TEN + ance (t-a-i-n নয়, শুধু t-e-n!)",
+          "maintainance / maintenence"
+        ],
+        [
+          "questionnaire",
+          "question + n + aire (n দুবার!)",
+          "questionaire / questioniare"
+        ],
+        [
+          "acquaintance",
+          "ac-quain-tance (quain মনে রাখো)",
+          "acquitence / acquentance"
+        ],
+        [
+          "exaggerate",
+          "ex + ag + ger + ate (দুই g, এক r)",
+          "exagerate / exaggarate"
+        ],
+        [
+          "assassination",
+          "ass + ass + i + nation (গাধা+গাধা+আমি+জাতি!)",
+          "assasination / assacination"
+        ],
+        [
+          "indispensable",
+          "in + dis + pen + sable (শেষে -able, -ible নয়)",
+          "indispensible / indespensable"
+        ],
+        [
+          "separate",
+          "sep-A-rat-e (ভেতরে একটা 'a rat' লুকিয়ে আছে!)",
+          "seperate / separete"
+        ],
+        [
+          "receive",
+          "i before e EXCEPT after c (c-এর পর ei)",
+          "recieve / receve"
+        ],
+        [
+          "psychology",
+          "p নীরব + sycho + logy",
+          "sychology / psycology"
+        ],
+        [
+          "bureaucracy",
+          "bureau + cracy (আমলাতন্ত্র)",
+          "burocracy / bureaucrasy"
+        ],
+        [
+          "parallel",
+          "মাঝখানে দুইটা l একদম সমান্তরাল লাইনের মতো",
+          "paralell / parralel"
+        ],
+        [
+          "cemetery",
+          "তিনটা e আছে, কোনো a নেই (c-E-m-E-t-E-ry)",
+          "cemetry / cemetary"
+        ]
+      ]
+    },
+    {
+      "title": "Top 15 Idioms & Phrases (ভর্তি পরীক্ষায় বারবার আসে)",
+      "headers": [
+        "Idiom / Phrase",
+        "সহজ বাংলা অর্থ",
+        "ইংরেজি মিনি-অর্থ"
+      ],
+      "rows": [
+        [
+          "Once in a blue moon",
+          "কদাচিৎ / কালেভদ্রে",
+          "very rarely"
+        ],
+        [
+          "Burn the midnight oil",
+          "রাত জেগে পড়া বা কাজ করা",
+          "study/work late into the night"
+        ],
+        [
+          "At daggers drawn",
+          "সাপে-নেউলে / ঘোর শত্রুতা",
+          "bitterly hostile"
+        ],
+        [
+          "White elephant",
+          "কাজের চেয়ে খরচ বেশি এমন জিনিস",
+          "costly but useless possession"
+        ],
+        [
+          "Bone of contention",
+          "বিবাদের মূল কারণ",
+          "cause of dispute/quarrel"
+        ],
+        [
+          "Crocodile tears",
+          "মায়াকান্না (নকল দুঃখ)",
+          "pretended/insincere sorrow"
+        ],
+        [
+          "Achilles' heel",
+          "একমাত্র দুর্বল জায়গা",
+          "fatal/weak point"
+        ],
+        [
+          "Dog days",
+          "ভীষণ গরমের দিন",
+          "extremely hot weather"
+        ],
+        [
+          "Maiden speech",
+          "জীবনের প্রথম বক্তৃতা",
+          "first public speech"
+        ],
+        [
+          "Sit on the fence",
+          "নিরপেক্ষ থাকা (পক্ষ না নেওয়া)",
+          "remain neutral"
+        ],
+        [
+          "Pros and cons",
+          "ভালো-মন্দ / সুবিধা-অসুবিধা",
+          "advantages and disadvantages"
+        ],
+        [
+          "Break a leg",
+          "শুভকামনা জানানো (থিয়েটারে)",
+          "good luck"
+        ],
+        [
+          "Gift of the gab",
+          "চমৎকার কথা বলার ক্ষমতা",
+          "fluency of speech"
+        ],
+        [
+          "Soft soap",
+          "স্বার্থসিদ্ধির জন্য তোষামোদ",
+          "flattery for some purpose"
+        ],
+        [
+          "Under the weather",
+          "সামান্য অসুস্থ লাগা",
+          "slightly unwell"
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "qid": "E2-01",
+      "tier": 1,
+      "exam_badges": [
+        "JU D Unit-2014"
+      ],
+      "repeat_count": 8,
+      "subtopic": "Appropriate Prepositions (die)",
+      "question": "He died ___ cholera.",
+      "options": [
+        "from",
+        "with",
+        "of",
+        "by"
+      ],
+      "correct_idx": 2,
+      "eli5": "ইংরেজিতে 'মারা যাওয়া' (die) verb-এর পর কারণ ভেদে preposition বদলে যায়! রোগ, ক্ষুধা বা তৃষ্ণার কারণে ভেতর থেকে মারা গেলে বসে **die of** (যেমন cholera, cancer, fever, hunger)। আর বাইরের আঘাত বা অতিরিক্ত খাটুনিতে হলে die from, দুর্ঘটনায় বা অস্ত্রের আঘাতে হলে die by, আর দেশের জন্য হলে die for।",
+      "option_autopsy": [
+        "from: অতিরিক্ত খাটুনি বা ক্ষত/বিষক্রিয়ার প্রভাবে মারা গেলে বসে (যেমন died from overwork / a wound), রোগের নামে নয়।",
+        "with: এর অর্থ 'কোনো কিছুর সাথে'; মৃত্যুর কারণ বোঝাতে ব্যবহৃত হয় না।",
+        "of: সঠিক উত্তর! রোগের কারণে মৃত্যু = die of (cholera/cancer/malaria)।",
+        "by: দুর্ঘটনা, আত্মহত্যা বা অস্ত্রের কারণে মৃত্যু হলে বসে (যেমন died by accident, BUP FST-2018)।"
+      ],
+      "family_table": {
+        "title": "Die-এর ৫টি মহা-গুরুত্বপূর্ণ Preposition",
+        "headers": [
+          "Phrase",
+          "মৃত্যুর ধরন",
+          "উদাহরণ"
+        ],
+        "rows": [
+          [
+            "die of",
+            "রোগ, ক্ষুধা, তৃষ্ণা",
+            "He died of fever / cholera."
+          ],
+          [
+            "die from",
+            "অতিরিক্ত খাটুনি / ক্ষত",
+            "She died from overwork."
+          ],
+          [
+            "die by",
+            "দুর্ঘটনা / বিষ / অস্ত্র",
+            "He died by accident."
+          ],
+          [
+            "die for",
+            "দেশ বা মহৎ উদ্দেশ্য",
+            "Martyrs died for the country."
+          ],
+          [
+            "die in",
+            "শান্তিতে / যুদ্ধে / দারিদ্র্যে",
+            "He died in peace / in battle."
+          ]
+        ]
+      },
+      "trap_alert": "দুটো প্রশ্ন সবসময় গুলিয়ে যায়: 'died ___ cholera' = OF, কিন্তু 'died ___ accident' = BY, আর 'died ___ fever' কখনো 'from' দিয়ে ভুল অপশন হিসেবে দেওয়া হয় (DU Humanities 2026-এও 'died from fever' ভুল বাক্য হিসেবে ছিল!)।"
+    },
+    {
+      "qid": "E2-02",
+      "tier": 1,
+      "exam_badges": [
+        "DCU C Unit-2023"
+      ],
+      "repeat_count": 28,
+      "subtopic": "Appropriate Prepositions (congratulate)",
+      "question": "She congratulated me ___ my success.",
+      "options": [
+        "on",
+        "about",
+        "at",
+        "by"
+      ],
+      "correct_idx": 0,
+      "eli5": "বাংলায় আমরা বলি 'সফলতার **জন্য** অভিনন্দন', তাই মাথায় চলে আসে 'for'! কিন্তু ইংরেজরা সফলতাকে একটা মঞ্চের মতো ভাবে যার **ওপর** দাঁড়িয়ে তুমি অভিনন্দন পাচ্ছো — তাই ফিক্সড নিয়ম হলো **congratulate someone ON something**। কখনো for বা about বসাবে না!",
+      "option_autopsy": [
+        "on: সঠিক উত্তর! congratulate + ব্যক্তি + on + সফলতা/অর্জন।",
+        "about: কথাবার্তা/আলোচনার জন্য বসে (talk about), অভিনন্দনের জন্য নয়।",
+        "at: সময় বা স্থানের জন্য বসে; congratulate-এর সাথে মেলে না।",
+        "by: মাধ্যম বা কর্তা বোঝায়; এখানে অপ্রাসঙ্গিক।"
+      ],
+      "family_table": {
+        "title": "বাংলা শুনে ভুল Preposition বসাই এমন ৪টি শব্দ",
+        "headers": [
+          "সঠিক জোড়া",
+          "বাংলা শুনে যা ভুল বসাই",
+          "সঠিক উদাহরণ"
+        ],
+        "rows": [
+          [
+            "congratulate ON",
+            "for (ভুল!)",
+            "He congratulated me on winning."
+          ],
+          [
+            "depend / rely ON",
+            "upon/in (ঠিক নয় শুধু in)",
+            "Success depends on hard work."
+          ],
+          [
+            "insist ON",
+            "for/to (ভুল!)",
+            "She insisted on paying."
+          ],
+          [
+            "pride oneself ON / proud OF",
+            "for (ভুল!)",
+            "He is proud of his roots."
+          ]
+        ]
+      },
+      "trap_alert": "অপশনে 'for' থাকলে তাড়াহুড়োয় সবাই দাগিয়ে আসে — কারণ 'for my success' শুনতে খুব বাংলা-ঘেঁষা! মনে রেখো: 'congratulate = ON' (জয়ের ওপর)।"
+    },
+    {
+      "qid": "E2-03",
+      "tier": 1,
+      "exam_badges": [
+        "BUP FASS-2016",
+        "26th BCS Preli-2004"
+      ],
+      "repeat_count": 25,
+      "subtopic": "Appropriate Prepositions (devoid of)",
+      "question": "The man is devoid ___ common sense.",
+      "options": [
+        "in",
+        "from",
+        "about",
+        "of"
+      ],
+      "correct_idx": 3,
+      "eli5": "'devoid' মানে 'সম্পূর্ণ শূন্য বা বর্জিত' (empty of / lacking)। ভাবো 'empty OF' আর 'devoid OF' একদম একই পরিবারের সদস্য! তাই 'সাধারণ জ্ঞান শূন্য' বলতে হলে অবশ্যই **devoid of common sense** বলতে হবে।",
+      "option_autopsy": [
+        "in: অবস্থানের preposition; devoid-এর সাথে কখনো বসে না।",
+        "from: দূরে থাকা বোঝায় (abstain from); devoid-এর ফিক্সড জোড়া হলো of।",
+        "about: বিষয় বোঝায়; devoid-এর ক্ষেত্রে ভুল।",
+        "of: সঠিক উত্তর! devoid of = সম্পূর্ণ বর্জিত/শূন্য।"
+      ],
+      "family_table": {
+        "title": "'OF' নেয় এমন হাই-রিপিট Adjective পরিবার",
+        "headers": [
+          "Adjective + OF",
+          "সহজ বাংলা অর্থ",
+          "সঠিক উদাহরণ"
+        ],
+        "rows": [
+          [
+            "devoid of",
+            "সম্পূর্ণ বর্জিত / শূন্য",
+            "devoid of common sense"
+          ],
+          [
+            "capable of",
+            "সক্ষম (+ V-ing)",
+            "capable of doing it"
+          ],
+          [
+            "envious / jealous of",
+            "ঈর্ষান্বিত",
+            "envious of her fame"
+          ],
+          [
+            "deprived of",
+            "বঞ্চিত",
+            "deprived of rights"
+          ],
+          [
+            "aware / conscious of",
+            "সচেতন",
+            "aware of the danger"
+          ]
+        ]
+      },
+      "trap_alert": "অভাব বা বিচ্ছিন্নতা শুনেই অনেকে 'from' দাগিয়ে দেয় (devoid from)। মাথায় গেঁথে রাখো: 'empty of = devoid of = deprived of' — সবগুলোই **OF** নেয়!"
+    },
+    {
+      "qid": "E2-04",
+      "tier": 1,
+      "exam_badges": [
+        "JU C Specialized-2013"
+      ],
+      "repeat_count": 10,
+      "subtopic": "Appropriate Prepositions (indifferent to)",
+      "question": "A good student is never indifferent ___ his study.",
+      "options": [
+        "to",
+        "in",
+        "of",
+        "from"
+      ],
+      "correct_idx": 0,
+      "eli5": "'indifferent' মানে 'উদাসীন' (কোনো আগ্রহ না দেখানো)। বাংলায় বলি 'পড়াশোনার **প্রতি** উদাসীন' — এই 'প্রতি' বোঝাতে ইংরেজিতে বসে **to**! একইভাবে senior to, junior to, allergic to, susceptible to — সবগুলোর পরই 'to' বসে।",
+      "option_autopsy": [
+        "to: সঠিক উত্তর! indifferent to = কোনো কিছুর প্রতি উদাসীন।",
+        "in: 'interested IN' হলে হতো (আগ্রহী), কিন্তু 'indifferent' (উদাসীন) নেয় 'to'।",
+        "of: devoid/capable-এ বসে, indifferent-এ নয়।",
+        "from: 'different FROM' হলে ঠিক হতো! দেখো কত্ত বড় ফাঁদ!"
+      ],
+      "family_table": {
+        "title": "বিপরীত/সদৃশ শব্দে Preposition-এর চমক!",
+        "headers": [
+          "জোড়া",
+          "Preposition",
+          "উদাহরণ"
+        ],
+        "rows": [
+          [
+            "different (ভিন্ন)",
+            "from",
+            "This book is different from yours."
+          ],
+          [
+            "indifferent (উদাসীন)",
+            "to",
+            "He is indifferent to praise."
+          ],
+          [
+            "interested (আগ্রহী)",
+            "in",
+            "He has no interest in music."
+          ],
+          [
+            "susceptible / addicted (সংবেদনশীল/আসক্ত)",
+            "to",
+            "His words are susceptible to flattery."
+          ]
+        ]
+      },
+      "trap_alert": "'different FROM' আর 'indifferent TO' — মাত্র দুটো অক্ষর (in-) জুড়ে দেওয়ায় preposition বদলে গেল! এ ছাড়াও 'senior/junior/prefer' সবসময় **TO** নেয়, 'than' নয়!"
+    },
+    {
+      "qid": "E2-05",
+      "tier": 1,
+      "exam_badges": [
+        "JnU C Unit -2025"
+      ],
+      "repeat_count": 5,
+      "subtopic": "Appropriate Prepositions (capable of)",
+      "question": "He is not capable ___ completing the task alone.",
+      "options": [
+        "for",
+        "of",
+        "to",
+        "in"
+      ],
+      "correct_idx": 1,
+      "eli5": "এখানে দুটো সংকেত একসাথে আছে! (১) শূন্যস্থানের পর 'completing' (V-ing) আছে — তাই 'to' বাদ (সাধারণ infinitive)। (২) 'capable' শব্দের ফিক্সড preposition হলো **of** (capable of + V-ing = কিছু করতে সক্ষম)। সমার্থক শব্দ 'able' হলে কিন্তু 'able TO + V1' হতো!",
+      "option_autopsy": [
+        "for: উদ্দেশ্য বোঝায়; capable-এর পর for কখনোই বসে না।",
+        "of: সঠিক উত্তর! capable of + V-ing (completing)।",
+        "to: 'able to complete' ঠিক, কিন্তু 'capable to' ভুল ইংরেজি!",
+        "in: সফল হওয়ার ক্ষেত্রে 'succeed in' বসে, capable-এ নয়।"
+      ],
+      "family_table": {
+        "title": "সক্ষমতা/সাহায্যের জোড়া Preposition",
+        "headers": [
+          "শব্দ",
+          "Preposition + পরের রূপ",
+          "উদাহরণ"
+        ],
+        "rows": [
+          [
+            "capable",
+            "OF + V-ing",
+            "capable of solving the puzzle"
+          ],
+          [
+            "able / unable",
+            "TO + V1",
+            "able to solve the puzzle"
+          ],
+          [
+            "good (দক্ষ)",
+            "AT + V-ing / noun",
+            "good at speaking English"
+          ],
+          [
+            "prevent / stop",
+            "FROM + V-ing",
+            "prevented me from entering"
+          ]
+        ]
+      },
+      "trap_alert": "'able to do' পড়ে এসে সবাই তাড়াহুড়োয় 'capable to' লিখে ফেলে — বিশাল ভুল! ছন্দ মনে রাখো: 'Able = TO + V1, Capable = OF + V-ing'!"
+    },
+    {
+      "qid": "E2-06",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Appropriate Prepositions (abide by / comply with / abstain from)",
+      "question": "Students must abide ___ the rules of the university.",
+      "options": [
+        "with",
+        "to",
+        "from",
+        "by"
+      ],
+      "correct_idx": 3,
+      "eli5": "ইংরেজিতে 'নিয়ম মেনে চলা' বোঝাতে ৩টা দারুণ শব্দ আছে, আর প্রত্যেকের আলাদা আলাদা বন্ধু (preposition) আছে! **abide BY**, **comply WITH**, আর **adhere TO**! বাংলা অর্থ এক হলেও কার সাথে কে বসবে তা ১০০% ফিক্সড। তাই এখানে 'abide' আছে বলে উত্তর হবে **by**।",
+      "option_autopsy": [
+        "with: 'comply with' হলে ঠিক হতো (এবং abide with মানে কারও সাথে থাকা), নিয়মের সাথে নয়।",
+        "to: 'adhere to' বা 'stick to' হলে ঠিক হতো, abide-এর সাথে নয়।",
+        "from: 'abstain from' মানে বিরত থাকা (যেমন abstain from smoking) — পুরো উল্টো অর্থ!",
+        "by: সঠিক উত্তর! abide by = নিয়ম/সিদ্ধান্ত মেনে চলা।"
+      ],
+      "family_table": {
+        "title": "'মেনে চলা' ও 'বিরত থাকা' ফ্যামিলি প্যাক",
+        "headers": [
+          "Verb + Preposition",
+          "বাংলা অর্থ",
+          "সঠিক উদাহরণ"
+        ],
+        "rows": [
+          [
+            "abide by",
+            "মেনে চলা (নিয়ম)",
+            "abide by the rules"
+          ],
+          [
+            "comply with",
+            "মেনে চলা (আদেশ/নীতি)",
+            "comply with the law"
+          ],
+          [
+            "adhere to",
+            "অটলভাবে মেনে চলা",
+            "adhere to principles"
+          ],
+          [
+            "abstain from",
+            "বিরত থাকা (বদ-অভ্যাস)",
+            "abstain from smoking"
+          ],
+          [
+            "yield to",
+            "নতি স্বীকার করা",
+            "never yield to pressure"
+          ]
+        ]
+      },
+      "trap_alert": "'abide' আর 'comply' দুটোরই অর্থ মেনে চলা বলে পরীক্ষক abide-এর সাথে 'with' আর comply-এর সাথে 'by' মিশিয়ে দেয়! শর্টকাট: 'A-B = Abide By, C-W = Comply With'!"
+    },
+    {
+      "qid": "E2-07",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Appropriate Prepositions (blind to / senior to / good at)",
+      "question": "He is blind ___ his son's faults.",
+      "options": [
+        "of",
+        "to",
+        "in",
+        "by"
+      ],
+      "correct_idx": 1,
+      "eli5": "এখানে 'অন্ধ' মানে আসলেই চোখ নষ্ট নয় — মানে 'ছেলের দোষ দেখেও না দেখা'! মনে রাখার দারুণ ট্রিক: সত্যিকারের **চোখে** অন্ধ হলে **blind of / in** (যেমন blind of one eye)। কিন্তু **দোষ-ত্রুটির প্রতি** উদাসীন বা না দেখার ভান করলে বসে **blind to**!",
+      "option_autopsy": [
+        "of: এটি শারীরিকভাবে চোখে অন্ধ বোঝায় (blind of one eye); দোষ না দেখার অর্থে নয়।",
+        "to: সঠিক উত্তর! blind to = কারও দোষ বা বাস্তবতা দেখেও না দেখা।",
+        "in: শারীরিকভাবে চোখে অন্ধ বোঝাতে 'blind in the left eye' হয়; দোষের ক্ষেত্রে নয়।",
+        "by: blind-এর সাথে by বসে না।"
+      ],
+      "family_table": {
+        "title": "চোখ-ধাঁধানো ডাবল Preposition জোড়া",
+        "headers": [
+          "Adjective",
+          "বাস্তব / শারীরিক",
+          "মানসিক / রূপক"
+        ],
+        "rows": [
+          [
+            "blind",
+            "blind OF / IN (চোখে অন্ধ)",
+            "blind TO (দোষ না দেখা)"
+          ],
+          [
+            "deaf",
+            "deaf OF (কানে বধির)",
+            "deaf TO (অনুরোধ না শোনা)"
+          ],
+          [
+            "good",
+            "good AT (কোনো কাজে দক্ষ)",
+            "good FOR (স্বাস্থ্যের জন্য উপকারী)"
+          ],
+          [
+            "senior / prefer",
+            "senior TO (বয়স/পদে বড়)",
+            "prefer X TO Y (বেশি পছন্দ)"
+          ]
+        ]
+      },
+      "trap_alert": "পরীক্ষার হলে 'blind' দেখলেই 'of' দাগিয়ো না! আগে দেখো পরের শব্দটা চোখ (eye) নাকি দোষ (faults/reality) — 'eye = of/in', 'faults = to'!"
+    },
+    {
+      "qid": "E2-08",
+      "tier": 1,
+      "exam_badges": [
+        "BRU C Unit",
+        "12th BCS Preli-1991",
+        "18th NTRCA College-2024"
+      ],
+      "repeat_count": 47,
+      "subtopic": "Appropriate Prepositions (by watch / in ink / with instrument)",
+      "question": "Now it is ten o'clock ___ my watch.",
+      "options": [
+        "in",
+        "from",
+        "by",
+        "on"
+      ],
+      "correct_idx": 2,
+      "eli5": "এটা বাংলার ইতিহাসে সবচেয়ে বেশি ৪৭ বার আসা প্রশ্ন! বাংলায় আমরা বলি 'আমার ঘড়ি**তে** ১০টা বাজে', তাই 'in' বা 'on' বসাতে ইচ্ছা করে। কিন্তু ইংরেজিতে ঘড়ি অনুসারে সময় বলার একমাত্র ফিক্সড নিয়ম হলো **by my watch**! মানে ঘড়িটির হিসাব **অনুযায়ী** দশটা বাজে।",
+      "option_autopsy": [
+        "in: কালিতে লিখলে 'in ink' বসে, ঘড়িতে সময় বোঝাতে 'in' ভুল।",
+        "from: শুরুর সময় বোঝাতে বসে, ঘড়ির সময়ের ক্ষেত্রে নয়।",
+        "by: সঠিক উত্তর! সময় পরিমাপের ফিক্সড ফ্রেজ: by my watch।",
+        "on: সাধারণ তলের ওপর বোঝায়; ঘড়িতে সময় বলতে ভুল।"
+      ],
+      "family_table": {
+        "title": "মাধ্যম/উপকরণের ৪টি সুপার-রিপিট Preposition",
+        "headers": [
+          "বাক্যের ছাঁচ",
+          "Preposition",
+          "উদাহরণ (রিয়েল PYQ)"
+        ],
+        "rows": [
+          [
+            "ঘড়ি অনুযায়ী সময়",
+            "BY",
+            "It is ten o'clock by my watch."
+          ],
+          [
+            "কালিতে লেখা",
+            "IN",
+            "I have written it in ink."
+          ],
+          [
+            "যন্ত্র/অস্ত্র দিয়ে কাজ",
+            "WITH",
+            "I killed the fly with a newspaper."
+          ],
+          [
+            "ব্যক্তি/কর্তার দ্বারা কাজ",
+            "BY",
+            "The letter was written by Rina."
+          ]
+        ]
+      },
+      "trap_alert": "দুটো চরম ফাঁদ: 'write ___ ink' = IN (কিন্তু 'write ___ a pen' = WITH!), এবং '___ my watch' = BY (কখনোই in বা on নয়)।"
+    },
+    {
+      "qid": "E2-09",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Phrasal Verbs (put)",
+      "question": "We had to ___ the meeting because of heavy rain.",
+      "options": [
+        "put off",
+        "put out",
+        "put on",
+        "put up with"
+      ],
+      "correct_idx": 0,
+      "eli5": "ইংরেজিতে একই 'put'-এর সাথে ছোট্ট একটা শব্দ বদলালেই পুরো অর্থ উল্টে যায়! ভাবো: মিটিংটা বৃষ্টির কারণে **স্থগিত** করা হলো। স্থগিত করার ফিক্সড phrasal verb হলো **put off** (= postpone)। আর আগুন নেভাতে হলে put out, পোশাক পরতে হলে put on, আর বিরক্তি সহ্য করতে হলে put up with!",
+      "option_autopsy": [
+        "put off: সঠিক উত্তর! put off = স্থগিত করা / পিছিয়ে দেওয়া (postpone)।",
+        "put out: এর অর্থ আগুন বা বাতি নেভানো (যেমন put out the fire); মিটিং নেভানো হয় না।",
+        "put on: এর অর্থ পোশাক পরা বা ওজন বাড়ানো (put on a jacket)।",
+        "put up with: এর অর্থ সহ্য করা (tolerate); বৃষ্টির কারণে মিটিং সহ্য করা অর্থহীন।"
+      ],
+      "family_table": {
+        "title": "PUT Phrasal Verb ফ্যামিলি (সব ৪টা মাস্ট-নো)",
+        "headers": [
+          "Phrasal Verb",
+          "সহজ বাংলা অর্থ",
+          "ইংরেজি সমার্থক"
+        ],
+        "rows": [
+          [
+            "put off",
+            "স্থগিত করা / পিছিয়ে দেওয়া",
+            "postpone / delay"
+          ],
+          [
+            "put out",
+            "আগুন/বাতি নেভানো",
+            "extinguish"
+          ],
+          [
+            "put up with",
+            "সহ্য করা",
+            "tolerate / endure"
+          ],
+          [
+            "put on",
+            "পরিধান করা / বাড়ানো",
+            "wear / gain"
+          ],
+          [
+            "put down",
+            "লিখে রাখা / দমন করা",
+            "write down / suppress"
+          ]
+        ]
+      },
+      "trap_alert": "'put off' (স্থগিত) আর 'call off' (বাতিল)-এর পার্থক্য মনে রেখো! আর 'put up with' পরীক্ষায় সরাসরি synonym প্রশ্নে আসে (= tolerate)!"
+    },
+    {
+      "qid": "E2-10",
+      "tier": 1,
+      "exam_badges": [
+        "BRU C Unit"
+      ],
+      "repeat_count": 8,
+      "subtopic": "Phrasal Verbs (call)",
+      "question": "The Ambassador called ___ the President.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "off"
+      ],
+      "correct_idx": 2,
+      "eli5": "এখানে 'call' মানে ফোনে ডাকা নয় — মানে **সাক্ষাৎ করা** (visit)! আর 'সাক্ষাৎ করার' জায়গা না মানুষ, সেটাই আসল সূত্র: কোনো **ব্যক্তির** সাথে দেখা করলে **call ON**, আর কোনো **স্থানে** (যেমন কারও বাড়িতে বা অফিসে) গেলে **call AT**। রাষ্ট্রপতি একজন ব্যক্তি, তাই উত্তর হবে call on!",
+      "option_autopsy": [
+        "at: কোনো জায়গায় গেলে বসে (called at his office), সরাসরি ব্যক্তির সাথে নয়।",
+        "in: কাউকে ভেতরে বা সাহায্য করতে ডেকে আনা (call in a doctor)।",
+        "on: সঠিক উত্তর! call on = কোনো ব্যক্তির সাথে আনুষ্ঠানিকভাবে সাক্ষাৎ করা।",
+        "off: বাতিল করা (call off the strike); রাষ্ট্রপতিকে বাতিল করা যায় না!"
+      ],
+      "family_table": {
+        "title": "CALL Phrasal Verb ফ্যামিলি (সবগুলো হাই-রিপিট)",
+        "headers": [
+          "Phrasal Verb",
+          "সহজ বাংলা অর্থ",
+          "উদাহরণ"
+        ],
+        "rows": [
+          [
+            "call on",
+            "ব্যক্তির সাথে দেখা করা",
+            "He called on the President."
+          ],
+          [
+            "call at",
+            "কোনো স্থানে দেখা করা",
+            "She called at my house."
+          ],
+          [
+            "call off",
+            "বাতিল করা (cancel)",
+            "They called off the match."
+          ],
+          [
+            "call in",
+            "ডেকে আনা (সাহায্যের জন্য)",
+            "Please call in a doctor."
+          ],
+          [
+            "call up",
+            "স্মরণ করা / ফোন করা",
+            "I cannot call up his name."
+          ]
+        ]
+      },
+      "trap_alert": "call ON (ব্যক্তি) বনাম call AT (স্থান) এবং call IN (ডাক্তার ডাকা) বনাম call OFF (বাতিল) — এই ৪টা অপশনই একসাথে পরীক্ষায় দিয়ে মাথা গুলিয়ে দেয়!"
+    },
+    {
+      "qid": "E2-11",
+      "tier": 1,
+      "exam_badges": [
+        "BUP FASS-2018",
+        "21st BCS Preli-1999",
+        "26th BCS Preli-2004"
+      ],
+      "repeat_count": 15,
+      "subtopic": "Phrasal Verbs (blow / bring)",
+      "question": "The trees have been blown ___ by the storm.",
+      "options": [
+        "up",
+        "away",
+        "off",
+        "into"
+      ],
+      "correct_idx": 1,
+      "eli5": "ঝড়ে গাছপালা যখন উড়ে যায় বা জায়গা থেকে সরে যায়, ইংরেজিতে তখন **blow away** (উড়িয়ে নিয়ে যাওয়া) বসে! আর 'blow up' মানে বোমা দিয়ে উড়িয়ে দেওয়া (explode), আর 'blow out' মানে ফুঁ দিয়ে মোমবাতি নেভানো। সহজ ছবি মনে রাখো: ঝড় গাছ উড়িয়ে **দূরে** নিয়ে গেছে -> away!",
+      "option_autopsy": [
+        "up: বোমায় বিস্ফোরণ ঘটানো (blow up a bridge), ঝড়ে গাছ সরানোর ক্ষেত্রে নয়।",
+        "away: সঠিক উত্তর! blow away = বাতাসে/ঝড়ে উড়িয়ে নিয়ে যাওয়া।",
+        "off: ছাদ বা হালকা ঢাকনা উড়ে গেলে কখনো বসে, কিন্তু BCS/BUP অফিসিয়াল ও বহুল ব্যবহৃত উত্তর blow away।",
+        "into: কোনো কিছুর ভেতরে প্রবেশ করানো; ঝড়ের ক্ষেত্রে অপ্রাসঙ্গিক।"
+      ],
+      "family_table": {
+        "title": "BLOW ও BRING Phrasal Verb ফ্যামিলি",
+        "headers": [
+          "Phrasal Verb",
+          "সহজ বাংলা অর্থ",
+          "উদাহরণ"
+        ],
+        "rows": [
+          [
+            "blow away",
+            "ঝড়ে/বাতাসে উড়িয়ে নেওয়া",
+            "The trees were blown away."
+          ],
+          [
+            "blow up",
+            "বিস্ফোরণ ঘটানো",
+            "They blew up the old building."
+          ],
+          [
+            "bring up",
+            "লালন-পালন করা / প্রসঙ্গ তোলা",
+            "She was brought up by her aunt."
+          ],
+          [
+            "bring about",
+            "ঘটানো (cause to happen)",
+            "Greed brings about ruin."
+          ]
+        ]
+      },
+      "trap_alert": "'bring up' (বড় করা) আর 'bring about' (ঘটানো) — দুটোই 'bring' দিয়ে শুরু বলে BUP/JnU-তে পাশাপাশি অপশনে থাকে! ভালো করে অর্থ যাচাই করে নিও।"
+    },
+    {
+      "qid": "E2-12",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Phrasal Verbs (look)",
+      "question": "The police promised to ___ the matter thoroughly.",
+      "options": [
+        "look after",
+        "look up",
+        "look down upon",
+        "look into"
+      ],
+      "correct_idx": 3,
+      "eli5": "পুলিশ কোনো বিষয়ের (matter) ভেতরে ঢুকে খুঁটিয়ে খুঁটিয়ে **তদন্ত** করে — ঠিক যেন একটা বাক্সের ভেতরে (into) তাকানো! তাই তদন্ত করা = **look into**। আর রোগী/শিশুর দেখাশোনা করা = look after, ডিকশনারিতে শব্দ খোঁজা = look up, আর কাউকে ছোট চোখে দেখা বা ঘৃণা করা = look down upon।",
+      "option_autopsy": [
+        "look after: এর অর্থ দেখাশোনা করা (take care of); পুলিশ মামলার দেখাশোনা নয়, তদন্ত করে।",
+        "look up: ডিকশনারিতে তথ্য/শব্দ খোঁজা বা অবস্থার উন্নতি হওয়া।",
+        "look down upon: এর অর্থ অবজ্ঞা বা ঘৃণা করা (despise), যেমন Never look down upon the poor।",
+        "look into: সঠিক উত্তর! look into = তদন্ত করা / খতিয়ে দেখা (investigate)।"
+      ],
+      "family_table": {
+        "title": "LOOK Phrasal Verb-এর ৫টি স্টার",
+        "headers": [
+          "Phrasal Verb",
+          "বাংলা অর্থ",
+          "ইংরেজি সমার্থক"
+        ],
+        "rows": [
+          [
+            "look into",
+            "তদন্ত করা",
+            "investigate"
+          ],
+          [
+            "look after",
+            "দেখাশোনা করা",
+            "take care of"
+          ],
+          [
+            "look up",
+            "বই/ডিকশনারিতে খোঁজা",
+            "search for"
+          ],
+          [
+            "look down upon",
+            "ঘৃণা/তুচ্ছ করা",
+            "despise"
+          ],
+          [
+            "look forward to",
+            "সাদরে/আগ্রহে অপেক্ষা (+ V-ing)",
+            "eagerly wait for"
+          ]
+        ]
+      },
+      "trap_alert": "Reading Comprehension-এও 'take care of' বদলে 'look after' আর 'investigate' বদলে 'look into' বসানো থাকে (GST C 2024-এ সরাসরি এসেছিল!)।"
+    },
+    {
+      "qid": "E2-13",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Phrasal Verbs (run / give)",
+      "question": "After marching for hours in the heat, they ___ water and had to stop.",
+      "options": [
+        "ran over",
+        "gave in",
+        "ran out of",
+        "gave up"
+      ],
+      "correct_idx": 2,
+      "eli5": "বোতলের পানি যখন পুরোপুরি **ফুরিয়ে যায়**, তখন ইংরেজিতে বসে **run out of**! মনে রাখার ছবি: বোতল থেকে সব পানি দৌড়ে বাইরে (out) চলে গেছে। আর গাড়ি কাউকে চাপা দিলে **run over**, হাল ছেড়ে দিলে **give up**, আর পরাজয় মেনে নতি স্বীকার করলে **give in**।",
+      "option_autopsy": [
+        "ran over: গাড়ি দিয়ে চাপা দেওয়া (The car ran over the cat); পানি চাপা দেওয়া যায় না!",
+        "gave in: পরাজয় মেনে নেওয়া / হার মানা (surrender); এর পর সরাসরি water বসে না।",
+        "ran out of: সঠিক উত্তর! run out of = কোনো কিছুর মজুদ ফুরিয়ে যাওয়া।",
+        "gave up: বদভ্যাস বা চেষ্টা ত্যাগ করা (যেমন gave up smoking); পানি ফুরানো নয়।"
+      ],
+      "family_table": {
+        "title": "RUN ও GIVE ফ্যামিলি (পরীক্ষায় ৪-ইন-১)",
+        "headers": [
+          "Phrasal Verb",
+          "সহজ বাংলা অর্থ",
+          "উদাহরণ"
+        ],
+        "rows": [
+          [
+            "run out of",
+            "ফুরিয়ে যাওয়া",
+            "We ran out of sugar / time."
+          ],
+          [
+            "run over",
+            "গাড়িচাপা দেওয়া",
+            "He was run over by a bus."
+          ],
+          [
+            "run into",
+            "হঠাৎ দেখা হওয়া",
+            "I ran into Nehal at the store."
+          ],
+          [
+            "give up",
+            "ছেড়ে দেওয়া / হাল ছাড়া",
+            "Never give up hope."
+          ],
+          [
+            "give in",
+            "নতি স্বীকার করা (surrender)",
+            "They refused to give in."
+          ]
+        ]
+      },
+      "trap_alert": "'give up' আর 'give in' খুব কাছাকাছি! ছন্দ মনে রাখো: নিজে **চেষ্টা বা অভ্যাস** ছাড়া = give UP (smoking), অন্যের চাপে **হার মানা** = give IN (to enemies)।"
+    },
+    {
+      "qid": "E2-14",
+      "tier": 1,
+      "exam_badges": [
+        "GST B Unit-2020",
+        "JU D Unit-2016",
+        "23rd BCS Preli-2001"
+      ],
+      "repeat_count": 19,
+      "subtopic": "Synonyms (Resentment)",
+      "question": "What is the synonym of \"Resentment\"?",
+      "options": [
+        "Indignation",
+        "Fear",
+        "Panic",
+        "Anger"
+      ],
+      "correct_idx": 0,
+      "eli5": "এটা একদম ক্লাসিক BCS ও বিশ্ববিদ্যালয়ের প্রিয় প্রশ্ন! 'Resentment' মানে অন্যায় কিছুর বিরুদ্ধে জমে থাকা গভীর ক্ষোভ বা অসন্তোষ। সাধারণ রাগ ('Anger') হালকা বা হঠাৎ হতে পারে, কিন্তু **Indignation** মানেও অন্যায় দেখে জমে থাকা ন্যায়সংগত ক্ষোভ বা তীব্র অসন্তোষ! তাই BCS ও JU/GST-তে সবসময় 'Indignation'-ই সঠিক উত্তর ধরা হয়।",
+      "option_autopsy": [
+        "Indignation: সঠিক উত্তর! Resentment = অন্যায়ের বিরুদ্ধে ক্ষোভ/অসন্তোষ = Indignation।",
+        "Fear: এর অর্থ ভয়; ক্ষোভ বা অসন্তোষ নয়।",
+        "Panic: এর অর্থ হঠাৎ আতঙ্কিত হওয়া; ক্ষোভের সমার্থক নয়।",
+        "Anger: সাধারণ ক্রোধ/রাগ; 'indignation' অপশনে থাকলে সেটিই resentment-এর সবচেয়ে নিখুঁত সমার্থক।"
+      ],
+      "family_table": {
+        "title": "হাই-রিপিট Synonyms (অর্থ + বাংলা ছবি)",
+        "headers": [
+          "মূল শব্দ",
+          "সেরা Synonym",
+          "সহজ বাংলা অর্থ"
+        ],
+        "rows": [
+          [
+            "Resentment",
+            "Indignation",
+            "গভীর ক্ষোভ / অসন্তোষ"
+          ],
+          [
+            "Incredible",
+            "Unbelievable",
+            "অবিশ্বাস্য"
+          ],
+          [
+            "Pragmatic",
+            "Practical",
+            "বাস্তবমুখী"
+          ],
+          [
+            "Extempore",
+            "Impromptu",
+            "পূর্বপ্রস্তুতিহীন (তাৎক্ষণিক)"
+          ],
+          [
+            "Gruesome",
+            "Frightful / Horrible",
+            "ভয়াবহ / বীভৎস"
+          ],
+          [
+            "Hypothetical",
+            "Speculative",
+            "অনুমাননির্ভর / কাল্পনিক"
+          ]
+        ]
+      },
+      "trap_alert": "অনেকে 'Resentment' প্রশ্নে 'Anger' দেখে ঝাঁপিয়ে পড়ে! মনে রেখো, ইংরেজি ভর্তি পরীক্ষায় 'অন্য অপশনগুলোও ঠিক হলে সবচেয়ে নিখুঁত (closest) শব্দটি' বেছে নিতে হয় — Resentment-এর যমজ হলো **Indignation**!"
+    },
+    {
+      "qid": "E2-15",
+      "tier": 1,
+      "exam_badges": [
+        "BUP FSSS-2022"
+      ],
+      "repeat_count": 11,
+      "subtopic": "Synonyms (Repeal / Abolish)",
+      "question": "What is the synonym of \"Repeal\"?",
+      "options": [
+        "Perpetuate",
+        "Promulgate",
+        "Sanction",
+        "Abolish"
+      ],
+      "correct_idx": 3,
+      "eli5": "'Repeal' মানে কোনো আইন বা নিয়ম আনুষ্ঠানিকভাবে **বাতিল** করা। মনে রাখার উপায়: 'Re-peal' — যেন ছাল তুলে ফেলা বা আইন মুছে ফেলা! একই অর্থ দেয় **Abolish** ও **Abrogate** (JnU C 2025-এ এসেছিল: Abolish = Abrogate!)।",
+      "option_autopsy": [
+        "Perpetuate: এর অর্থ চিরস্থায়ী করা — একদম বিপরীত অর্থ!",
+        "Promulgate: এর অর্থ আইন জারি বা ঘোষণা করা — এটিও উল্টো অর্থ।",
+        "Sanction: এর অর্থ অনুমোদন দেওয়া (বা নিষেধাজ্ঞা আরোপ), আইন বাতিল নয়।",
+        "Abolish: সঠিক উত্তর! Repeal = Abolish = Abrogate (আইন বাতিল/বিলুপ্ত করা)।"
+      ],
+      "family_table": {
+        "title": "বাতিল-বিরোধী ও আইন সংক্রান্ত Synonym গুচ্ছ",
+        "headers": [
+          "মূল শব্দ",
+          "সমার্থক (Synonym)",
+          "বিপরীত (Antonym)"
+        ],
+        "rows": [
+          [
+            "Repeal / Abolish",
+            "Abrogate, Annul, Revoke",
+            "Enact, Establish, Restore"
+          ],
+          [
+            "Mitigate (কমানো)",
+            "Alleviate, Diminish, Soften",
+            "Aggravate (বাড়িয়ে তোলা)"
+          ],
+          [
+            "Prudent (বিচক্ষণ)",
+            "Wise, Cautious, Sensible",
+            "Careless, Reckless, Hasty"
+          ],
+          [
+            "Curtail (হ্রাস করা)",
+            "Reduce, Cut back",
+            "Expand, Increase"
+          ]
+        ]
+      },
+      "trap_alert": "JnU ও BUP-তে একই প্রশ্নে 'Synonym' না দিয়ে 'Antonym' দিয়ে দেয় — যেমন Mitigate-এর Antonym = Aggravate (JnU C-2025)। প্রশ্নের নির্দেশ দুবার পড়ো!"
+    },
+    {
+      "qid": "E2-16",
+      "tier": 1,
+      "exam_badges": [
+        "BUP FST-2018",
+        "11th BCS Preli-1991",
+        "14th NTRCA College-2017",
+        "17th NTRCA -2022"
+      ],
+      "repeat_count": 37,
+      "subtopic": "Antonyms (Honorary)",
+      "question": "What is the antonym of \"Honorary\"?",
+      "options": [
+        "Literary",
+        "Honorable",
+        "Salaried",
+        "Official"
+      ],
+      "correct_idx": 2,
+      "eli5": "ভর্তি পরীক্ষায় ৩৭ বার আসা ক্লাসিক ফাঁদ! 'Honorary' মানে 'সম্মানজনক' নয় (সেটা Honorable!) — 'Honorary' মানে **অবৈতনিক**, অর্থাৎ বিনা বেতনে শুধু সম্মানের জন্য যে কাজ বা পদ দেওয়া হয়। তাহলে 'বিনা বেতন'-এর উল্টো কী হবে? **বেতনভুক্ত** অর্থাৎ **Salaried**!",
+      "option_autopsy": [
+        "Literary: এর অর্থ সাহিত্যিক; বেতন বা সম্মানের সাথে সম্পর্ক নেই।",
+        "Honorable: এর অর্থ সম্মাননীয়; অনেকেই Honorary আর Honorable গুলিয়ে ভুল করে।",
+        "Salaried: সঠিক উত্তর! Honorary (অবৈতনিক) <-> Salaried (বেতনভুক্ত)।",
+        "Official: এর অর্থ দাপ্তরিক বা সরকারি; Honorary-এর বিপরীত নয়।"
+      ],
+      "family_table": {
+        "title": "হাই-রিপিট Antonyms (এক নজরে উল্টো জোড়া)",
+        "headers": [
+          "শব্দ",
+          "বাংলা অর্থ",
+          "সঠিক Antonym"
+        ],
+        "rows": [
+          [
+            "Honorary",
+            "অবৈতনিক",
+            "Salaried (বেতনভুক্ত)"
+          ],
+          [
+            "Dearth / Scarcity",
+            "অভাব / সংকট",
+            "Abundance / Plenty (প্রাচুর্য)"
+          ],
+          [
+            "Abundant",
+            "প্রচুর",
+            "Scarce (দুর্লভ)"
+          ],
+          [
+            "Authentic",
+            "আসল / খাঁটি",
+            "Fake / Spurious (নকল)"
+          ],
+          [
+            "Adverse",
+            "প্রতিকূল",
+            "Favorable (অনুকূল)"
+          ]
+        ]
+      },
+      "trap_alert": "অপশনে 'Official' বা 'Honorable' দেখে বিভ্রান্ত হয়ো না — Honorary মানে সবসময় 'বেতন ছাড়া (unpaid)', তাই তার বিপরীত সবসময় **Salaried**!"
+    },
+    {
+      "qid": "E2-17",
+      "tier": 1,
+      "exam_badges": [
+        "JU D Unit-2018",
+        "17th BCS Preli-1995",
+        "16th NTRCA -2019"
+      ],
+      "repeat_count": 18,
+      "subtopic": "Antonyms (Sluggish)",
+      "question": "What is the antonym of \"Sluggish\"?",
+      "options": [
+        "Animated",
+        "Dull",
+        "Heavy",
+        "Hefty"
+      ],
+      "correct_idx": 0,
+      "eli5": "'slug' মানে শামুকের মতো একটা ধীরগতির পোকা — তাই **Sluggish** মানে মন্থর, অলস বা ঝিমিয়ে পড়া! আর তার উল্টো হলো প্রাণবন্ত, চঞ্চল ও সতেজ — অর্থাৎ **Animated** (মনে করো অ্যানিমেটেড কার্টুনের মতো প্রাণবন্ত ও নড়াচড়া করা!)।",
+      "option_autopsy": [
+        "Animated: সঠিক উত্তর! Sluggish (মন্থর/অলস) <-> Animated (প্রাণবন্ত/সক্রিয়)।",
+        "Dull: এটি Sluggish-এর সমার্থক (synonym), বিপরীত নয়!",
+        "Heavy: ভারী — প্রায় কাছাকাছি ভাব, বিপরীত নয়।",
+        "Hefty: বিশাল ও ভারী — এটিও গতিহীনতার কাছাকাছি, বিপরীত নয়।"
+      ],
+      "family_table": {
+        "title": "গতি ও মেজাজ সংক্রান্ত Antonym গুচ্ছ",
+        "headers": [
+          "মূল শব্দ",
+          "সহজ অর্থ",
+          "Antonym"
+        ],
+        "rows": [
+          [
+            "Sluggish",
+            "ধীর / অলস",
+            "Animated / Energetic"
+          ],
+          [
+            "Dynamic",
+            "গতিশীল / পরিবর্তনশীল",
+            "Stagnant (স্থবির)"
+          ],
+          [
+            "Mobility",
+            "চলাচল / গতিশীলতা",
+            "Stagnation (স্থবিরতা)"
+          ],
+          [
+            "Fickle",
+            "অস্থিরমনা / চঞ্চল",
+            "Firm / Constant (স্থির)"
+          ],
+          [
+            "Timid",
+            "ভীরু",
+            "Bold / Courageous (সাহসী)"
+          ]
+        ]
+      },
+      "trap_alert": "প্রশ্ন পড়ার সময় চোখে 'Antonym' না পড়ে অনেকেই 'Synonym' ভেবে 'Dull' দাগিয়ে ফেলে! মনে রাখো: প্রতিটি vocab প্রশ্নে আগে কলম দিয়ে **SYN** বা **ANT** লিখে নাও!"
+    },
+    {
+      "qid": "E2-18",
+      "tier": 1,
+      "exam_badges": [
+        "BRU A Unit",
+        "14th NTRCA -2017"
+      ],
+      "repeat_count": 9,
+      "subtopic": "Antonyms (Candid)",
+      "question": "What is the antonym of \"Candid\"?",
+      "options": [
+        "Fair",
+        "Direct",
+        "Insincere",
+        "Just"
+      ],
+      "correct_idx": 2,
+      "eli5": "মোবাইলে 'candid photo' শুনেছো নিশ্চয়ই? যে ছবিতে কোনো ভান বা মেকি ভাব থাকে না, একদম আসল ও **খোলামেলা** — সেটাই Candid (frank/honest/straightforward)! তাহলে এর বিপরীত হলো যে ভান করে, মন খুলে বলে না অর্থাৎ কপট বা **Insincere**!",
+      "option_autopsy": [
+        "Fair: ন্যায্য/নিরপেক্ষ — এটি Candid-এর কাছাকাছি ইতিবাচক শব্দ।",
+        "Direct: সরাসরি/স্পষ্ট — এটি Candid-এর সরাসরি সমার্থক (synonym)।",
+        "Insincere: সঠিক উত্তর! Candid (খোলামেলা ও আন্তরিক) <-> Insincere (কপট/অসৎ)।",
+        "Just: ন্যায়সংগত — এটিও ইতিবাচক সমভাবের শব্দ, বিপরীত নয়।"
+      ],
+      "family_table": {
+        "title": "আচরণ সংক্রান্ত ৪টি ফেভারিট Antonym",
+        "headers": [
+          "মূল শব্দ",
+          "বাংলা অর্থ",
+          "বিপরীত শব্দ"
+        ],
+        "rows": [
+          [
+            "Candid",
+            "স্পষ্টবাদী / অকপট",
+            "Insincere / Deceitful"
+          ],
+          [
+            "Facilitate",
+            "সহজ করা",
+            "Hamper / Hinder (বাধা দেওয়া)"
+          ],
+          [
+            "Terminate",
+            "শেষ করা",
+            "Begin / Initiate (শুরু করা)"
+          ],
+          [
+            "Orthodoxy",
+            "রক্ষণশীলতা / গতানুগতিকতা",
+            "Unconventionality (অপ্রথাগততা)"
+          ]
+        ]
+      },
+      "trap_alert": "Antonym প্রশ্নের একটা দারুণ শর্টকাট: দেখো ৩টা অপশন (Fair, Direct, Just) একই ইতিবাচক দলের — একমাত্র 'Insincere' নেতিবাচক (odd one out)! অনেক সময় শুধু polarity (+ বনাম -) দেখেও উত্তর মেলে।"
+    },
+    {
+      "qid": "E2-19",
+      "tier": 1,
+      "exam_badges": [
+        "JU D Unit-2018"
+      ],
+      "repeat_count": 31,
+      "subtopic": "Spelling Traps (Committee)",
+      "question": "Which one is the correct spelling?",
+      "options": [
+        "Comittee",
+        "Committe",
+        "Commitee",
+        "Committee"
+      ],
+      "correct_idx": 3,
+      "eli5": "ভর্তি পরীক্ষায় ৩১ বার আসা বানানের রাজা! **Committee** মনে রাখার সেরা উপায় হলো তিন-জোড়ার নিয়ম: এর ভেতরে **m, t, e** — তিনটাই দুবার করে বসে! ভেঙে পড়ো: **com-mit-tee** (mm + tt + ee)। একটা কম পড়লেই ভুল!",
+      "option_autopsy": [
+        "Comittee: এখানে একটি 'm' কম আছে — ভুল!",
+        "Committe: এখানে শেষের একটি 'e' কম আছে — ভুল!",
+        "Commitee: এখানে একটি 't' কম আছে — ভুল!",
+        "Committee: সঠিক উত্তর! mm, tt, ee — তিনটি অক্ষরই জোড়া।"
+      ],
+      "family_table": {
+        "title": "Double-Letter জাদুর বানান",
+        "headers": [
+          "সঠিক বানান",
+          "কোথায় Double?",
+          "মনে রাখার ছন্দ"
+        ],
+        "rows": [
+          [
+            "Committee",
+            "mm, tt, ee",
+            "তিনটাই জোড়া (com-mit-tee)"
+          ],
+          [
+            "Millennium",
+            "ll, nn",
+            "১০০০ বছর — দুটো বড় double"
+          ],
+          [
+            "Embarrassment",
+            "rr, ss",
+            "দুই হাত (rr) দুই চোখ (ss)"
+          ],
+          [
+            "Accommodate",
+            "cc, mm",
+            "two cots (cc), two mattresses (mm)"
+          ]
+        ]
+      },
+      "trap_alert": "চোখের ধোঁকা! দ্রুত পড়লে 'Commitee' আর 'Comittee' দেখতে একদম আসল মনে হয়। পরীক্ষার হলে আঙুল দিয়ে গুনে নেবে: m-m, t-t, e-e — তিন জোড়া পূর্ণ আছে কি না!"
+    },
+    {
+      "qid": "E2-20",
+      "tier": 1,
+      "exam_badges": [
+        "BRU C Unit",
+        "41st BCS Preli-2021"
+      ],
+      "repeat_count": 39,
+      "subtopic": "Spelling Traps (Questionnaire)",
+      "question": "Select the correctly spelled word.",
+      "options": [
+        "Questionnaire",
+        "Questionaire",
+        "Questioniare",
+        "Questionire"
+      ],
+      "correct_idx": 0,
+      "eli5": "৩৯ বার আসা বানান-ফাঁদ! সাধারণত সবাই 'question' লিখে একটা 'n' দিয়ে '-aire' জুড়ে দেয় — আর ওখানেই -0.25 কাটা যায়! **Questionnaire** বানানে 'question' লেখার পরেও **আরও একটা n** দিতে হয়: **question + n + aire** (double n, এবং শেষে a-i-r-e)।",
+      "option_autopsy": [
+        "Questionnaire: সঠিক উত্তর! question + n + aire (nn + aire)।",
+        "Questionaire: সবচেয়ে পরিচিত ফাঁদ — একটি n বাদ পড়ে গেছে!",
+        "Questioniare: একটা n কম এবং শেষে 'iare' উল্টো লেখা — ভুল!",
+        "Questionire: একটি n কম এবং 'a' বাদ পড়েছে — ভুল!"
+      ],
+      "family_table": {
+        "title": "অফিসিয়াল ও ফরাসি-ঘেঁষা টপ ৪ বানান",
+        "headers": [
+          "সঠিক বানান",
+          "কোথায় ফাঁদ?",
+          "বাংলা অর্থ"
+        ],
+        "rows": [
+          [
+            "Questionnaire",
+            "double n (nn) + aire",
+            "প্রশ্নমালা"
+          ],
+          [
+            "Bureau",
+            "b-u-r-e-a-u",
+            "দপ্তর / ব্যুরো"
+          ],
+          [
+            "Lieutenant",
+            "lie + u + ten + ant",
+            "লেফটেন্যান্ট"
+          ],
+          [
+            "Maintenance",
+            "t-e-n (tain নয়!)",
+            "রক্ষণাবেক্ষণ"
+          ]
+        ]
+      },
+      "trap_alert": "দুটো মারাত্মক বানান: 'maintain' থেকে 'maintenance' হলেও মাঝখানে **a-i থাকে না** (শুধু e)! আর 'question' থেকে 'questionnaire' হলে **n দুবার** হয়!"
+    },
+    {
+      "qid": "E2-21",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Spelling Traps (Accommodate / Necessary / Privilege)",
+      "question": "Identify the correctly spelled word.",
+      "options": [
+        "Accomodate",
+        "Accommodate",
+        "Acomodate",
+        "Acommodate"
+      ],
+      "correct_idx": 1,
+      "eli5": "ভাবো একটা হোটেলে **দুজন মানুষ** রাত কাটাতে এসেছে (অর্থ: জায়গা দেওয়া / accommodation)। তাই ওদের জন্য **দুইটা খাট (cc)** আর **দুইটা তোশক (mm)** লাগবে! এই গল্প মনে রাখলে জীবনেও **Accommodate** বানান ভুল হবে না — দুই c এবং দুই m!",
+      "option_autopsy": [
+        "Accomodate: একটি m কম — সবচেয়ে জনপ্রিয় পরীক্ষার ফাঁদ!",
+        "Accommodate: সঠিক উত্তর! দুই c (cc) + দুই m (mm) + o + date।",
+        "Acomodate: c ও m দুটোই একটি করে কম — ভুল!",
+        "Acommodate: একটি c কম — ভুল!"
+      ],
+      "family_table": {
+        "title": "টপ ৫ '১-নম্বর জীবনরক্ষী' বানান",
+        "headers": [
+          "সঠিক বানান",
+          "সহজ ট্রিক",
+          "কমন ভুল"
+        ],
+        "rows": [
+          [
+            "Accommodate",
+            "cc + mm (2 cots, 2 mattresses)",
+            "Accomodate"
+          ],
+          [
+            "Necessary",
+            "1 c, 2 s (1 Collar, 2 Sleeves)",
+            "Neccessary"
+          ],
+          [
+            "Privilege",
+            "শেষে কোনো 'd' নেই!",
+            "Priviledge"
+          ],
+          [
+            "Maintenance",
+            "মাঝে TEN (main-TEN-ance)",
+            "Maintainance"
+          ],
+          [
+            "Bureau",
+            "r-eau (যেমন beauty-তে eau)",
+            "Buro / Bureu"
+          ]
+        ]
+      },
+      "trap_alert": "ইংরেজিতে **Privilege** বানানে সবাই 'knowledge'-এর মতো ভেবে একটি 'd' ঢুকিয়ে দেয় (Priviledge — ভুল!)। আর **Necessary**-তে দুই c নয়, শুধু **এক c আর দুই s**!"
+    },
+    {
+      "qid": "E2-22",
+      "tier": 1,
+      "exam_badges": [
+        "JU B Unit-2022"
+      ],
+      "repeat_count": 6,
+      "subtopic": "Spelling Traps (Assassination)",
+      "question": "Find the correctly spelled word.",
+      "options": [
+        "Assasination",
+        "Assacination",
+        "Assassination",
+        "Assacenation"
+      ],
+      "correct_idx": 2,
+      "eli5": "এটা বানান মনে রাখার দুনিয়ার সবচেয়ে মজার গল্প! **Assassination** (গুপ্তহত্যা) বানানটাকে ৪ টুকরো করে ফেলো: **ass + ass + i + nation** — অর্থাৎ 'গাধার পিঠে গাধা, তার পিঠে আমি (i), তার পিঠে পুরো জাতি (nation)!' দুটোই 'ass' (double s দুবার)!",
+      "option_autopsy": [
+        "Assasination: দ্বিতীয়বার শুধু একটি 's' দেওয়া হয়েছে — ভুল!",
+        "Assacination: 's'-এর বদলে 'c' দেওয়া হয়েছে — ভুল!",
+        "Assassination: সঠিক উত্তর! ass + ass + i + nation।",
+        "Assacenation: 'c' ও 'e' দুটোই ভুল।"
+      ],
+      "family_table": {
+        "title": "JU ও BCS-এর আরও ৪টি ফেভারিট বানান",
+        "headers": [
+          "সঠিক বানান",
+          "ফাঁদের জায়গা",
+          "সহজ অর্থ"
+        ],
+        "rows": [
+          [
+            "Assassination",
+            "দুবার ss (ass+ass+i+nation)",
+            "গুপ্তহত্যা"
+          ],
+          [
+            "Exaggerate",
+            "দুই g, এক r (ex-ag-ger-ate)",
+            "বাড়িয়ে বলা"
+          ],
+          [
+            "Acquaintance",
+            "ac-quain-tance",
+            "পরিচিত ব্যক্তি"
+          ],
+          [
+            "Indispensable",
+            "শেষে -able (-ible নয়!)",
+            "অপরিহার্য"
+          ]
+        ]
+      },
+      "trap_alert": "শব্দের শেষে -able নাকি -ible — এখানেই প্রচুর ভুল হয়! **Indispensable**-এ সবসময় **-able**, কখনোই -ible নয়!"
+    },
+    {
+      "qid": "E2-23",
+      "tier": 1,
+      "exam_badges": [
+        "BRU A Unit",
+        "37th BCS Preli-2016",
+        "16th NTRCA College-2019",
+        "45th BCS Preli-2023"
+      ],
+      "repeat_count": 19,
+      "subtopic": "Idioms & Phrases (Achilles' heel)",
+      "question": "What does the idiom \"Achilles' heel\" mean?",
+      "options": [
+        "Strong point",
+        "Weak point",
+        "Accidental point",
+        "Injured point"
+      ],
+      "correct_idx": 1,
+      "eli5": "গ্রিক পুরাণে এক অজেয় বীর ছিল — নাম অ্যাকিলিস (Achilles)। ছোটবেলায় তার মা তাকে জাদুর নদীতে চুবিয়েছিল বলে সারা শরীর লোহার মতো শক্ত ছিল, কিন্তু ধরার সময় যে গোড়ালি (heel) হাতে ছিল, সেটিই শুধু দুর্বল রয়ে যায়! শেষে ওখানে তির লেগেই সে মারা যায়। তাই **Achilles' heel** মানে কারও **একমাত্র মারাত্মক দুর্বল দিক (Weak point)**।",
+      "option_autopsy": [
+        "Strong point: পুরোপুরি উল্টো অর্থ!",
+        "Weak point: সঠিক উত্তর! Achilles' heel = কারও দুর্বল বা নাজুক জায়গা।",
+        "Accidental point: দুর্ঘটনা সংক্রান্ত নয়; এটি সবসময় দুর্বল দিক বোঝায়।",
+        "Injured point: গল্পে গোড়ালিতে আঘাত লাগলেও বাগধারার অর্থ 'দুর্বলতা' (Weak point), আঘাত নয়।"
+      ],
+      "family_table": {
+        "title": "পুরাণ ও প্রাণী দিয়ে ৪টি সুপার-হিট Idiom",
+        "headers": [
+          "Idiom",
+          "সহজ বাংলা অর্থ",
+          "মনে রাখার ছবি"
+        ],
+        "rows": [
+          [
+            "Achilles' heel",
+            "দুর্বল দিক (weak point)",
+            "অজেয় বীরের দুর্বল গোড়ালি"
+          ],
+          [
+            "Crocodile tears",
+            "মায়াকান্না (নকল দুঃখ)",
+            "কুমির শিকার খেয়ে নাকি কাঁদে!"
+          ],
+          [
+            "White elephant",
+            "অত্যধিক খরচের কিন্তু অকেজো বস্তু",
+            "সাদা হাতি পোষা রাজারও বোঝা"
+          ],
+          [
+            "Dog days",
+            "ভীষণ গরমের দিন",
+            "তীব্র গরমে কুকুর হাঁপায়"
+          ]
+        ]
+      },
+      "trap_alert": "ইংরেজি পরীক্ষায় প্রায়ই 'Achilles' heel' আর 'Crocodile tears'-এর আক্ষরিক অর্থ (Injured heel / Tears of crocodile) অপশনে রাখে। বাগধারায় কখনোই আক্ষরিক অর্থ দাগিয়ো না!"
+    },
+    {
+      "qid": "E2-24",
+      "tier": 1,
+      "exam_badges": [
+        "BUP FSSS-2024"
+      ],
+      "repeat_count": 8,
+      "subtopic": "Idioms & Phrases (burn the midnight oil)",
+      "question": "Choose the sentence with the correct idiomatic expression.",
+      "options": [
+        "They were burning oil at midnight to complete the project.",
+        "They were lighting midnight oil to complete the project.",
+        "They were using midnight oil to complete the project.",
+        "They were burning the midnight oil to complete the project."
+      ],
+      "correct_idx": 3,
+      "eli5": "পুরনো দিনে বিদ্যুৎ ছিল না, তাই ছাত্ররা গভীর রাত পর্যন্ত **তেলের প্রদীপ জ্বালিয়ে** পড়াশোনা করত! সেখান থেকেই এসেছে বাগধারা **burn the midnight oil** = রাত জেগে পড়া বা কাজ করা। বাগধারায় একটা শব্দ বা 'the' বদলে দিলেই (যেমন burning oil at midnight) তা ভুল হয়ে যায়!",
+      "option_autopsy": [
+        "They were burning oil at midnight...: ভুল — বাগধারাটির নির্দিষ্ট রূপ ভেঙে ফেলা হয়েছে।",
+        "They were lighting midnight oil...: ভুল — 'the' বাদ পড়েছে এবং verb বদলেছে।",
+        "They were using midnight oil...: ভুল — 'burn' verb-টিকে 'using' বানানো হয়েছে।",
+        "They were burning the midnight oil...: সঠিক উত্তর! নির্ভুল idiom = burn the midnight oil।"
+      ],
+      "family_table": {
+        "title": "BUP/JnU-র ৪টি ফিক্সড-শব্দ Idiom",
+        "headers": [
+          "সঠিক Idiom",
+          "সহজ বাংলা অর্থ",
+          "ভুল পরিবর্তন (সাবধান!)"
+        ],
+        "rows": [
+          [
+            "burn the midnight oil",
+            "রাত জেগে পড়া/কাজ করা",
+            "burn midnight oil ('the' বাদ দেওয়া ভুল)"
+          ],
+          [
+            "at daggers drawn",
+            "চরম শত্রুতায় / দা-কুমড়া সম্পর্ক",
+            "at dagger drawn ('s' বাদ ভুল)"
+          ],
+          [
+            "bone of contention",
+            "বিবাদের মূল কারণ",
+            "bone for contention (preposition ভুল)"
+          ],
+          [
+            "once in a blue moon",
+            "কদাচিৎ / কালেভদ্রে",
+            "in blue moon ('a' বাদ ভুল)"
+          ]
+        ]
+      },
+      "trap_alert": "BUP পরীক্ষায় ইদানীং অর্থ না চেয়ে 'সঠিক Idiom-ওয়ালা বাক্য' বাছতে দেয়! একটা 'the', 'a' বা '-s' কম-বেশি থাকলেই সেটি ভুল!"
+    },
+    {
+      "qid": "E2-25",
+      "tier": 1,
+      "exam_badges": [
+        "High-Signal Curated"
+      ],
+      "repeat_count": 1,
+      "subtopic": "Idioms & Phrases (once in a blue moon)",
+      "question": "What does the phrase \"once in a blue moon\" mean?",
+      "options": [
+        "Very rarely",
+        "Very frequently",
+        "Once a month",
+        "Every full moon"
+      ],
+      "correct_idx": 0,
+      "eli5": "সাধারণত চাঁদ সাদা/রুপালি দেখায়; আকাশে নীলচে চাঁদ (blue moon) বহু বছর পর হঠাৎ একবার দেখা যায়! তাই **once in a blue moon** মানে যে ঘটনা **কদাচিৎ বা কালেভদ্রে** (very rarely) ঘটে — যেমন 'ঈদের চাঁদের মতো'!",
+      "option_autopsy": [
+        "Very rarely: সঠিক উত্তর! once in a blue moon = কালেভদ্রে / খুব কমই।",
+        "Very frequently: একদম উল্টো অর্থ (খুব ঘনঘন)!",
+        "Once a month: মাসে একবার নয়; এটি খুব দুর্লভ ঘটনা বোঝায়।",
+        "Every full moon: আক্ষরিক চাঁদের ফাঁদ — ভুল!"
+      ],
+      "family_table": {
+        "title": "আরেকটি ৪-ইন-১ Idiom প্যাক (বাড়তি নম্বর নিশ্চিত)",
+        "headers": [
+          "Idiom",
+          "সহজ বাংলা অর্থ",
+          "মনে রাখার ছবি"
+        ],
+        "rows": [
+          [
+            "Once in a blue moon",
+            "কদাচিৎ / কালেভদ্রে",
+            "নীল চাঁদ বহু বছরে একবার ওঠে"
+          ],
+          [
+            "At daggers drawn",
+            "ঘোর শত্রুতা",
+            "দুজন ছোরা টেনে মুখোমুখি"
+          ],
+          [
+            "Bone of contention",
+            "বিবাদের মূল কারণ",
+            "একটা হাড় নিয়ে দুই কুকুরের ঝগড়া"
+          ],
+          [
+            "Sit on the fence",
+            "নিরপেক্ষ থাকা",
+            "বেড়ার ওপর বসে দুই দিকেই না যাওয়া"
+          ]
+        ]
+      },
+      "trap_alert": "রঙ বা বস্তু দেখে বিভ্রান্ত হয়ো না — 'blue moon' মানে নীল চাঁদের রাত নয়; বাংলা বাগধারা 'অমাবস্যার চাঁদ / ডুমুরের ফুল'-এর মতোই অর্থ 'খুবই বিরল (very rarely)'!"
+    },
+    {
+      "qid": "E2-26",
+      "tier": 1,
+      "exam_badges": [
+        "JU H Unit-2020",
+        "39th BCS Preli-2018"
+      ],
+      "repeat_count": 8,
+      "subtopic": "One-Word Substitution (Government Forms)",
+      "question": "Government by a small group of all-powerful persons is termed as ___.",
+      "options": [
+        "democracy",
+        "anarchy",
+        "monarchy",
+        "oligarchy"
+      ],
+      "correct_idx": 3,
+      "eli5": "এসব '-cracy' বা '-archy' শব্দের প্রথম অংশ ভাঙলেই বাংলা অর্থ বেরিয়ে আসে! **Oligo** মানে 'অল্প কয়েকজন' + **Archy** মানে 'শাসন' = **Oligarchy** (মুষ্টিমেয় গোষ্ঠীর শাসন)। একইভাবে **Demo** (জনগণ) = Democracy, **Mono** (একজন রাজা) = Monarchy, আর **An** (নেই) = Anarchy (অরাজকতা)!",
+      "option_autopsy": [
+        "democracy: জনগণের শাসন (demo = people)।",
+        "anarchy: কোনো সরকার বা আইনশৃঙ্খলা না থাকা / অরাজকতা (an = without)।",
+        "monarchy: একজন রাজা বা রানির শাসন (mono = one)।",
+        "oligarchy: সঠিক উত্তর! oligo (few/small group) + archy (rule) = মুষ্টিমেয় ব্যক্তির শাসন।"
+      ],
+      "family_table": {
+        "title": "রুট-ওয়ার্ড দিয়ে ৭টি শাসনব্যবস্থা (১ মিনিটে সব মুখস্থ!)",
+        "headers": [
+          "এক-শব্দ (One Word)",
+          "রুট-ওয়ার্ড ভাঙন",
+          "বাংলা অর্থ"
+        ],
+        "rows": [
+          [
+            "Oligarchy",
+            "oligo (অল্প) + archy (শাসন)",
+            "অল্প কয়েকজন ক্ষমতাধরের শাসন"
+          ],
+          [
+            "Democracy",
+            "demo (জনগণ) + cracy (শাসন)",
+            "গণতন্ত্র"
+          ],
+          [
+            "Monarchy",
+            "mono (এক) + archy",
+            "রাজতন্ত্র"
+          ],
+          [
+            "Autocracy",
+            "auto (নিজে) + cracy",
+            "স্বৈরতন্ত্র / একনায়কতন্ত্র"
+          ],
+          [
+            "Theocracy",
+            "theo (ঈশ্বর/ধর্ম) + cracy",
+            "ধর্মতন্ত্র"
+          ],
+          [
+            "Plutocracy",
+            "pluto (ধন-সম্পদ) + cracy",
+            "ধনিকতন্ত্র"
+          ],
+          [
+            "Bureaucracy",
+            "bureau (দপ্তর) + cracy",
+            "আমলাতন্ত্র"
+          ]
+        ]
+      },
+      "trap_alert": "রুট-ওয়ার্ড 'oligo' (few) আর 'auto' (self) আর 'pluto' (wealth) — এই ৩টা দিয়েই পরীক্ষক JU ও BCS-এ ঘুরিয়ে প্রশ্ন করে! আর শাসনহীন অবস্থা হলে **Anarchy**।"
+    },
+    {
+      "qid": "E2-27",
+      "tier": 2,
+      "exam_badges": [
+        "JU B Unit-2022"
+      ],
+      "repeat_count": 2,
+      "subtopic": "One-Word Substitution (People)",
+      "question": "A person who renounces the world and practices self-discipline in order to attain salvation is called an ___.",
+      "options": [
+        "Sceptic",
+        "Ascetic",
+        "Devotee",
+        "Antiquarian"
+      ],
+      "correct_idx": 1,
+      "eli5": "যে ব্যক্তি সংসার-সুখ ত্যাগ করে (renounces the world) মোক্ষ/মুক্তির জন্য কঠোর সংযম ও তপস্যা করে, তাকে বাংলায় আমরা 'সন্ন্যাসী / তপস্বী' বলি — ইংরেজিতে সেটাই **Ascetic**! (মনে রেখো: A-s-c-e-t-i-c — 'সাধু/সন্ন্যাসী', আর ভুলে যেন 'aesthetic' মানে সৌন্দর্যবোধের সাথে গুলিয়ো না!)।",
+      "option_autopsy": [
+        "Sceptic: যে সবকিছুতেই সন্দেহ করে (সংশয়বাদী)।",
+        "Ascetic: সঠিক উত্তর! সংসারত্যাগী ও আত্মসংযমী তপস্বী ব্যক্তি।",
+        "Devotee: সাধারণ ভক্ত বা অনুরাগী — সে সংসার ত্যাগ নাও করতে পারে।",
+        "Antiquarian: যে পুরনো ও ঐতিহাসিক জিনিস (antiques) সংগ্রহ বা অধ্যয়ন করে।"
+      ],
+      "family_table": {
+        "title": "মানুষ চেনার টপ ৫ One-Word Substitution",
+        "headers": [
+          "শব্দ",
+          "সহজ বাংলা অর্থ",
+          "মনে রাখার রুট"
+        ],
+        "rows": [
+          [
+            "Ascetic",
+            "তপস্বী / সংসারত্যাগী",
+            "self-discipline"
+          ],
+          [
+            "Philanthropist",
+            "মানবহিতৈষী",
+            "phil (ভালোবাসা) + anthrop (মানুষ)"
+          ],
+          [
+            "Misanthrope",
+            "মানববিদ্বেষী",
+            "mis (ঘৃণা) + anthrop (মানুষ)"
+          ],
+          [
+            "Misogynist",
+            "নারীবিদ্বেষী",
+            "mis (ঘৃণা) + gyn (নারী)"
+          ],
+          [
+            "Bibliophile",
+            "বইপ্রেমী",
+            "biblio (বই) + phile (প্রেমী)"
+          ]
+        ]
+      },
+      "trap_alert": "দুটো একই রকম শব্দের ফাঁদ: **Ascetic** (তপস্বী) বনাম **Aesthetic** (নান্দনিক / সৌন্দর্য সংক্রান্ত)! বানান দেখে আলাদা রাখো।"
+    },
+    {
+      "qid": "E2-28",
+      "tier": 1,
+      "exam_badges": [
+        "BUP FSSS-2015",
+        "18th BCS Preli-1997"
+      ],
+      "repeat_count": 18,
+      "subtopic": "Analogies (BUP/BMU Style — Result/Remnant)",
+      "question": "Choose the pair that expresses a relationship similar to: FIRE : ASHES ::",
+      "options": [
+        "event : memories",
+        "water : waves",
+        "accident : delay",
+        "wood : splinters"
+      ],
+      "correct_idx": 0,
+      "eli5": "BUP ও BMU-তে Analogy সমাধানের একমাত্র জাদুকরী নিয়ম হলো **'একটা ছোট ইংরেজি বাক্য বানাও' (Bridge Sentence)**! প্রশ্নের জোড়া `FIRE : ASHES` দিয়ে বাক্য বানাও: 'আগুন শেষ হয়ে গেলে তার অবশিষ্টাংশ হিসেবে **ছাই** রয়ে যায়।' (Ashes are what remain after a fire ends.) এবার অপশনগুলোতে বসাও: ঘটনা (event) শেষ হয়ে গেলে তার অবশিষ্টাংশ হিসেবে **স্মৃতি (memories)** রয়ে যায়! একদম ১০০% মিলে গেল!",
+      "option_autopsy": [
+        "event : memories: সঠিক উত্তর! Fire শেষ হলে যেমন ashes থাকে, Event শেষ হলে তেমন memories থাকে।",
+        "water : waves: পানির ওপর ঢেউ দেখা যায়; পানি শেষ হওয়ার পর ঢেউ থাকে না।",
+        "accident : delay: দুর্ঘটনার ফলে দেরি হতে পারে (কারণ-ফলাফল), কিন্তু দেরি দুর্ঘটনার অবশিষ্টাংশ নয়।",
+        "wood : splinters: কাঠ ভাঙলে টুকরো (splinters) হয়; কাঠ শেষ হওয়া নয় বরং ভাঙার অংশ।"
+      ],
+      "family_table": {
+        "title": "BUP/BMU Analogy-র ৪টি কমন সম্পর্কের ধরন",
+        "headers": [
+          "সম্পর্কের ধরন",
+          "প্রশ্ন-জোড়া",
+          "সঠিক জোড়া ও বাক্য"
+        ],
+        "rows": [
+          [
+            "শেষ হলে কী থাকে?",
+            "FIRE : ASHES",
+            "EVENT : MEMORIES (শেষে অবশিষ্ট থাকে)"
+          ],
+          [
+            "মাত্রার পার্থক্য (তীব্র : হালকা)",
+            "STARE : GLANCE",
+            "GULP : SIP (বড়/দীর্ঘ : ছোট/দ্রুত)"
+          ],
+          [
+            "কার্যকারিতা / যন্ত্র",
+            "CARPENTER : SAW",
+            "SEAMSTRESS : SCISSORS (পেশাজীবী : কাটার যন্ত্র)"
+          ],
+          [
+            "খেলার উপকরণ",
+            "RACQUET : TENNIS",
+            "BAT : CRICKET (ব্যবহৃত জিনিস : খেলা)"
+          ]
+        ]
+      },
+      "trap_alert": "Analogy-তে **শব্দের ক্রম (order)** মারাত্মক গুরুত্বপূর্ণ! প্রশ্ন যদি `CAUSE : EFFECT` হয়, তবে অপশনে `EFFECT : CAUSE` থাকলে সেটি দেখতে কাছাকাছি হলেও পুরোপুরি ভুল!"
+    },
+    {
+      "qid": "E2-29",
+      "tier": 1,
+      "exam_badges": [
+        "JU C Specialized-2013",
+        "18th BCS Preli-1997"
+      ],
+      "repeat_count": 6,
+      "subtopic": "Analogies (BUP/BMU Style — Intensity)",
+      "question": "Choose the pair that expresses a relationship similar to: STARE : GLANCE ::",
+      "options": [
+        "hunt : stalk",
+        "participate : observe",
+        "scorn : admire",
+        "gulp : sip"
+      ],
+      "correct_idx": 3,
+      "eli5": "চট করে একটা Bridge Sentence বানাও: **Stare** মানে একটানা বড় করে তাকিয়ে থাকা (তীব্র/দীর্ঘ), আর **Glance** মানে এক ঝলক ছোট করে তাকানো (হালকা/ক্ষুদ্র)! একইভাবে **Gulp** মানে ঢকঢক করে বড় চুমুকে গিলে ফেলা (তীব্র/বড়), আর **Sip** মানে অল্প করে ছোট চুমুক দেওয়া (হালকা/ক্ষুদ্র)! ক্রমটাও একদম মিলে গেছে: বড় আগে, ছোট পরে!",
+      "option_autopsy": [
+        "hunt : stalk: stalk (গোপনে অনুসরণ) সাধারণত hunt-এর আগের ধাপ, মাত্রার তীব্র/হালকা জোড়া নয়।",
+        "participate : observe: একটি সক্রিয় ও অন্যটি নিষ্ক্রিয় — মাত্রার পার্থক্য নয়।",
+        "scorn : admire: এগুলো পুরোপুরি বিপরীত (ঘৃণা বনাম প্রশংসা), একই কাজের বড়-ছোট রূপ নয়।",
+        "gulp : sip: সঠিক উত্তর! Stare : Glance (তীব্র দেখা : হালকা দেখা) :: Gulp : Sip (বড় চুমুক : ছোট চুমুক)।"
+      ],
+      "family_table": {
+        "title": "আরও ৪টি দ্রুত সমাধানের Analogy (JU ও BUP স্পেশাল)",
+        "headers": [
+          "প্রশ্ন",
+          "সম্পর্ক (Bridge)",
+          "উত্তর"
+        ],
+        "rows": [
+          [
+            "HEART : PUMP :: STOMACH : ?",
+            "অঙ্গের মূল কাজ",
+            "DIGEST"
+          ],
+          [
+            "EGG : OVAL :: BRICK : ?",
+            "বস্তুর আকার",
+            "RECTANGULAR"
+          ],
+          [
+            "RACQUET : TENNIS :: BAT : ?",
+            "খেলার মূল যন্ত্র",
+            "CRICKET"
+          ],
+          [
+            "CARPENTER : SAW :: SEAMSTRESS : ?",
+            "কারিগর : কাটার যন্ত্র",
+            "SCISSORS"
+          ]
+        ]
+      },
+      "trap_alert": "অপশনে যদি `sip : gulp` (উল্টো ক্রম) থাকত, সেটিও ভুল হতো! মনে রেখো, সবসময় বাম-থেকে-ডান (তীব্র -> হালকা) ক্রম মেলাতে হবে।"
+    },
+    {
+      "qid": "E2-30",
+      "tier": 1,
+      "exam_badges": [
+        "GST A Unit-2023"
+      ],
+      "repeat_count": 15,
+      "subtopic": "Foreign Plurals & Unchanged Nouns",
+      "question": "What is the plural form of \"phenomenon\"?",
+      "options": [
+        "Phenomenas",
+        "Phenomena",
+        "Phenomenons",
+        "Phenomenal"
+      ],
+      "correct_idx": 1,
+      "eli5": "গ্রিক ও ল্যাটিন ভাষা থেকে আসা শব্দগুলোর plural কিন্তু সাধারণ ইংরেজির মতো '-s' যোগ করে হয় না! এদের শেষের অংশ বদলে যায়। সূত্রটা একদম ছোট্ট: শেষে **-on** থাকলে সেটা হয়ে যায় **-a** (phenomenon -> phenomena, criterion -> criteria)! আর **-um** থাকলেও হয় **-a** (curriculum -> curricula, datum -> data)!",
+      "option_autopsy": [
+        "Phenomenas: ভুল! Phenomena নিজেই plural, এর সাথে আবার -s জোড়া লাগানো মারাত্মক ভুল (যেমন datas বলা ভুল)।",
+        "Phenomena: সঠিক উত্তর! গ্রিক রীতিতে -on বদলে -a হয় (phenomenon -> phenomena)।",
+        "Phenomenons: সাধারণ একাডেমিক ও ভর্তি পরীক্ষায় সঠিক/মানসম্মত plural ধরা হয় Phenomena।",
+        "Phenomenal: এটি plural noun নয় — এটি একটি adjective (অর্থ: অসাধারণ)।"
+      ],
+      "family_table": {
+        "title": "ভিনদেশি (Latin/Greek) Plural-এর জাদুর সূত্র",
+        "headers": [
+          "শেষের অক্ষর (Singular)",
+          "Plural রূপ",
+          "হাই-রিপিট উদাহরণ"
+        ],
+        "rows": [
+          [
+            "-on -> -a",
+            "গ্রিক",
+            "phenomenon -> phenomena, criterion -> criteria"
+          ],
+          [
+            "-um -> -a",
+            "ল্যাটিন",
+            "curriculum -> curricula, datum -> data, medium -> media"
+          ],
+          [
+            "-us -> -i",
+            "ল্যাটিন",
+            "alumnus -> alumni, radius -> radii, syllabus -> syllabi"
+          ],
+          [
+            "-is -> -es",
+            "গ্রিক",
+            "crisis -> crises, thesis -> theses, analysis -> analyses"
+          ],
+          [
+            "একই থাকে (No change)",
+            "বিশেষ noun",
+            "aircraft -> aircraft, sheep -> sheep, deer -> deer"
+          ]
+        ]
+      },
+      "trap_alert": "দুটো চরম ফাঁদ: (১) 'criteria', 'phenomena', 'data', 'media' এগুলো নিজেই **plural** — তাই এদের পর 'is' নয়, 'are' বসে (আর কখনো 'criterias' বা 'phenomenas' বলে না!)। (২) 'aircraft' শব্দের plural কখনো 'aircrafts' নয় — সবসময় **aircraft** (GST A-2026 & 40th BCS)!"
+    }
+  ]
+}

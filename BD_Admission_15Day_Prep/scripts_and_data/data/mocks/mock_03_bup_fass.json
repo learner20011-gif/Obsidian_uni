@@ -1,0 +1,1315 @@
+{
+  "mock_id": "mock_03_bup_fass",
+  "output_md": "06_Mock_Tests/Mock_03_BUP_FASS_100Q.md",
+  "title": "মক টেস্ট ০৩ — BUP FASS (100 Qs · 100 Marks · −0.50!)",
+  "exam_target": "BUP-FASS",
+  "study_day": 13,
+  "duration_min": 60,
+  "mark_per_q": 1.0,
+  "neg_mark": 0.5,
+  "total_marks": 100,
+  "expected_q_count": 100,
+  "strategy_tip": "সতর্কতা: −0.50 নেগেটিভ মার্কিং! অনুমান করলে স্কোর ধসে পড়বে। ৩টি অপশন বাদ দিতে না পারলে স্কিপ করাটাই সবচেয়ে বুদ্ধিমানের কাজ।",
+  "questions": [
+    {
+      "section": "English (40 Marks)",
+      "question": "In which sentence 'but' is used as conjunction?",
+      "options": [
+        "The boy is smart but failed miserably.",
+        "All is lost but honor.",
+        "She returned all the gifts but one.",
+        "None but the brave deserves the fair."
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024 (Coordinating Conjunctions)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "He visits us now and again. Here now and again stands for.",
+      "options": [
+        "everyday",
+        "occasionally",
+        "many times",
+        "frequently"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2015 · BASIC Officer-2002 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which of the following sentences uses an incorrect form of an adverbial clause of condition?",
+      "options": [
+        "Had I known about the meeting. I would have attended.",
+        "If I were you, I would talk to the manager.",
+        "If he would have studied harder, he would have passed the exam.",
+        "If you work hard, you will succeed."
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (Adverbial clause of condition)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Identify the correct use of semi-colon.",
+      "options": [
+        "I have a meeting tomorrow; and I need to prepare.",
+        "I have a meeting tomorrow; therefore, I need to prepare.",
+        "I have a meeting tomorrow; I need to prepare; for it.",
+        "I have a meeting tomorrow therefore; I need to prepare."
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (Punctuation (Corrections))",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "What do you call a collection of butterflies?",
+      "options": [
+        "Kaleidoscope",
+        "Flock",
+        "Congress",
+        "Troop"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "If you have a headache, stop-TV.",
+      "options": [
+        "watched",
+        "watch",
+        "watching",
+        "to watch"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2020 (Gerund)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "The small dot on the letters 'i' and 'j' is called:",
+      "options": [
+        "Tittle",
+        "Pantry",
+        "Aglet",
+        "Moldy"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024 (Miscellaneous)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which of the following is the most accurate translation of \"আমি চিনিনা, তবুও আমি তাকে সাহায্য করব\"?",
+      "options": [
+        "Although I don't know, I will help him anyway.",
+        "Even though I don't know, I will help him.",
+        "Though I don't know. I will still help him.",
+        "Although I have not known, I will help him."
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (Translation)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Select adverb of manner.",
+      "options": [
+        "Quickly",
+        "Carefully",
+        "Extremely",
+        "Always"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (Adverb of Manner)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Choose the correct active/passive voice: \"He insisted on taking the medicine regularly\".",
+      "options": [
+        "He insisted that I should take the medicine regularly.",
+        "He insisted that the medicine will be taken regularly.",
+        "He insisted that the medicine should be taken regularly.",
+        "He insisted that the medicine has to be taken regularly."
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (Passive voice)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "At one go means-",
+      "options": [
+        "At once",
+        "At the time of leaving",
+        "At one attempt",
+        "Simultaneously"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2022 · 6th BJS Preli-2011 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which is an example of a compound-complex sentence?",
+      "options": [
+        "She went to the store, and she bought some milk.",
+        "Although it was raining, we went for a walk.",
+        "The dog barked, but the cat remained silent because it was scared.",
+        "The reading of history is very interesting."
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (Complex Sentence)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which sentence has the retained object?",
+      "options": [
+        "I dreamt a sweet dream.",
+        "He was elected Chairman by us.",
+        "He hurt himself",
+        "Please send me a book."
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FSSS-2024 (Passive voice)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "What type of conjunction is 'Although' in the sentence. \"Although he was tired, he kept working\"?",
+      "options": [
+        "Coordinating conjunction",
+        "Subordinating conjunction",
+        "Conjunctive adverb",
+        "Correlative conjunction"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (Subordinating Conjunctions)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "The train arrives exactly at 12:15 PM everyday. It’s always-",
+      "options": [
+        "by time",
+        "within time",
+        "over time",
+        "on time"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FSSS-2015 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which quasi-passive voice is incorrect?",
+      "options": [
+        "Honey is sweet when it is tasted.",
+        "The stone is rough when it is felt.",
+        "Rice is cheap when it is sold,",
+        "The house is being built."
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FSSS-2024 · BUP FSSS (Quasi-passive)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "What is the exclamatory form of the declarative sentence, \"This is an extraordinary performance\"?",
+      "options": [
+        "What an extraordinary performance it is!",
+        "What an extraordinary performance this is!",
+        "How extraordinary is this performance!",
+        "How extraordinary this performance is!"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (Exclamatory to Assertive)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Transform into complex sentence: \"I went there but could not see him.",
+      "options": [
+        "Although I went there, I could not see him",
+        "Though I went there, I could not see him.",
+        "As I went there, I wanted to him.",
+        "I went there and I could not see him."
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024 (Complex Sentence)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "I am always is front of you but cannot be seen. What am I?",
+      "options": [
+        "The future",
+        "The destination",
+        "Your thoughts",
+        "Your footsteps"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "\"The boy is honest and I know it\" . The underlined portion is-",
+      "options": [
+        "Principal clause",
+        "Co-ordinate clause.",
+        "Subordinate clause,",
+        "Nominal clause."
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 · BUP FSSS (Co-ordinate clause)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which sentence correctly uses the past perfect tense?",
+      "options": [
+        "I had never seen such a beautiful painting before I visited the museum.",
+        "I never saw such a beautiful painting before I had visited the museum.",
+        "I had never seen such a beautiful painting before I visit the museum.",
+        "I had never saw such a beautiful painting before I visited the museum."
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024 (Past Perfect Tense)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Identify necessary corrections in the sentence, \"The teacher and the students to write an essay, and to submit it by Friday\".",
+      "options": [
+        "Remove the second 'to' before \"submit\".",
+        "Change 'submit' to 'submitting.",
+        "Remove 'by Friday' for clarity.",
+        "None of the above."
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024 (Parallelism (Corrections))",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Change the form of speech: “Sadat said, 'I hope I will get admission in BUP' ”",
+      "options": [
+        "Sadat hoped he would get admission in BUP.",
+        "Sadat hoped that he would admit in BUP.",
+        "Sadat hoped that he would get admission in BUP.",
+        "Sadat hoped that he will get admission in BUP."
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (Narrations: Direct and Indirect)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Transform into negative sentence: \"He is better than most other men in the village\".",
+      "options": [
+        "Very few men in the village is as good as he",
+        "Very few men in the village are as good as he.",
+        "Very few men in the village are good as he",
+        "Very few men in the village are so good as her."
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (Affirmative to Negative)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Which sentence uses incorrect punctuation with the non-essential appositive?",
+      "options": [
+        "The city, Paris, is known for its landmarks.",
+        "The famous author, J.K. Rowling, wrote the Harry Potter series.",
+        "The athlete Michael Jordan, is a basketball legend.",
+        "My brother, the engineer, is visiting tomorrow."
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (Punctuation (Corrections))",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Complete the proverb 'A wearer knows where .",
+      "options": [
+        "he is right",
+        "a man goes",
+        "a shoe pinches",
+        "the pain disturbs"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2022 · 14th NTRCA -2017 (Proverbs)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Excessive screen time can _______ poor eyesight among children.",
+      "options": [
+        "mystify",
+        "accelerate",
+        "mitigate",
+        "saturate"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU A Unit-2025 (Definition of Words)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "What is the correct meaning of the word 'eligible\"?",
+      "options": [
+        "worthwhile",
+        "suitable",
+        "able",
+        "legible"
+      ],
+      "correct_idx": 1,
+      "short_note": "DCU C Unit-2023 (Meanings of Word)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "The correct passive form of 'Who baked the cake?' is-",
+      "options": [
+        "Who the cake was baked?",
+        "By whom has the cake been baked?",
+        "By who was the cake baked?",
+        "By whom was the cake baked?"
+      ],
+      "correct_idx": 3,
+      "short_note": "DU D Unit-2021 · 8th NTRCA Madrasah Super-2026 (Passive voice)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "We must take decisions based on ________",
+      "options": [
+        "informations",
+        "some informations",
+        "information",
+        "many informations"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU A Unit-2025 (Uncountable Noun)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "I shall leave as soon as the babysitter _____.",
+      "options": [
+        "will arrive",
+        "arrives",
+        "is arrived",
+        "has arrived"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU Home Economics Unit-2024 (Present Indefinite Tense)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Rank and file, refers to-",
+      "options": [
+        "the position or grade one hold in an office",
+        "the arrangements of papers in an organization",
+        "the ordinary workers in an organization",
+        "the most senior member in an office"
+      ],
+      "correct_idx": 2,
+      "short_note": "DU B Unit-2016 · Exim Bank TO-2020 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "The word 'especially' is a/an",
+      "options": [
+        "adjective",
+        "adverb",
+        "noun",
+        "verb"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU A Unit-2025 (The Adverb)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "The patient's blood pressure was----",
+      "options": [
+        "so high to ignore",
+        "too high to ignore",
+        "higher to ignore",
+        "highest to ignore"
+      ],
+      "correct_idx": 1,
+      "short_note": "DCU C Unit-2023 (Completing sentence)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "‘Dreams are disguised fulfillments of repressed wishes’. The best synonym for the underlined word is---",
+      "options": [
+        "subdue",
+        "encourage",
+        "liberate",
+        "accomplish"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU B Unit-2019 (Synonyms)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Fill in the blank with the best answer. Nipa seems ____ her best for the test.",
+      "options": [
+        "to trying",
+        "to have tried",
+        "had tried",
+        "trying to"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU A Unit-2016 (Infinitives)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Roman Regions ______ the Mountain ______ of Masada for three years before they were able to seize it.",
+      "options": [
+        "dissembled, bastion",
+        "assailed, symbol",
+        "Besieged, citadel",
+        "Honed, stronghold"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU B Unit-2022 (Definition of Words)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "Select the underlined word of phrase that is incorrect: When our vacation, we plan to spend three days scuba diving.",
+      "options": [
+        "when",
+        "plan",
+        "days",
+        "diving"
+      ],
+      "correct_idx": 0,
+      "short_note": "JU A Unit-2016 · Janata Senior Officer-2012 (Pin Point Error)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "'Potential' denotes-",
+      "options": [
+        "present capacity",
+        "anticipated capacity",
+        "accomplished capacity",
+        "full of capacity"
+      ],
+      "correct_idx": 1,
+      "short_note": "JU B Unit-2024 (Meanings of Word)",
+      "is_en": true
+    },
+    {
+      "section": "English (40 Marks)",
+      "question": "The terrorists killed the guard ______",
+      "options": [
+        "In the wood",
+        "Over the wood",
+        "In cold blood",
+        "On the tray"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU H Unit-2021 · BREB – Assistant Engineer-2024 (Idiom)",
+      "is_en": true
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which layer of of atmosphere contains the ozone layer?",
+      "options": [
+        "Mesosphere",
+        "Stratosphere",
+        "Troposphere",
+        "Thermosphere"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS · BUP FASS-2019 (বায়ুমন্ডল)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Grand Central Terminal, Park Avenue, New York is the world's-",
+      "options": [
+        "largest railway station",
+        "highest railway station",
+        "longest railway station",
+        "None of the above"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2019 (বৃহত্তম)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which of the following is not Scandinavian country-",
+      "options": [
+        "Norway",
+        "Sweden",
+        "Iceland",
+        "Switzerland"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FASS-2018 (স্ক্যান্ডিনেভিয়ান)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "দেশের প্রথম রেল জাদুঘর কোথায় অবস্থিত? (Where is the first Railway Museum of Bangladesh situated?)",
+      "options": [
+        "Ishwardi",
+        "Chattogram",
+        "Saidpur",
+        "Komolapur"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FASS-2020 (অন্যান্য জাদুঘর)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "What is the length of Bangabandhu Bridge?",
+      "options": [
+        "4.5 km",
+        "4.2 km",
+        "4.8 km",
+        "5.1 km"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2017",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "What is the full form of BIRDEM?",
+      "options": [
+        "Bangladesh institute of Research and Rehabilita tion for Diabetes, Endocrine and Metabolic Disorders",
+        "Bangabandhu institute of Research and Rehabili tatiun for Diabetes, Endocrine and Metabolic disorders",
+        "Bangladesh institute of Rehabilitation for Diabetes Endocrine and Metabolic Disorders.",
+        "Bangabandhu institute of Rehabilitation for Diabetes Endocrine and Metabolic Disorders."
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2019 · BKB Data Entry Operator-2013 (স্বাস্থ্যসেবা সম্পর্কিত তথ্য)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Since the bus companies compete with one another, the drivers have every incentive to drive aggressively and take more passengers than the buses hold.",
+      "options": [
+        "can",
+        "could",
+        "should",
+        "would"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2017",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "বাংলাদেশের বাজেট ঘোষণা করা হয় কোন সময়ে? (When is the National Annual Budget of Bangladesh announced?)",
+      "options": [
+        "June-July",
+        "May-June",
+        "July-August",
+        "December"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2020 (বাংলাদেশের বাজেট)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Where is the largest Refugee camp in Asia? ( সবচেয়ে বড় শরণার্থী শিবির কোথায় অবস্থিত?)",
+      "options": [
+        "Ukhia, Cox's Bazar",
+        "Bhasan Char, Noakhali",
+        "Peshawar, Pakistan",
+        "Istanbul, Turkey"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2021 (রোহিঙ্গা সমস্যা)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "When was the Gitanjali first published?",
+      "options": [
+        "1910",
+        "1913",
+        "1905",
+        "1920"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2019 (রবীন্দ্রনাথের সাহিত্যকর্ম)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "The 2026 BRICS summit were held in which city of India?",
+      "options": [
+        "Goa",
+        "New Delhi",
+        "Calcutta",
+        "Chennai"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FBS (BRICS)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Bup is established in-",
+      "options": [
+        "2006",
+        "2007",
+        "2008",
+        "2009"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2018 (দেশের শিক্ষা প্রতিষ্ঠান)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which country of the following does not have a permanent Army?",
+      "options": [
+        "El Salvador",
+        "Nicaragua",
+        "Costa Rica",
+        "Colombia"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 · BUP FSSS (সামরিক ঘাঁটি)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "২০২০ সালে চালু হওয়া EFD কার্যক্রমটি কীসের সাথে জড়িত? (The EFD program initiated in the year 2020 is related to which of the following?)",
+      "options": [
+        "License",
+        "Withdraw money",
+        "Bank account",
+        "Tax"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FASS-2020 (বাংলাদেশের কর, রাজস্ব ব্যবস্থা)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "What is the full form of KNF?",
+      "options": [
+        "Korean National Forces",
+        "Khaplang National Front",
+        "Kuki-Chin National Front",
+        "Kerala National Front"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (UPDP - united people & democratic Front)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Edward Said's seminal Book is titled _______",
+      "options": [
+        "Nexus",
+        "Burma Days",
+        "Orientalism",
+        "East Bengal"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FSSS-2024 (বিখ্যাত গ্রন্থ)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "What is the acceptable level of Arsenic?",
+      "options": [
+        "0.05",
+        "0.01",
+        "0.1",
+        "0.5"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FASS-2019 (স্বাস্থ্যসেবা সম্পর্কিত তথ্য)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which organization got the Nobel Peace Prize in 2020? (কোন সংস্থা ২০২০ নোবেল শান্তি পুরস্কার লাভ করে?)",
+      "options": [
+        "WFP",
+        "WHO",
+        "UNICEF",
+        "UNESCO"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2021 (নোবেল পুরস্কার)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which sector helps most the economy of Bangladesh? (কোন খাত বাংলাদেশের অর্থনীতিতে বেশি অবদান রাখছে?)",
+      "options": [
+        "Agricultural",
+        "RMG",
+        "Foreign Remittance.",
+        "Industrial"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FASS-2021 (অর্থনীতি)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "In which year Bangladesh cricket team beat Pakistan 3-0, India 2-1 and South Africa 2 12 ( বাংলাদেশ কৰে পাকিস্তানকে ৩-০ ব্যবধানে, ভারতকে ২-১ ব্যবধানে এবং দক্ষিণ আফ্রিকাকে ২-১ ব্যবধানে পরাজিত করেছিলো?)",
+      "options": [
+        "2012",
+        "2017",
+        "2015",
+        "2016"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2021 (ক্রিকেট -Cricket)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "What are the names of BUP students who were martyred in the July Movement of 2024?",
+      "options": [
+        "Jobaer and Mahfuz",
+        "Yamin and Jobaer",
+        "Mahfuz and Yamin",
+        "Yamin and Nafiz"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FSSS-2024 (বাংলাদেশ সম্পর্কিত বিবিধ তথ্য)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "২০২০ সালের বর্ষ পণ্য নিচের কোনটি? (Which of the following is the \"Product of the year' for the year 2020?)",
+      "options": [
+        "Jute",
+        "Medicine",
+        "Light Engineering goods",
+        "Tea"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2020 (বাংলাদেশের শিল্প ও বানিজ্য)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "সম্প্রতি 6G ইন্টারনেট ব্যবস্থা চালু করেছে কোন দেশ? (Recently which country has introduced 6G internet service?)",
+      "options": [
+        "Japan",
+        "Taiwan",
+        "South Korea",
+        "UK"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2020 (আলোচিত বর্তমান প্রযুক্তি)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "'Boko Harm' is a militant group based in-.",
+      "options": [
+        "Cameroon",
+        "Nigeria",
+        "Sudan",
+        "Syria"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2015 · GTCL – Assistant Manager-2018 (নাইজেরিয়া)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "BRICS এর সভাপতি কে? (Who is the president of BRICS?)",
+      "options": [
+        "India",
+        "China",
+        "South Africa",
+        "Russia"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FASS · BUP FASS-2020 (BRICS)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Where is the Gobi desert Situated? (গোবি মরুভুমি কোথায় অবস্থিত?)",
+      "options": [
+        "China and Mongolia",
+        "Iraq and Iran",
+        "Saudi Arabia and Yemen",
+        "India and Pakistan"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2021 (গোবি মরুভূমি)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Why was Nihon Hidankyo awarded the 2024 Nobel Peace Prize?",
+      "options": [
+        "For advocating for global climate change policies.",
+        "For efforts to achieve a world free of nuclear weapons.",
+        "For promoting international human rights in Asia.",
+        "For advancing global peace negotiations."
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (নোবেল পুরস্কার)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "When did the Chakma first revolted against the British government's? (কখন চাকমারা সর্বপ্রথম ব্রিটিশ সরকার বিরুদ্ধে আন্দোলন করে?)",
+      "options": [
+        "1857",
+        "1947",
+        "1764",
+        "1776"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FASS-2021 (চাকমা / কার্পাস বিদ্রোহ)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "What is the role of civil society?",
+      "options": [
+        "Fabricating facts to challenge the government",
+        "Holding governments accountable",
+        "Providing essential public services",
+        "Limiting political freedoms by criticism"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2024 (রাষ্ট্রবিজ্ঞান/পৌরনীতি)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "২০২১-২২ অর্থবছরে বাংলাদেশের বাজেটের পরিমাণ কত? (What is the budget for Bangladesh in the 2021-22 fiscal year?)",
+      "options": [
+        "603,681 crore",
+        "609,861 crore",
+        "609,168 crore",
+        "605,881 crore"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2020 (বাংলাদেশের বাজেট)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "'Maputo' is the capital of which Country? (মাপুতো কোন দেশের রাজধানী?)",
+      "options": [
+        "Angola",
+        "Guinea Bissau",
+        "Mozambique",
+        "Portugal"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2021 · Post Office Khulna – Postal Operator-2023 (রাজধানী)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "মুজিব বর্ষ উদযাপনের জন্য কোন দেশ নতুন ডাকটিকিট প্রকাশ করে?(Which country has published new stamp to celebrate the \"Mujib Barsha\"?)",
+      "options": [
+        "Kongo",
+        "Sierra Leone",
+        "Nigeria",
+        "Ghana"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2020 (বঙ্গবন্ধু শেখ মুজিবুর রহমান)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which foreign citizen took part in the Liberation war of Bangladesh?",
+      "options": [
+        "Silvio Barlusconi",
+        "W. S. Wader land",
+        "Ravishankar",
+        "Alan Ginsberg"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FASS-2019 (ঊইলিয়াম ওডারল্যান্ড)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "বিশ্ব নদী হেরিটেজ ঘোষণা করা হয়েছে কোন নদীকে? (Which river has been declared as a World River Heritage?)",
+      "options": [
+        "Buriganga",
+        "Karnafuli",
+        "Halda",
+        "Meghna"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2020 (নদী সম্পর্কিত তথ্য)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "'Statue of Democracy' is located in-.",
+      "options": [
+        "USA",
+        "UK",
+        "Japan",
+        "Hong Kong"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FSSS-2015 (হংকং)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Strait of messina separates Italy from - (মেসিনা প্রণালি ইতালিকে পৃথক করেছে- থেকে?)",
+      "options": [
+        "Sicily",
+        "Cyprus",
+        "Sardinia",
+        "France"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2021 (প্রণালী)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "'ANZUS' is a/an-organization.",
+      "options": [
+        "Economic",
+        "Political",
+        "Regional",
+        "Military"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FSSS-2015 · Pre-Primary Teacher-2014 (ANZUS)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Anan Commission was formed for dealing with issues-",
+      "options": [
+        "Rohingya",
+        "Yemen",
+        "Syria",
+        "Ukraine"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2018 (বাংলাদেশ সরকারি কর্ম কমিশন)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "When did the song Amar Sonar Bangla first published? (আমার সোনার বাংলা গানটি কবে প্রথম প্রকাশিত হয়েছিলো?)",
+      "options": [
+        "1900",
+        "1905",
+        "1971",
+        "1952"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FASS-2021 (জাতীয় সংগীত)",
+      "is_en": false
+    },
+    {
+      "section": "General Knowledge (40 Marks)",
+      "question": "Which is the first under ground tunnel? ( সর্বপ্রথম ভূগর্ভস্থ টানেল কোনটি?)",
+      "options": [
+        "Thames tunnel",
+        "Bangabandhu Sheikh Mujibur Rahman tunnel",
+        "Trivandrum tunnel",
+        "Patalpani tunnel"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2021 (বিখ্যাত সুড়ঙ্গপথ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'নীলাম্বর' কোন সমাস?",
+      "options": [
+        "কর্মধারয়",
+        "বহুব্রীহি",
+        "তৎপুরুষ",
+        "অব্যয়ীভাব"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2015 · Primary Assistant Teacher-2011 (বহুব্রীহি সমাস)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "প্রাগৈতিহাসিক মানিক বন্দোপাধ্যায়ের একটি-",
+      "options": [
+        "উপন্যাস",
+        "ছোটগল্প",
+        "নাটক",
+        "কাব্য"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2022 (মানিক বন্দ্যোপাধ্যায়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "আল মাহমুদের কাব্যগ্রন্থ নয় কোনটি?",
+      "options": [
+        "সোনালী কাবিন",
+        "লোক লোকান্তর",
+        "উপমহাদেশ",
+        "কালের কলস"
+      ],
+      "correct_idx": 2,
+      "short_note": "BUP FASS-2020 (আল মাহমুদ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কোনটি সংস্কৃত উপসর্গ?",
+      "options": [
+        "অনা",
+        "অনু",
+        "আন্",
+        "ঊন"
+      ],
+      "correct_idx": 1,
+      "short_note": "BUP FSSS-2015 (তৎসম (সংস্কৃত) উপসর্গ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "‘প্রশান্তি' শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        "শান্তি",
+        "নিন্দা",
+        "প্রশংসা",
+        "অশান্তি"
+      ],
+      "correct_idx": 3,
+      "short_note": "BUP FASS-2016 · BRDB AO-2006 (বিপরীতার্থক শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'সূর্য' এর সমার্থক শব্দ কোনগুলি?",
+      "options": [
+        "তপন, পূষণ",
+        "দিবাকর, নিশাকর",
+        "অরুণ বরুণ",
+        "আদিত্য, প্রচেত"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2016 · Agrani Senior Officer-2017 (প্রতিশব্দ/সমার্থক শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'মনীষা' শব্দের অর্থ",
+      "options": [
+        "প্রজ্ঞা",
+        "স্থিরতা",
+        "নির্বুদ্ধিতা",
+        "মনস্বিতা"
+      ],
+      "correct_idx": 0,
+      "short_note": "BUP FASS-2021 (প্রতিশব্দ/সমার্থক শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কাজী নজরুল ইসলামের সাম্যবাদী কবিতায় উল্লেখিত ‘শাক্যমুনি’ কে?",
+      "options": [
+        "যিশু খ্রিষ্ট",
+        "চৈতন্যদেব",
+        "গৌতম বুদ্ধ",
+        "অতীশ দীপঙ্কর"
+      ],
+      "correct_idx": 2,
+      "short_note": "DU D Unit-2021 (সাম্যবাদী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কীভাবে বিলাসীর মৃত্যু হয়েছিল?",
+      "options": [
+        "অনাহারে",
+        "বিষপানে",
+        "কলেরায়",
+        "সাপের দংশনে"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU Home Economics Unit-2024 (বিলাসী)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'বৈশিষ্ট্য' শব্দটি গঠিত হয়েছে –",
+      "options": [
+        "সন্ধিযোগে",
+        "সমাসযোগে",
+        "প্রত্যয়যোগে",
+        "উপসর্গযোগে"
+      ],
+      "correct_idx": 2,
+      "short_note": "JU-2020 (প্রত্যয়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'রক্তে আমার অনাদি অস্থি' কবিতায় কয়টি নদীর কথা বলা হয়েছে?",
+      "options": [
+        "ছয়টি",
+        "পাঁচটি",
+        "চারটি",
+        "তিনটি"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU D Unit-2016 (রক্তে আমার অনাদি অস্থি)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কোনটি কৃৎ-প্রত্যয়জাত শব্দ?",
+      "options": [
+        "শারীরিক",
+        "জ্ঞাত",
+        "জটিল",
+        "পৈতৃক"
+      ],
+      "correct_idx": 1,
+      "short_note": "DU Humanities Unit-2026 · BRU A Unit (কৃৎ প্রত্যয়)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কোন বাক্যটি ভাববাচ্যের উদাহরণ?",
+      "options": [
+        "আমি যাব না।",
+        "বিধানকে সম্মান করা উচিত।",
+        "তুমিই ঢাকা যাবে।",
+        "তোমাদের কখন আসা হলো?"
+      ],
+      "correct_idx": 3,
+      "short_note": "DCU C Unit-2023 · DGFP FPI/FWA-2011 (ভাববাচ্য)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "আত্মাকে চিনলেই আত্মনির্ভরতা আসে। কার উক্তি?",
+      "options": [
+        "আবুল ফজল",
+        "রবীন্দ্রনাথ ঠাকুর",
+        "বমিচন্দ্র চট্টোপাধ্যায়",
+        "কাজী নজরুল ইসলাম"
+      ],
+      "correct_idx": 3,
+      "short_note": "DCU C Unit-2023 (আমার পথ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "’বঙ্গ-কামরূপী’ থেকে সৃষ্ট একটি ভাষা বাংলা, অপর ভাষা কোনটি?",
+      "options": [
+        "অসমিয়া",
+        "উড়িয়া",
+        "হিন্দি",
+        "ব্রজবুলি"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU D Unit · BPSCS LGED Sub-Assistant Engineer/Draftsman-2026 (বাংলা ভাষা ও বাংলা ভাষার ইতিহাস)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'কেয়ার কাঁটা' কী ধরনের রচনা?",
+      "options": [
+        "গল্পগ্রন্থ",
+        "কাব্যগ্রন্থ",
+        "উপন্যাস",
+        "স্মৃতিকথা"
+      ],
+      "correct_idx": 0,
+      "short_note": "DU A Unit-2025 (বাংলা ছোট গল্প)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "পর্তুগিজ 'আনানস' বাংলায় 'আনারস'। এটা কোন ধরনের পরিবর্তন?",
+      "options": [
+        "সাদৃশ্যগত",
+        "বৈসাদৃশ্য",
+        "অর্থগত",
+        "ধ্বনিতাত্ত্বিক"
+      ],
+      "correct_idx": 3,
+      "short_note": "JnU B Unit -2017 (ধ্বনি পরিবর্তন)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "কোন লেখক একই সঙ্গে চিত্রশিল্পী ছিলেন?",
+      "options": [
+        "বঙ্কিমচন্দ্র চট্টোপাধ্যায়",
+        "জসীম উদ্দীন",
+        "রবীন্দ্রনাথ ঠাকুর",
+        "শওকত আলী"
+      ],
+      "correct_idx": 2,
+      "short_note": "JnU E Unit -2025 (রবীন্দ্রনাথ ঠাকুর)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "সফেদ শব্দের বিপরীতার্থক শব্দ কোনটি?",
+      "options": [
+        "শুভ্র",
+        "নিকষ",
+        "লোহিত",
+        "নীলিমা"
+      ],
+      "correct_idx": 1,
+      "short_note": "JnU B Unit -2011 · FSCD Station Officer-2022 (বিপরীতার্থক শব্দ)",
+      "is_en": false
+    },
+    {
+      "section": "বাংলা (20 Marks)",
+      "question": "'আত্মাকে চিনলেই আত্মনির্ভরতা আসে।' কথাটি কোন রচনার?",
+      "options": [
+        "মানব-কল্যাণ",
+        "আমার পথ",
+        "রেইনকোট",
+        "অপরিচিতা"
+      ],
+      "correct_idx": 1,
+      "short_note": "GST A Unit-2025 (আমার পথ)",
+      "is_en": false
+    }
+  ]
+}
