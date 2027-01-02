@@ -1,6 +1,6 @@
 
 
-
+**Priming - just in time learning - active recall**
 ## short
 Compile my input into a high-retention, mobile-ready Obsidian note (predict mentally → tap → check `[x]`). Output ONLY raw Obsidian Markdown—zero intro/outro.
 
